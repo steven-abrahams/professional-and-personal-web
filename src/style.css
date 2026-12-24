@@ -112,6 +112,7 @@ td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .about-photo img { position: static; max-height: 110vw; }
   .about-text { padding: 36px var(--edge) 48px; }
   .essay { padding-block: 32px 56px; }
+  .essay > :not(h1) { margin-left: 0; }
   .foot { padding-top: 48px; }
   table, tbody, tr, th, td { display: block; }
   tr { border-top: 1px solid; padding: 12px 0; }
