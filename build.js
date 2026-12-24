@@ -138,7 +138,7 @@ page('writing.html', {
 for (const a of writing) {
   page(`writing/${a.slug}.html`, {
     title: a.title, current: 'writing', description: a.summary,
-    body: () => `<article class="essay"><h1>${text(a.title)}</h1><p class="date">${a.draft ? 'Draft, not published' : `<time datetime="${a.date}">${when(a.date)}</time>`}</p>${md(a.body)}</article>`,
+    body: () => `<article class="essay"><h1${a.title.length > 45 ? ' class="long"' : ''}>${text(a.title)}</h1><p class="date">${a.draft ? 'Draft, not published' : `<time datetime="${a.date}">${when(a.date)}</time>`}</p>${md(a.body)}${a.original ? `<p class="original"><a href="${esc(a.original)}">First published on LinkedIn</a></p>` : ''}</article>`,
   });
 }
 
