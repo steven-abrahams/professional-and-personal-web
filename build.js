@@ -99,7 +99,7 @@ const list = (root) => `<ul class="titles">${writing.map((a) => `<li><a href="${
 
 // Photos are grouped into rows that fill the full width without cropping.
 // A photo marked "lead": true gets a row to itself.
-function rows(items, target = 1.7) {
+function rows(items, target = 2) {
   const out = [[]];
   let sum = 0;
   for (const p of items) {

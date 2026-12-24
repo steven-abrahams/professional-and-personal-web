@@ -3,21 +3,33 @@
     "title": "Mount Rainier",
     "text": "",
     "black": true,
-    "photos": []
+    "photos": [
+      { "file": "reflection-lake.jpg", "title": "Reflection Lake, sunrise", "alt": "Sunlit Mount Rainier above a misty lake, with fireweed and a frosted fir in front", "lead": true },
+      { "file": "milky-way-snag.jpg", "title": "Milky Way over the ridge", "alt": "The Milky Way rising over a black ridgeline with a dead tree in silhouette", "lead": true },
+      { "file": "moss-stream.jpg", "title": "Stream and moss", "alt": "White water blurred over dark rocks and bright green moss" },
+      { "file": "rainier-stars.jpg", "title": "Mount Rainier under stars", "alt": "Snow on Mount Rainier against a blue night sky with stars" }
+    ]
   },
   {
     "title": "Mount Fuji",
     "text": "",
-    "photos": []
+    "photos": [
+      { "file": "fuji-cherry.jpg", "title": "Cherry trees and Mount Fuji", "alt": "Mount Fuji across a lake with pink cherry trees in the foreground", "lead": true },
+      { "file": "fuji-lantern.jpg", "title": "Lantern", "alt": "A paper lantern painted with Mount Fuji, with the mountain itself behind it" },
+      { "file": "fuji-summit.jpg", "title": "Summit", "alt": "The snow-covered summit of Mount Fuji with a single cloud above it" }
+    ]
   },
   {
     "title": "Favorites",
     "text": "",
     "photos": [
-      {"file": "flower-hand.jpg", "title": "Pink", "alt": "A small bright pink fringed flower held in an open hand above green leaves"},
-      {"file": "hydrangea.jpg", "title": "Hydrangea", "alt": "Purple hydrangea and greenery in a dark ceramic vase beside wooden candlesticks"},
-      {"file": "kitchen-table.jpg", "title": "Table", "alt": "Glass decanters, ceramics, mushroom shakers and a plaid thermos on a wooden table"},
-      {"file": "nasturtiums.jpg", "title": "Shawarma stand", "alt": "Orange and yellow nasturtiums growing over the roof of a red shawarma stand"}
+      { "file": "picture-lake.jpg", "title": "Mount Shuksan from Picture Lake", "alt": "Mount Shuksan mirrored in a still lake under a pink sunrise", "lead": true },
+      { "file": "desert-moon.jpg", "title": "Moon, Death Valley", "alt": "A full yellow moon over bare desert hills at dusk" },
+      { "file": "badlands.jpg", "title": "Badlands, Death Valley", "alt": "Folded golden badlands in front of dark ridges" },
+      { "file": "dahlia.jpg", "title": "Dahlia", "alt": "A white dahlia with an orange center against black", "lead": true },
+      { "file": "bridge.jpg", "title": "Under the bridge, Lake Washington", "alt": "Concrete bridge columns and spans seen from the water below" },
+      { "file": "pink-macro.jpg", "title": "After rain", "alt": "Close view of a pink daisy covered in water drops" },
+      { "file": "ivy-building.jpg", "title": "Ivy and vending machines, Japan", "alt": "Black and white photograph of an ivy-covered building with vending machines and overhead wires", "lead": true }
     ]
   }
 ]
