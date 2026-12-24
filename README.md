@@ -1,0 +1,33 @@
+# Steven Abrahams: personal site
+
+A small static site: bio, photographs, RiRi and writing. Plain HTML and CSS, built by one script.
+
+## Change the content
+
+| To change | Edit |
+| --- | --- |
+| Photographs | Put the file in `photos/`, then add its title and alt text to `content/photos.json`. The order there is the order on the site. |
+| Writing | Add a Markdown file to `content/writing/`. Files with `draft: true` never reach the public site. |
+| Bio | `content/about.md` and `content/career.json` |
+| RiRi | `content/riri.md` |
+| Intro line and links | `content/site.json` |
+
+Photos are resized during the build, and location data is removed from the published copies. The originals in `photos/` keep theirs, so strip it before adding a photo if this repository is public.
+
+## Build
+
+    npm install
+    npm run build      # what gets published
+    npm run preview    # the same, plus drafts
+
+Open `dist/index.html`.
+
+## Publish
+
+GitHub Pages, from Actions > Publish site > Run workflow. In Settings > Pages, set Source to "GitHub Actions" first.
+
+## Design rules
+
+- Black, white and one grey. Colour comes only from the photographs.
+- Archivo Black for headlines, Helvetica for text. The portrait is black and white; the photographs are never altered or cropped.
+- No cards, rounded corners, gradients, shadows or scroll animations.

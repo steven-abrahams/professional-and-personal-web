@@ -1,0 +1,156 @@
+// Builds the site into dist/. `--drafts` also includes writing marked `draft: true`.
+import fs from 'node:fs';
+import path from 'node:path';
+import { marked } from 'marked';
+import sharp from 'sharp';
+
+const DRAFTS = process.argv.includes('--drafts');
+const OUT = 'dist';
+const read = (f) => fs.readFileSync(f, 'utf8');
+const json = (f) => JSON.parse(read(f));
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Curly quotes and apostrophes, applied to text only (never inside tags).
+const curl = (s) => s.replace(/(^|[\s(\[—–])"/g, '$1“').replace(/"/g, '”').replace(/(^|[\s(\[“])'/g, '$1‘').replace(/'/g, '’');
+const text = (s) => esc(curl(s));
+const md = (s) => marked.parse(s).replace(/&quot;/g, '"').replace(/&#39;/g, "'").split(/(<[^>]+>)/).map((p) => (p.startsWith('<') ? p : curl(p))).join('');
+
+const site = json('content/site.json');
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.cpSync('static', OUT, { recursive: true });
+fs.copyFileSync('src/style.css', `${OUT}/style.css`);
+fs.copyFileSync('src/photos.js', `${OUT}/photos.js`);
+fs.mkdirSync(`${OUT}/img`, { recursive: true });
+
+// ---- Images. EXIF (including location) is stripped; colour is converted to sRGB. ----
+const WIDTHS = [640, 1280, 2000, 2800];
+async function image(file, name, { mono = false } = {}) {
+  const base = sharp(file).rotate();
+  const { data, info } = await (mono ? base.grayscale() : base).toBuffer({ resolveWithObject: true });
+  const widths = [...new Set(WIDTHS.map((w) => Math.min(w, info.width)))];
+  for (const w of widths) await sharp(data).resize(w).jpeg({ quality: 84, mozjpeg: true }).toFile(`${OUT}/img/${name}-${w}.jpg`);
+  return { name, widths, w: info.width, h: info.height, ratio: info.width / info.height };
+}
+const src = (im, root, w = im.widths.at(-1)) => `${root}img/${im.name}-${w}.jpg`;
+const img = (im, root, { alt, sizes, eager }) =>
+  `<img src="${src(im, root)}" srcset="${im.widths.map((w) => `${src(im, root, w)} ${w}w`).join(', ')}" sizes="${sizes}" width="${im.w}" height="${im.h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+
+const portrait = await image('assets/portrait.jpg', 'steven-abrahams', { mono: true });
+await sharp('assets/portrait.jpg').rotate().grayscale().resize(1200, 630, { position: sharp.gravity.center }).jpeg({ quality: 84 }).toFile(`${OUT}/img/share.jpg`);
+
+const listed = json('content/photos.json');
+for (const f of fs.readdirSync('photos').filter((f) => /\.(jpe?g|png|tiff?|webp)$/i.test(f))) {
+  if (!listed.some((p) => p.file === f)) {
+    console.warn(`photos/${f} is not in content/photos.json, so it was left out. Add a title and alt text.`);
+  }
+}
+const photos = [];
+for (const p of listed) photos.push({ ...p, im: await image(`photos/${p.file}`, path.parse(p.file).name) });
+
+// ---- Writing ----
+const writing = fs.readdirSync('content/writing').filter((f) => f.endsWith('.md')).map((f) => {
+  const [, head, body] = read(`content/writing/${f}`).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const meta = Object.fromEntries(head.split('\n').map((l) => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]));
+  return { ...meta, draft: meta.draft === 'true', slug: f.replace(/\.md$/, ''), body };
+}).filter((a) => DRAFTS || !a.draft).sort((a, b) => b.date.localeCompare(a.date));
+const when = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+// ---- Pages. All links are relative, so the site works at any address or sub-path. ----
+const NAV = [['photographs', 'Photographs'], ['writing', 'Writing'], ['riri', 'RiRi'], ['about', 'About']];
+function page(file, { title, description = site.description, body, current, cls = '', script = '' }) {
+  const root = '../'.repeat(file.split('/').length - 1);
+  const full = title ? `${curl(title)} – ${site.name}` : site.name;
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(full)}</title>
+<meta name="description" content="${text(description)}">
+${DRAFTS ? '<meta name="robots" content="noindex">\n<meta name="claude:search" content="Preview of a black-and-white personal website with photographs, writing, a project page and a biography.">\n' : ''}<meta property="og:title" content="${esc(full)}">
+<meta property="og:description" content="${text(description)}">
+<meta property="og:image" content="${site.url ? `${site.url}/` : root}img/share.jpg">
+<link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+<link rel="preload" href="${root}fonts/archivo-black.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="${root}style.css">
+</head>
+<body class="${cls}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="home" href="${root}index.html"${file === 'index.html' ? ' aria-current="page"' : ''}>${site.name}</a>
+<nav aria-label="Main">${NAV.map(([s, l]) => `<a href="${root}${s}.html"${current === s ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
+</header>
+<main id="main">
+${body(root)}
+</main>
+<footer class="foot">
+<p class="foot-links"><a href="${site.linkedin}">LinkedIn</a><a href="${site.instagram}">Instagram</a><a href="${site.riri}">RiRi.studio</a></p>
+<p>The views here are mine and not Microsoft’s. I built this site with Claude.</p>
+</footer>
+${script ? `<script src="${root}${script}"></script>\n` : ''}</body>
+</html>
+`;
+  fs.mkdirSync(path.dirname(`${OUT}/${file}`), { recursive: true });
+  fs.writeFileSync(`${OUT}/${file}`, html);
+}
+
+const list = (root) => `<ul class="titles">${writing.map((a) => `<li><a href="${root}writing/${a.slug}.html"><span class="t">${text(a.title)}</span><span class="s">${text(a.summary)}${a.draft ? ' (Draft, not published)' : ''}</span></a></li>`).join('')}</ul>`;
+
+// Photos are grouped into rows that fill the full width without cropping.
+function rows(items, target = 1.7) {
+  const out = [[]];
+  let sum = 0;
+  for (const p of items) {
+    if (sum >= target) { out.push([]); sum = 0; }
+    out.at(-1).push(p); sum += p.im.ratio;
+  }
+  return out;
+}
+const wall = (items, root, link) => rows(items).map((r) => {
+  const total = r.reduce((n, p) => n + p.im.ratio, 0);
+  return `<div class="row">${r.map((p) => `<a style="--r:${p.im.ratio.toFixed(4)}" href="${link(p)}"${link === full ? ` data-title="${text(p.title)}"` : ''}>${img(p.im, root, { alt: p.alt, sizes: `(max-width: 700px) 100vw, ${Math.ceil((100 * p.im.ratio) / total)}vw` })}</a>`).join('')}</div>`;
+}).join('');
+const full = (p) => src(p.im, '');
+
+page('index.html', {
+  cls: 'is-home',
+  body: (root) => `<section class="hero">
+<div class="hero-text"><h1>Steven<br>Abrahams</h1><p>${text(site.intro)}</p></div>
+<div class="hero-photo">${img(portrait, root, { alt: 'Steven Abrahams holding a coffee, standing in an alcove built from stacked books', sizes: '(max-width: 700px) 100vw, 42vw', eager: true })}</div>
+</section>
+<section aria-labelledby="h-photos"><h2 id="h-photos" class="bar"><a href="photographs.html">Photographs</a></h2><div class="wall">${wall(rows(photos)[0], root, () => 'photographs.html')}</div></section>
+<section aria-labelledby="h-writing"><h2 id="h-writing" class="bar"><a href="writing.html">Writing</a></h2>${list(root)}</section>
+<section class="riri" aria-labelledby="h-riri"><h2 id="h-riri">RiRi</h2><div class="riri-text">${md(read('content/riri.md'))}<p><a href="${site.riri}">Visit RiRi.studio</a></p></div></section>`,
+});
+
+page('photographs.html', {
+  title: 'Photographs', current: 'photographs', description: 'Photographs by Steven Abrahams.', script: 'photos.js',
+  body: (root) => `<h1 class="big">Photographs</h1><div class="wall">${wall(photos, root, full)}</div>
+<dialog id="viewer" aria-label="Photograph"><img alt=""><div class="viewer-bar"><p></p><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div></dialog>`,
+});
+
+page('writing.html', {
+  title: 'Writing', current: 'writing', description: 'Steven Abrahams on AI, apps and the people who use them.',
+  body: (root) => `<h1 class="big">Writing</h1>${list(root)}<p class="note">I also write about product management and agents <a href="${site.linkedin}">on LinkedIn</a>.</p>`,
+});
+for (const a of writing) {
+  page(`writing/${a.slug}.html`, {
+    title: a.title, current: 'writing', description: a.summary,
+    body: () => `<article class="essay"><h1>${text(a.title)}</h1><p class="date">${a.draft ? 'Draft, not published' : `<time datetime="${a.date}">${when(a.date)}</time>`}</p>${md(a.body)}</article>`,
+  });
+}
+
+page('riri.html', {
+  title: 'RiRi', current: 'riri', cls: 'is-black', description: 'RiRi is a directory where makers and small businesses say how much AI went into their work.',
+  body: (root) => `<section class="riri"><h1>RiRi</h1><div class="riri-text">${md(read('content/riri.md'))}<p><a href="${site.riri}">Visit RiRi.studio</a></p><p><a href="${root}writing/why-i-built-riri-with-ai.html">Read why I built it with AI</a></p></div></section>`,
+});
+
+page('about.html', {
+  title: 'About', current: 'about',
+  body: (root) => `<div class="about"><div class="about-photo">${img(portrait, root, { alt: 'Steven Abrahams standing in an alcove built from stacked books', sizes: '(max-width: 700px) 100vw, 40vw', eager: true })}</div>
+<div class="about-text"><h1>About</h1>${md(read('content/about.md'))}
+<table><caption>Work and school</caption><tbody>${json('content/career.json').map(([y, w, d]) => `<tr><td>${y}</td><th scope="row">${w}</th><td>${text(d)}</td></tr>`).join('')}</tbody></table></div></div>`,
+});
+
+page('404.html', { title: 'Page not found', body: () => `<h1 class="big">Page not found</h1><p class="note">Use the links at the top to find your way back.</p>` });
+
+console.log(`Built ${OUT}/ with ${photos.length} photos and ${writing.length} pieces of writing${DRAFTS ? ' (drafts included)' : ''}.`);

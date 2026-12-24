@@ -1,0 +1,14 @@
+{
+  "name": "steven-abrahams-site",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.js",
+    "preview": "node build.js --drafts"
+  },
+  "dependencies": {
+    "marked": "^18.1.0",
+    "sharp": "^0.35.5"
+  }
+}
