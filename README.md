@@ -29,5 +29,5 @@ GitHub Pages, from Actions > Publish site > Run workflow. In Settings > Pages, s
 ## Design rules
 
 - Black, white and one grey. Colour comes only from the photographs.
-- Archivo Black for headlines, Helvetica for text. The portrait is black and white; the photographs are never altered or cropped.
+- Adventor, a light geometric face, for headlines and navigation; Helvetica for text. The name is the only all-caps text. The portrait is black and white; the photographs are never altered or cropped.
 - No cards, rounded corners, gradients, shadows or scroll animations.

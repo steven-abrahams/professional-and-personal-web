@@ -12,6 +12,8 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 // Curly quotes and apostrophes, applied to text only (never inside tags).
 const curl = (s) => s.replace(/(^|[\s(\[—–])"/g, '$1“').replace(/"/g, '”').replace(/(^|[\s(\[“])'/g, '$1‘').replace(/'/g, '’');
 const text = (s) => esc(curl(s));
+// Titles never break inside a hyphenated word.
+const title = (s) => text(s).replace(/\w+-\w+/g, '<span class="keep">$&</span>');
 const md = (s) => marked.parse(s).replace(/&quot;/g, '"').replace(/&#39;/g, "'").split(/(<[^>]+>)/).map((p) => (p.startsWith('<') ? p : curl(p))).join('');
 
 const site = json('content/site.json');
@@ -72,7 +74,7 @@ ${DRAFTS ? '<meta name="robots" content="noindex">\n<meta name="claude:search" c
 <meta property="og:description" content="${text(description)}">
 <meta property="og:image" content="${site.url ? `${site.url}/` : root}img/share.jpg">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
-<link rel="preload" href="${root}fonts/archivo-black.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="${root}fonts/adventor.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="${root}style.css">
 </head>
 <body class="${cls}">
@@ -95,7 +97,7 @@ ${script ? `<script src="${root}${script}"></script>\n` : ''}</body>
   fs.writeFileSync(`${OUT}/${file}`, html);
 }
 
-const list = (root) => `<ul class="titles">${writing.map((a) => `<li><a href="${root}writing/${a.slug}.html"><span class="t">${text(a.title)}</span><span class="s">${text(a.summary)}${a.draft ? ' (Draft, not published)' : ''}</span></a></li>`).join('')}</ul>`;
+const list = (root) => `<ul class="titles">${writing.map((a) => `<li><a href="${root}writing/${a.slug}.html"><span class="t">${title(a.title)}</span><span class="s">${text(a.summary)}${a.draft ? ' (Draft, not published)' : ''}</span></a></li>`).join('')}</ul>`;
 
 // Photos are grouped into rows that fill the full width without cropping.
 // A photo marked "lead": true gets a row to itself.
@@ -117,7 +119,7 @@ const full = (p) => src(p.im, '');
 page('index.html', {
   cls: 'is-home',
   body: (root) => `<section class="hero">
-<div class="hero-text"><h1>Steven<br>Abrahams</h1><p>${text(site.intro)}</p></div>
+<div class="hero-text"><h1><span class="first">Steven </span><span class="last">Abrahams</span></h1><p>${text(site.intro)}</p></div>
 <div class="hero-photo">${img(portrait, root, { alt: 'Steven Abrahams holding a coffee, standing in an alcove built from stacked books', sizes: '(max-width: 700px) 100vw, 42vw', eager: true })}</div>
 </section>
 <section aria-labelledby="h-photos"><h2 id="h-photos" class="bar"><a href="photographs.html">Photographs</a></h2><div class="wall">${wall(rows(photos)[0], root, () => 'photographs.html')}</div></section>
@@ -138,7 +140,7 @@ page('writing.html', {
 for (const a of writing) {
   page(`writing/${a.slug}.html`, {
     title: a.title, current: 'writing', description: a.summary,
-    body: () => `<article class="essay"><h1${a.title.length > 45 ? ' class="long"' : ''}>${text(a.title)}</h1><p class="date">${a.draft ? 'Draft, not published' : `<time datetime="${a.date}">${when(a.date)}</time>`}</p>${md(a.body)}${a.original ? `<p class="original"><a href="${esc(a.original)}">First published on LinkedIn</a></p>` : ''}</article>`,
+    body: () => `<article class="essay"><h1${a.title.length > 45 ? ' class="long"' : ''}>${title(a.title)}</h1><p class="date">${a.draft ? 'Draft, not published' : `<time datetime="${a.date}">${when(a.date)}</time>`}</p>${md(a.body)}${a.original ? `<p class="original"><a href="${esc(a.original)}">First published on LinkedIn</a></p>` : ''}</article>`,
   });
 }
 
