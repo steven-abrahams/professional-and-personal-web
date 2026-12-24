@@ -37,14 +37,16 @@ const img = (im, root, { alt, sizes, eager }) =>
 const portrait = await image('assets/portrait.jpg', 'steven-abrahams', { mono: true });
 await sharp('assets/portrait.jpg').rotate().grayscale().resize(1200, 630, { position: sharp.gravity.center }).jpeg({ quality: 84 }).toFile(`${OUT}/img/share.jpg`);
 
-const listed = json('content/photos.json');
+const groups = json('content/photos.json');
+const listed = groups.flatMap((g) => g.photos);
 for (const f of fs.readdirSync('photos').filter((f) => /\.(jpe?g|png|tiff?|webp)$/i.test(f))) {
   if (!listed.some((p) => p.file === f)) {
     console.warn(`photos/${f} is not in content/photos.json, so it was left out. Add a title and alt text.`);
   }
 }
-const photos = [];
-for (const p of listed) photos.push({ ...p, im: await image(`photos/${p.file}`, path.parse(p.file).name) });
+for (const p of listed) p.im = await image(`photos/${p.file}`, path.parse(p.file).name);
+const photos = listed;
+const series = groups.filter((g) => g.photos.length); // Empty groups stay off the site.
 
 // ---- Writing ----
 const writing = fs.readdirSync('content/writing').filter((f) => f.endsWith('.md')).map((f) => {
@@ -96,11 +98,12 @@ ${script ? `<script src="${root}${script}"></script>\n` : ''}</body>
 const list = (root) => `<ul class="titles">${writing.map((a) => `<li><a href="${root}writing/${a.slug}.html"><span class="t">${text(a.title)}</span><span class="s">${text(a.summary)}${a.draft ? ' (Draft, not published)' : ''}</span></a></li>`).join('')}</ul>`;
 
 // Photos are grouped into rows that fill the full width without cropping.
+// A photo marked "lead": true gets a row to itself.
 function rows(items, target = 1.7) {
   const out = [[]];
   let sum = 0;
   for (const p of items) {
-    if (sum >= target) { out.push([]); sum = 0; }
+    if (out.at(-1).length && (sum >= target || p.lead || out.at(-1).at(-1).lead)) { out.push([]); sum = 0; }
     out.at(-1).push(p); sum += p.im.ratio;
   }
   return out;
@@ -124,7 +127,7 @@ page('index.html', {
 
 page('photographs.html', {
   title: 'Photographs', current: 'photographs', description: 'Photographs by Steven Abrahams.', script: 'photos.js',
-  body: (root) => `<h1 class="big">Photographs</h1><div class="wall">${wall(photos, root, full)}</div>
+  body: (root) => `<h1 class="big">Photographs</h1>${series.map((g) => `<section class="series${g.black ? ' on-black' : ''}">${series.length > 1 ? `<h2 class="bar">${text(g.title)}</h2>` : ''}${g.text ? `<p class="series-text">${text(g.text)}</p>` : ''}<div class="wall">${wall(g.photos, root, full)}</div></section>`).join('')}
 <dialog id="viewer" aria-label="Photograph"><img alt=""><div class="viewer-bar"><p></p><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div></dialog>`,
 });
 

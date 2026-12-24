@@ -6,7 +6,7 @@ A small static site: bio, photographs, RiRi and writing. Plain HTML and CSS, bui
 
 | To change | Edit |
 | --- | --- |
-| Photographs | Put the file in `photos/`, then add its title and alt text to `content/photos.json`. The order there is the order on the site. |
+| Photographs | Put the file in `photos/`, then add its title and alt text to a group in `content/photos.json`. The order there is the order on the site. Empty groups are hidden. `"lead": true` gives a photo its own full-width row. One photo per subject. |
 | Writing | Add a Markdown file to `content/writing/`. Files with `draft: true` never reach the public site. |
 | Bio | `content/about.md` and `content/career.json` |
 | RiRi | `content/riri.md` |

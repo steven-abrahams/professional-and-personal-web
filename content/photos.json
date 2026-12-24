@@ -1,6 +1,23 @@
 [
-  { "file": "flower-hand.jpg", "title": "Pink", "alt": "A small bright pink fringed flower held in an open hand above green leaves" },
-  { "file": "hydrangea.jpg", "title": "Hydrangea", "alt": "Purple hydrangea and greenery in a dark ceramic vase beside wooden candlesticks" },
-  { "file": "kitchen-table.jpg", "title": "Table", "alt": "Glass decanters, ceramics, mushroom shakers and a plaid thermos on a wooden table" },
-  { "file": "nasturtiums.jpg", "title": "Shawarma stand", "alt": "Orange and yellow nasturtiums growing over the roof of a red shawarma stand" }
+  {
+    "title": "Mount Rainier",
+    "text": "",
+    "black": true,
+    "photos": []
+  },
+  {
+    "title": "Mount Fuji",
+    "text": "",
+    "photos": []
+  },
+  {
+    "title": "Favorites",
+    "text": "",
+    "photos": [
+      {"file": "flower-hand.jpg", "title": "Pink", "alt": "A small bright pink fringed flower held in an open hand above green leaves"},
+      {"file": "hydrangea.jpg", "title": "Hydrangea", "alt": "Purple hydrangea and greenery in a dark ceramic vase beside wooden candlesticks"},
+      {"file": "kitchen-table.jpg", "title": "Table", "alt": "Glass decanters, ceramics, mushroom shakers and a plaid thermos on a wooden table"},
+      {"file": "nasturtiums.jpg", "title": "Shawarma stand", "alt": "Orange and yellow nasturtiums growing over the roof of a red shawarma stand"}
+    ]
+  }
 ]
