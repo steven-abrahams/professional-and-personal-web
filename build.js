@@ -119,7 +119,7 @@ const full = (p) => src(p.im, '');
 page('index.html', {
   cls: 'is-home',
   body: (root) => `<section class="hero">
-<div class="hero-text"><h1><span class="first">Steven </span><span class="last">Abrahams</span></h1><p>${text(site.intro)}</p></div>
+<div class="hero-text"><h1>Steven Abrahams</h1><p>${text(site.intro)}</p></div>
 <div class="hero-photo">${img(portrait, root, { alt: 'Steven Abrahams holding a coffee, standing in an alcove built from stacked books', sizes: '(max-width: 700px) 100vw, 42vw', eager: true })}</div>
 </section>
 <section aria-labelledby="h-photos"><h2 id="h-photos" class="bar"><a href="photographs.html">Photographs</a></h2><div class="wall">${wall(rows(photos)[0], root, () => 'photographs.html')}</div></section>

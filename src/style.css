@@ -28,11 +28,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em
 .is-home .home { display: none; }
 .hero { display: grid; grid-template-columns: 58vw 42vw; min-height: 100vh; min-height: 100svh; }
 .hero-text { display: flex; flex-direction: column; justify-content: flex-end; padding: 96px var(--edge) var(--edge); }
-/* The two lines of the name are spaced to end at the same edge. */
-.hero h1 { font-size: 5vw; line-height: 1.18; text-transform: uppercase; margin-left: -.04em; }
-.hero h1 span { display: block; white-space: nowrap; }
-.hero h1 .first { letter-spacing: .497em; }
-.hero h1 .last { letter-spacing: .06em; }
+.hero h1 { font-size: 4.6vw; line-height: 1.18; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; margin-left: -.04em; }
 .hero p { font-size: clamp(18px, 1.5vw, 30px); line-height: 1.45; max-width: 27em; margin: 2.4vw 0 0; }
 .hero-photo { position: relative; }
 .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
@@ -107,7 +103,7 @@ td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .top { flex-direction: column; }
   .hero { display: flex; flex-direction: column; min-height: 0; }
   .hero-text { padding: 20px var(--edge) 28px; }
-  .hero h1 { font-size: 11.6vw; }
+  .hero h1 { font-size: 8.5vw; }
   .hero-photo { height: 125vw; }
   .row { flex-direction: column; }
   .row a { flex: none; }
