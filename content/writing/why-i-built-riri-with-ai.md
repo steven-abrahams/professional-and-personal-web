@@ -1,6 +1,7 @@
 ---
 title: Why I built RiRi with AI
 date: 2026-12-18
+home: true
 summary: A directory of human-made work, built with AI. I know how that reads.
 ---
 A directory of human-made work, built with AI. I know how that reads, so here is the reasoning.

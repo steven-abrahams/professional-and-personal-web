@@ -97,7 +97,8 @@ ${script ? `<script src="${root}${script}"></script>\n` : ''}</body>
   fs.writeFileSync(`${OUT}/${file}`, html);
 }
 
-const list = (root) => `<ul class="titles">${writing.map((a) => `<li><a href="${root}writing/${a.slug}.html"><span class="t">${title(a.title)}</span><span class="s">${text(a.summary)}${a.draft ? ' (Draft, not published)' : ''}</span></a></li>`).join('')}</ul>`;
+const month = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
+const list = (root, items = writing) => `<ul class="titles">${items.map((a) => `<li><a href="${root}writing/${a.slug}.html"><span class="t">${title(a.title)}</span><span class="s">${text(a.summary)}${a.draft ? ' (Draft, not published)' : ''}</span><span class="d">${month(a.date)}</span></a></li>`).join('')}</ul>`;
 
 // Photos are grouped into rows that fill the full width without cropping.
 // A photo marked "lead": true gets a row to itself.
@@ -123,7 +124,7 @@ page('index.html', {
 <div class="hero-photo">${img(portrait, root, { alt: 'Steven Abrahams holding a coffee, standing in an alcove built from stacked books', sizes: '(max-width: 700px) 100vw, 42vw', eager: true })}</div>
 </section>
 <section aria-labelledby="h-photos"><h2 id="h-photos" class="bar"><a href="photographs.html">Photographs</a></h2><div class="wall">${wall(rows(photos)[0], root, () => 'photographs.html')}</div></section>
-<section aria-labelledby="h-writing"><h2 id="h-writing" class="bar"><a href="writing.html">Writing</a></h2>${list(root)}</section>
+<section aria-labelledby="h-writing"><h2 id="h-writing" class="bar"><a href="writing.html">Writing</a></h2>${list(root, writing.filter((a) => a.home === 'true'))}<p class="more"><a href="writing.html">All writing</a></p></section>
 <section class="riri" aria-labelledby="h-riri"><h2 id="h-riri">RiRi</h2><div class="riri-text">${md(read('content/riri.md'))}<p><a href="${site.riri}">Visit RiRi.studio</a></p></div></section>`,
 });
 

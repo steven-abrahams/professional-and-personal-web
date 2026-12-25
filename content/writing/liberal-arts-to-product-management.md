@@ -1,6 +1,7 @@
 ---
 title: How a creative liberal arts foundation prepared me for a career in product management
 date: 2024-11-14
+home: true
 summary: From film school at NYU to Mojis, Teams and Copilot.
 original: https://www.linkedin.com/pulse/how-creative-liberal-arts-foundation-prepared-me-career-abrahams-yqrac/
 ---
