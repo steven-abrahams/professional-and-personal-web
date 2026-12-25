@@ -70,7 +70,7 @@ function page(file, { title, description = site.description, body, current, cls 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(full)}</title>
 <meta name="description" content="${text(description)}">
-${DRAFTS ? '<meta name="robots" content="noindex">\n<meta name="claude:search" content="Preview of a black-and-white personal website with photographs, writing, a project page and a biography.">\n' : ''}<meta property="og:title" content="${esc(full)}">
+${DRAFTS ? '<meta name="robots" content="noindex">\n<meta name="claude:search" content="Preview of a black-and-white personal website with photographs, writing, a project page and a biography.">\n' : ''}${site.url && file !== '404.html' ? `<link rel="canonical" href="${site.url}/${file === 'index.html' ? '' : file}">\n` : ''}<meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${text(description)}">
 <meta property="og:image" content="${site.url ? `${site.url}/` : root}img/share.jpg">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">

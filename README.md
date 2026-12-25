@@ -24,7 +24,7 @@ Open `dist/index.html`.
 
 ## Publish
 
-GitHub Pages, from Actions > Publish site > Run workflow. In Settings > Pages, set Source to "GitHub Actions" first.
+GitHub Pages at www.stevenabrahams.com, from Actions > Publish site > Run workflow. In Settings > Pages, Source is "GitHub Actions" and the custom domain is set there. The domain is registered at Cloudflare.
 
 ## Design rules
 
