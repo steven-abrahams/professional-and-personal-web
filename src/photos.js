@@ -9,7 +9,7 @@
     at = (i + links.length) % links.length;
     pic.src = links[at].href;
     pic.alt = links[at].querySelector('img').alt;
-    label.textContent = links[at].dataset.title;
+    label.textContent = links[at].dataset.title || '';
   };
   links.forEach((a, i) => a.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;

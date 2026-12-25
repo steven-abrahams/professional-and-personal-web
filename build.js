@@ -43,7 +43,7 @@ const groups = json('content/photos.json');
 const listed = groups.flatMap((g) => g.photos);
 for (const f of fs.readdirSync('photos').filter((f) => /\.(jpe?g|png|tiff?|webp)$/i.test(f))) {
   if (!listed.some((p) => p.file === f)) {
-    console.warn(`photos/${f} is not in content/photos.json, so it was left out. Add a title and alt text.`);
+    console.warn(`photos/${f} is not in content/photos.json, so it was left out. Add alt text.`);
   }
 }
 for (const p of listed) p.im = await image(`photos/${p.file}`, path.parse(p.file).name);
@@ -113,7 +113,7 @@ function rows(items, target = 2) {
 }
 const wall = (items, root, link) => rows(items).map((r) => {
   const total = r.reduce((n, p) => n + p.im.ratio, 0);
-  return `<div class="row">${r.map((p) => `<a style="--r:${p.im.ratio.toFixed(4)}" href="${link(p)}"${link === full ? ` data-title="${text(p.title)}"` : ''}>${img(p.im, root, { alt: p.alt, sizes: `(max-width: 700px) 100vw, ${Math.ceil((100 * p.im.ratio) / total)}vw` })}</a>`).join('')}</div>`;
+  return `<div class="row">${r.map((p) => `<a style="--r:${p.im.ratio.toFixed(4)}" href="${link(p)}"${link === full && p.title ? ` data-title="${text(p.title)}"` : ''}>${img(p.im, root, { alt: p.alt, sizes: `(max-width: 700px) 100vw, ${Math.ceil((100 * p.im.ratio) / total)}vw` })}</a>`).join('')}</div>`;
 }).join('');
 const full = (p) => src(p.im, '');
 

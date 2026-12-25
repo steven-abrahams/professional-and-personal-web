@@ -24,34 +24,34 @@
     "text": "",
     "photos": [
       {"file": "picture-lake.jpg", "title": "Mount Shuksan from Picture Lake", "alt": "Mount Shuksan mirrored in a still lake under a pink sunrise", "lead": true},
-      {"file": "lake-washington-dock.jpg", "title": "Dock, Lake Washington", "alt": "A wooden dock running straight out over choppy blue water, with a bridge and a city skyline on the far shore"},
-      {"file": "ferry-booth.jpg", "title": "Ferry booth", "alt": "An empty booth with tan seats beside a ferry window, looking out at water and a wooded shore"},
-      {"file": "mountain-valley.jpg", "title": "Mountain valley", "alt": "A forested valley between steep mountains, with patches of sun and a river at the bottom"},
+      {"file": "lake-washington-dock.jpg", "alt": "A wooden dock running straight out over choppy blue water, with a bridge and a city skyline on the far shore"},
+      {"file": "ferry-booth.jpg", "alt": "An empty booth with tan seats beside a ferry window, looking out at water and a wooded shore"},
+      {"file": "mountain-valley.jpg", "alt": "A forested valley between steep mountains, with patches of sun and a river at the bottom"},
       {"file": "bridge.jpg", "title": "Under the bridge, Lake Washington", "alt": "Concrete bridge columns and spans seen from the water below"},
-      {"file": "driftwood.jpg", "title": "Driftwood in fog", "alt": "A huge weathered driftwood stump on a stony beach, with trees fading into fog behind it"},
-      {"file": "misty-creek.jpg", "title": "Creek in morning mist", "alt": "Orange light through mist over a shallow creek scattered with stones and driftwood"},
-      {"file": "lake-blue-gold.jpg", "title": "Blue to gold", "alt": "A wide, still lake under a sky that runs from deep blue on the left to gold on the right", "lead": true}
+      {"file": "driftwood.jpg", "alt": "A huge weathered driftwood stump on a stony beach, with trees fading into fog behind it"},
+      {"file": "misty-creek.jpg", "alt": "Orange light through mist over a shallow creek scattered with stones and driftwood"},
+      {"file": "lake-blue-gold.jpg", "alt": "A wide, still lake under a sky that runs from deep blue on the left to gold on the right", "lead": true}
     ]
   },
   {
     "title": "Europe",
     "text": "",
     "photos": [
-      {"file": "montmartre.jpg", "title": "Place du Tertre, Montmartre", "alt": "Painters and their easels on a wet cobbled square in Paris, with the dome of Sacré-Cœur behind"},
-      {"file": "amsterdam-cyclist.jpg", "title": "Cyclist, Amsterdam", "alt": "A man riding a city bicycle one-handed, sharp against a blurred street"},
-      {"file": "amsterdam-canal.jpg", "title": "Houseboat, Amsterdam", "alt": "A bright red houseboat on a canal lined with tall brick houses"},
-      {"file": "ferraris.jpg", "title": "Two Ferraris at dusk, Italy", "alt": "A red Ferrari and a white Ferrari parked on a stone terrace above a town at dusk"}
+      {"file": "montmartre.jpg", "alt": "Painters and their easels on a wet cobbled square in Paris, with the dome of Sacré-Cœur behind"},
+      {"file": "amsterdam-cyclist.jpg", "alt": "A man riding a city bicycle one-handed, sharp against a blurred street"},
+      {"file": "amsterdam-canal.jpg", "alt": "A bright red houseboat on a canal lined with tall brick houses"},
+      {"file": "ferraris.jpg", "alt": "A red Ferrari and a white Ferrari parked on a stone terrace above a town at dusk"}
     ]
   },
   {
     "title": "Favorites",
     "text": "",
     "photos": [
-      {"file": "desert-rocks.jpg", "title": "Desert rocks", "alt": "Orange boulders leaning against each other under a clear blue sky, seen from below", "lead": true},
+      {"file": "desert-rocks.jpg", "alt": "Orange boulders leaning against each other under a clear blue sky, seen from below", "lead": true},
       {"file": "desert-moon.jpg", "title": "Moon, Death Valley", "alt": "A full yellow moon over bare desert hills at dusk"},
       {"file": "badlands.jpg", "title": "Badlands, Death Valley", "alt": "Folded golden badlands in front of dark ridges"},
       {"file": "dahlia.jpg", "title": "Dahlia", "alt": "A white dahlia with an orange center against black", "lead": true},
-      {"file": "oaks.jpg", "title": "Oaks at sundown", "alt": "Two bare oak trees on a grassy hillside with the sun low behind them"},
+      {"file": "oaks.jpg", "alt": "Two bare oak trees on a grassy hillside with the sun low behind them"},
       {"file": "pink-macro.jpg", "title": "After rain", "alt": "Close view of a pink daisy covered in water drops"},
       {"file": "ivy-building.jpg", "title": "Ivy and vending machines, Japan", "alt": "Black and white photograph of an ivy-covered building with vending machines and overhead wires", "lead": true}
     ]
