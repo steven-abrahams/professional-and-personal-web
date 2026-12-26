@@ -36,8 +36,9 @@ const src = (im, root, w = im.widths.at(-1)) => `${root}img/${im.name}-${w}.jpg`
 const img = (im, root, { alt, sizes, eager }) =>
   `<img src="${src(im, root)}" srcset="${im.widths.map((w) => `${src(im, root, w)} ${w}w`).join(', ')}" sizes="${sizes}" width="${im.w}" height="${im.h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 
-const portrait = await image('assets/portrait.jpg', 'steven-abrahams', { mono: true });
-await sharp('assets/portrait.jpg').rotate().grayscale().resize(1200, 630, { position: sharp.gravity.center }).jpeg({ quality: 84 }).toFile(`${OUT}/img/share.jpg`);
+const homePhoto = await image('assets/home.jpg', 'steven-abrahams-rainier', { mono: true });
+const aboutPhoto = await image('assets/about.jpg', 'steven-abrahams-desert', { mono: true });
+await sharp('assets/home.jpg').rotate().extract({ left: 0, top: 615, width: 1449, height: 761 }).grayscale().resize(1200, 630).jpeg({ quality: 84 }).toFile(`${OUT}/img/share.jpg`);
 
 const groups = json('content/photos.json');
 const listed = groups.flatMap((g) => g.photos);
@@ -129,7 +130,7 @@ page('index.html', {
   cls: 'is-home',
   body: (root) => `<section class="hero">
 <div class="hero-text"><h1>Steven Abrahams</h1><p>${text(site.intro)}</p></div>
-<div class="hero-photo">${img(portrait, root, { alt: 'Steven Abrahams holding a coffee, standing in an alcove built from stacked books', sizes: '(max-width: 700px) 100vw, 42vw', eager: true })}</div>
+<div class="hero-photo">${img(homePhoto, root, { alt: 'Steven Abrahams in a cap and down jacket beside a misty lake, with Mount Rainier behind him', sizes: '(max-width: 700px) 100vw, 42vw', eager: true })}</div>
 </section>
 ${featured ? feature(root, featured) : ''}<section aria-labelledby="h-photos"><h2 id="h-photos" class="bar"><a href="photographs.html">Photographs</a></h2><div class="wall">${wall(rows(photos)[0], root, () => 'photographs.html')}</div></section>
 <section aria-labelledby="h-writing"><h2 id="h-writing" class="bar"><a href="writing.html">Writing</a></h2>${list(root, writing.filter((a) => a.home === 'true'))}<p class="more"><a href="writing.html">All writing</a></p></section>
@@ -160,7 +161,7 @@ page('riri.html', {
 
 page('about.html', {
   title: 'About', current: 'about',
-  body: (root) => `<div class="about"><div class="about-photo">${img(portrait, root, { alt: 'Steven Abrahams standing in an alcove built from stacked books', sizes: '(max-width: 700px) 100vw, 40vw', eager: true })}</div>
+  body: (root) => `<div class="about"><div class="about-photo">${img(aboutPhoto, root, { alt: 'Steven Abrahams in a cap and black-rimmed glasses, with desert and rock hills behind him', sizes: '(max-width: 700px) 100vw, 40vw', eager: true })}</div>
 <div class="about-text"><h1>About</h1>${md(read('content/about.md'))}
 <table><caption>Work and school</caption><tbody>${json('content/career.json').map(([y, w, d]) => `<tr><td>${y}</td><th scope="row">${w}</th><td>${text(d)}</td></tr>`).join('')}</tbody></table></div></div>`,
 });
