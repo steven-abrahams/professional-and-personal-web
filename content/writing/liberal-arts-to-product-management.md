@@ -3,6 +3,8 @@ title: How a creative liberal arts foundation prepared me for a career in produc
 date: 2024-11-14
 home: true
 summary: From film school at NYU to Mojis, Teams and Copilot.
+topic: Work and people
+related: humanizing-generative-ai, humans-desire
 original: https://www.linkedin.com/pulse/how-creative-liberal-arts-foundation-prepared-me-career-abrahams-yqrac/
 ---
 In the early 1990s, I stepped into [Tisch Film at NYU](https://tisch.nyu.edu/) with a deep-seated belief that documentary storytelling could open people's minds and fill my desire to be in a creative career that checked a lot of the boxes I wanted out of life. I was drawn to the potential of film as a form of activism, a way to light up untold stories of people, social issues, and broaden perspectives. My aim was simple yet powerful: to share the lives of people who often went unnoticed and to offer an unfiltered view into their experiences. I was inspired by some of the filmmakers that were using film to highlight pivotal times across the American experience.

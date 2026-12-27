@@ -2,6 +2,8 @@
 title: Do agents have product truth yet?
 date: 2024-11-13
 summary: What AI agents could and couldn’t do in November 2024.
+topic: Agents and ecosystems
+related: rethinking-agents, value-explorer-framework
 original: https://www.linkedin.com/pulse/do-agents-have-product-truth-yet-steven-abrahams-zelsc
 ---
 ## The path ahead to realistic agentic AI
