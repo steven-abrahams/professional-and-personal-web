@@ -2,11 +2,14 @@
 title: Humanizing generative AI: insights for designers and product teams
 date: 2024-11-12
 home: true
+image: fuji-lantern
 summary: An anthropologist’s view of AI agents: trust, identity and ritual.
 topic: Living with AI
 related: humans-desire, do-agents-have-product-truth
 original: https://www.linkedin.com/pulse/humanizing-generative-ai-insights-designers-product-teams-abrahams-ehwtc
 ---
+![Illustration of a woman, hand to chin, studying humanoid robots and faces drawn half as people, half as machines](people-and-agents.png)
+
 In the age of generative AI, digital agents can increasingly (and perhaps worryingly) occupy roles traditionally held by humans. Suffice to say, these agents are more than tools; they’re actors in a cultural landscape, reflecting our instructions, assumptions, needs, and even aspirations. By looking at GenAI from an anthropological perspective, we can better understand its place in our daily lives and consider its profound implications for design, user research, and product management.
 
 ## Agents reflecting cultural constructs

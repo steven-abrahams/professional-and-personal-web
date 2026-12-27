@@ -1,6 +1,7 @@
 ---
 title: Giving people time to finish their thoughts
 date: 2024-12-08
+image: ferry-booth
 summary: On being interrupted in meetings, and doing the interrupting.
 topic: Work and people
 related: ground-school, manifesting-2027

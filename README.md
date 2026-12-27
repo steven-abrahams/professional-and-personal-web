@@ -10,7 +10,8 @@ A small static site: bio, photographs, RiRi and writing. Plain HTML and CSS, bui
 | Timeline | `content/timeline.json`. `art` names a poster drawn in `src/timeline-art.js`; the same circle is in the middle of each. |
 | Resume | Replace `static/steven-abrahams-resume.pdf`, keeping the file name. Leave the phone number out: this repository is public. |
 | Prototypes | Add an entry to `content/prototypes.json`: title, address, summary and a short note. `after` is how many essays come before it; on the Essays page, Prototypes follows the topic that reaches that number. `home: true` also lists it on the home page. |
-| Writing | Add a Markdown file to `content/writing/`. Files with `draft: true` never reach the public site. `home: true` also lists the piece on the home page. `featured: true` puts the newest such piece right under the opening of the home page. `original:` adds a link to where the piece first appeared. `topic:` sets its heading on the Essays page; a new name makes a new heading. `related:` names the essays under Read next, by file name without `.md`, separated by commas; the first two published ones show, and any gap is filled from the same topic. |
+| Writing | Add a Markdown file to `content/writing/`. Files with `draft: true` never reach the public site. `home: true` also lists the piece on the home page. `featured: true` puts the newest such piece right under the opening of the home page. `original:` adds a link to where the piece first appeared. `image:` names the photograph for its sharing image, without `.jpg`; leave it out and the portrait is used. `topic:` sets its heading on the Essays page; a new name makes a new heading. `related:` names the essays under Read next, by file name without `.md`, separated by commas; the first two published ones show, and any gap is filled from the same topic. |
+| Pictures in an essay | Put the file in `content/writing/images/`, then add a line of its own where it belongs: `![What it shows](file.jpg "Optional caption")`. |
 | Bio | `content/about.md` and `content/timeline.json` |
 | RiRi | `content/riri.md` |
 | Intro line and links | `content/site.json` |
@@ -32,6 +33,10 @@ GitHub Pages at www.stevenabrahams.com, from Actions > Publish site > Run workfl
 ## Search engines
 
 The build writes `sitemap.xml`, `robots.txt`, page titles and descriptions, and structured facts about Steven and each essay. The home title and description are in `content/site.json`.
+
+## Sharing images
+
+Each essay and main page gets its own image for shared links: the page title and an uncropped photograph on black, made during the build as `img/share-<page>.jpg`. Essays name their photograph with `image:`; the main pages name theirs in `build.js`. The home page uses the portrait.
 
 ## Design rules
 
