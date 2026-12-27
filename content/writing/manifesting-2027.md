@@ -2,12 +2,14 @@
 title: Manifesting 2027
 date: 2026-12-26
 featured: true
-image: lake-blue-gold
+image: mountain-valley
 summary: Instead of predictions, a set of hopes for things I’d like to see in 2027.
 topic: Work and people
 related: why-i-built-riri-with-ai, giving-people-time
 original: https://www.linkedin.com/pulse/manifesting-2027-steven-abrahams-rxl3c
 ---
+![A forested valley between steep mountains, with patches of sun and a river at the bottom](mountain-valley.jpg)
+
 Rather than come up with a set of predictions which will come back to haunt me, or surely be wrong, I thought I'd draft a set of hopes for things I'd like to see in 2027. Thanks in advance for your comments and thoughts.
 
 ## 1. Employees take back leverage
