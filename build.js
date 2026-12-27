@@ -115,10 +115,16 @@ ${script ? `<script src="${root}${v(script)}"></script>\n` : ''}</body>
 }
 
 const month = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
-const list = (root, items = writing) => `<ul class="titles">${items.map((a) => `<li><a href="${root}writing/${a.slug}.html"><span class="t">${title(a.title)}</span><span class="s">${text(a.summary)}${a.draft ? ' (Draft, not published)' : ''}</span><span class="d">${month(a.date)}</span></a></li>`).join('')}</ul>`;
+const essayRow = (root) => (a) => `<li><a href="${root}writing/${a.slug}.html"><span class="t">${title(a.title)}</span><span class="s">${text(a.summary)}${a.draft ? ' (Draft, not published)' : ''}</span><span class="d">${month(a.date)}</span></a></li>`;
 
 const prototypes = json('content/prototypes.json');
-const protoList = (items) => `<ul class="titles">${items.map((p) => `<li><a href="${esc(p.url)}"><span class="t">${title(p.title)}</span><span class="s">${text(p.summary)}</span><span class="d">${text(p.note)}</span></a></li>`).join('')}</ul>`;
+const protoRow = (p) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="t">${title(p.title)}</span><span class="s">${text(p.summary)}</span><span class="d">${text(p.note)}<span class="unseen"> (opens in a new tab)</span></span></a></li>`;
+// Essays, newest first, with each prototype set after the number of essays it asks for.
+const list = (root, essays = writing, protos = prototypes) => {
+  const out = essays.map(essayRow(root));
+  protos.forEach((p) => out.splice(p.after, 0, protoRow(p)));
+  return `<ul class="titles">${out.join('')}</ul>`;
+};
 
 // Photos are grouped into rows that fill the full width without cropping.
 // A photo marked "lead": true gets a row to itself.
@@ -161,7 +167,7 @@ page('index.html', {
 <div class="hero-photo">${img(homePhoto, root, { alt: 'Steven Abrahams in a cap and down jacket beside a misty lake, with Mount Rainier behind him', sizes: '(max-width: 700px) 100vw, 42vw', eager: true })}</div>
 </section>
 ${featured ? feature(root, featured) : ''}<section aria-labelledby="h-photos"><h2 id="h-photos" class="bar"><a href="photographs.html">Photographs</a></h2>${prints(root)}<p class="prints-more"><a href="photographs.html">All photographs</a></p></section>
-<section aria-labelledby="h-writing"><h2 id="h-writing" class="bar"><a href="writing.html">Essays and Prototypes</a></h2>${protoList(prototypes.filter((p) => p.home))}${list(root, writing.filter((a) => a.home === 'true'))}<p class="more"><a href="writing.html">All essays and prototypes</a></p></section>
+<section aria-labelledby="h-writing"><h2 id="h-writing" class="bar"><a href="writing.html">Essays and Prototypes</a></h2>${list(root, writing.filter((a) => a.home === 'true'), prototypes.filter((p) => p.home))}<p class="more"><a href="writing.html">All essays and prototypes</a></p></section>
 <section class="riri" aria-labelledby="h-riri"><h2 id="h-riri">RiRi</h2><div class="riri-text">${md(read('content/riri.md'))}<p><a href="${site.riri}">Visit RiRi.studio</a></p></div></section>`,
 });
 
@@ -177,7 +183,7 @@ page('photographs.html', {
 page('writing.html', {
   title: 'Essays and Prototypes', current: 'writing', seo: `Essays and prototypes on product management, ecosystems and AI – ${site.name}`,
   description: 'Essays and prototypes by Steven Abrahams on product management, software ecosystems, AI agents and the future of work.',
-  body: (root) => `<h1 class="big">Essays and Prototypes</h1>${protoList(prototypes)}${list(root)}<p class="note">I also write about product management and agents <a href="${site.linkedin}">on LinkedIn</a>.</p>`,
+  body: (root) => `<h1 class="big">Essays and Prototypes</h1>${list(root)}<p class="note">I also write about product management and agents <a href="${site.linkedin}">on LinkedIn</a>.</p>`,
 });
 for (const a of writing) {
   page(`writing/${a.slug}.html`, {

@@ -9,7 +9,7 @@ A small static site: bio, photographs, RiRi and writing. Plain HTML and CSS, bui
 | Photographs | Put the file in `photos/`, then add it to a group in `content/photos.json` with alt text. A `title` is optional and shows only in the full-screen view. The order there is the order on the site. Empty groups are hidden. `"lead": true` gives a photo its own full-width row. One photo per subject. |
 | Timeline | `content/timeline.json`. `art` names a poster drawn in `src/timeline-art.js`; the same circle is in the middle of each. |
 | Resume | Replace `static/steven-abrahams-resume.pdf`, keeping the file name. Leave the phone number out: this repository is public. |
-| Prototypes | Add an entry to `content/prototypes.json`: title, address, summary and a short note. `home: true` also lists it on the home page. |
+| Prototypes | Add an entry to `content/prototypes.json`: title, address, summary and a short note. `after` is how many essays come before it. `home: true` also lists it on the home page. |
 | Writing | Add a Markdown file to `content/writing/`. Files with `draft: true` never reach the public site. `home: true` also lists the piece on the home page. `featured: true` puts the newest such piece right under the opening of the home page. `original:` adds a link to where the piece first appeared. |
 | Bio | `content/about.md` and `content/timeline.json` |
 | RiRi | `content/riri.md` |
