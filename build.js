@@ -1,6 +1,7 @@
 // Builds the site into dist/. `--drafts` also includes writing marked `draft: true`.
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { marked } from 'marked';
 import sharp from 'sharp';
 
@@ -21,6 +22,8 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync('static', OUT, { recursive: true });
 fs.copyFileSync('src/style.css', `${OUT}/style.css`);
 fs.copyFileSync('src/photos.js', `${OUT}/photos.js`);
+// The address of the styles and script changes with their content, so browsers never mix old and new.
+const v = (f) => `${f}?v=${createHash('sha256').update(fs.readFileSync(`src/${f}`)).digest('hex').slice(0, 8)}`;
 fs.mkdirSync(`${OUT}/img`, { recursive: true });
 
 // ---- Images. EXIF (including location) is stripped; colour is converted to sRGB. ----
@@ -76,7 +79,7 @@ ${DRAFTS ? '<meta name="robots" content="noindex">\n<meta name="claude:search" c
 <meta property="og:image" content="${site.url ? `${site.url}/` : root}img/share.jpg">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}fonts/adventor.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="${root}style.css">
+<link rel="stylesheet" href="${root}${v('style.css')}">
 </head>
 <body class="${cls}">
 <a class="skip" href="#main">Skip to content</a>
@@ -91,7 +94,7 @@ ${body(root)}
 <p class="foot-links"><a href="${site.linkedin}">LinkedIn</a><a href="${site.instagram}">Instagram</a><a href="${site.riri}">RiRi.studio</a></p>
 <p>The views here are mine and not Microsoft’s. I built this site with Claude.</p>
 </footer>
-${script ? `<script src="${root}${script}"></script>\n` : ''}</body>
+${script ? `<script src="${root}${v(script)}"></script>\n` : ''}</body>
 </html>
 `;
   fs.mkdirSync(path.dirname(`${OUT}/${file}`), { recursive: true });
@@ -118,13 +121,10 @@ const wall = (items, root, link) => rows(items).map((r) => {
 }).join('');
 const full = (p) => src(p.im, '');
 
-// The newest piece marked `featured: true` sits under the opening of the home page, with its section headings.
+// The newest piece marked `featured: true` sits under the opening of the home page.
 const featured = writing.find((a) => a.featured === 'true');
-const feature = (root, a) => {
-  const parts = [...a.body.matchAll(/^## (?:\d+\. )?(.+)$/gm)].map((m) => `<li><span>${title(m[1])}</span></li>`).join('');
-  return `<section class="feature" aria-labelledby="h-feature"><div><h2 id="h-feature"><a href="${root}writing/${a.slug}.html">${title(a.title)}</a></h2><p>${text(a.summary)}</p><p class="d">${month(a.date)}</p><p><a href="${root}writing/${a.slug}.html">Read it</a></p></div>${parts ? `<ol>${parts}</ol>` : ''}</section>
+const feature = (root, a) => `<section class="feature" aria-labelledby="h-feature"><h2 id="h-feature"><a href="${root}writing/${a.slug}.html">${title(a.title)}</a></h2><div><p>${text(a.summary)}</p><p><a href="${root}writing/${a.slug}.html">Read the essay</a></p></div></section>
 `;
-};
 
 page('index.html', {
   cls: 'is-home',
