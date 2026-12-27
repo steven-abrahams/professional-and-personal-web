@@ -7,7 +7,8 @@
       {"file": "reflection-lake.jpg", "title": "Reflection Lake, sunrise", "alt": "Sunlit Mount Rainier above a misty lake, with fireweed and a frosted fir in front", "lead": true},
       {"file": "milky-way-snag.jpg", "title": "Milky Way over the ridge", "alt": "The Milky Way rising over a black ridgeline with a dead tree in silhouette", "lead": true},
       {"file": "moss-stream.jpg", "title": "Stream and moss", "alt": "White water blurred over dark rocks and bright green moss"},
-      {"file": "rainier-stars.jpg", "title": "Mount Rainier under stars", "alt": "Snow on Mount Rainier against a blue night sky with stars"}
+      {"file": "rainier-stars.jpg", "title": "Mount Rainier under stars", "alt": "Snow on Mount Rainier against a blue night sky with stars"},
+      {"file": "crag-and-cloud.jpg", "alt": "Black and white photograph of a snow-streaked rocky crag above a glacier, with a bank of cloud rolling in", "lead": true}
     ]
   },
   {
@@ -30,6 +31,9 @@
       {"file": "bridge.jpg", "title": "Under the bridge, Lake Washington", "alt": "Concrete bridge columns and spans seen from the water below"},
       {"file": "driftwood.jpg", "alt": "A huge weathered driftwood stump on a stony beach, with trees fading into fog behind it"},
       {"file": "misty-creek.jpg", "alt": "Orange light through mist over a shallow creek scattered with stones and driftwood"},
+      {"file": "sea-stacks.jpg", "alt": "Tall sea stacks beside a still pool on a pebble beach, under streaked clouds and a pink haze", "lead": true},
+      {"file": "snowy-firs.jpg", "alt": "A hillside of snow-covered firs fading into white fog"},
+      {"file": "twin-peak-mist.jpg", "alt": "Black and white photograph of a double-topped rock peak above dark forest, with mist drifting across it"},
       {"file": "lake-blue-gold.jpg", "alt": "A wide, still lake under a sky that runs from deep blue on the left to gold on the right", "lead": true}
     ]
   },
@@ -53,7 +57,9 @@
       {"file": "dahlia.jpg", "title": "Dahlia", "alt": "A white dahlia with an orange center against black", "lead": true},
       {"file": "oaks.jpg", "alt": "Two bare oak trees on a grassy hillside with the sun low behind them"},
       {"file": "pink-macro.jpg", "title": "After rain", "alt": "Close view of a pink daisy covered in water drops"},
-      {"file": "ivy-building.jpg", "title": "Ivy and vending machines, Japan", "alt": "Black and white photograph of an ivy-covered building with vending machines and overhead wires", "lead": true}
+      {"file": "ivy-building.jpg", "title": "Ivy and vending machines, Japan", "alt": "Black and white photograph of an ivy-covered building with vending machines and overhead wires"},
+      {"file": "hat-shop.jpg", "alt": "A bicycle with one large and one small wheel leaning outside a dark wooden shopfront with straw hats in the window"},
+      {"file": "soaring-bird.jpg", "alt": "A dark bird of prey with its wings spread, alone against plain white", "lead": true}
     ]
   }
 ]
