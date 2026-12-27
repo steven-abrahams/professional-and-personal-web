@@ -213,7 +213,7 @@
     hold = null;
   };
   addEventListener('pointerup', drop);
-  addEventListener('pointercancel', drop);
+  addEventListener('pointercancel', () => { if (hold) { hold = null; settle(); } });
   wall.addEventListener('dragstart', (e) => { if (inDeck()) e.preventDefault(); });
   addEventListener('keydown', (e) => {
     if (!inDeck() || box.open || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -275,7 +275,7 @@
     const a = e.target.closest('a');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
-    if (dragged) return;
+    if (dragged) { dragged = false; return; } // The end of a drag is not a click.
     if (inDeck() && a !== front()) return bring(links.indexOf(a));
     show(links.indexOf(a));
     history.pushState({ opened: true }, '', `#${a.id}`);

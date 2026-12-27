@@ -234,7 +234,7 @@ ${featured ? feature(root, featured) : ''}<section aria-labelledby="h-photos"><h
 <section class="riri" aria-labelledby="h-riri"><h2 id="h-riri">RiRi</h2><div class="riri-text">${md(read('content/riri.md'))}<p><a href="${site.riri}">Visit RiRi.studio</a></p></div></section>`,
 });
 
-// What is in the camera bag, from content/equipment.json. It closes the Photographs page.
+// What is in the camera bag, from content/equipment.json. It has its own view on the Photographs page.
 const equipment = () => `<section id="equipment"><h2 class="bar" tabindex="-1">Equipment</h2><div class="gear">${json('content/equipment.json').map((g) => `<section><h3>${text(g.title)}</h3><div>${g.note ? `<p>${text(g.note)}</p>` : ''}<ul>${g.items.map((t) => `<li>${text(t)}</li>`).join('')}</ul></div></section>`).join('')}</div></section>`;
 
 page('photographs.html', {

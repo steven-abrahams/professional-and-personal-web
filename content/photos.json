@@ -4,7 +4,7 @@
     "text": "",
     "black": true,
     "photos": [
-      {"file": "reflection-lake.jpg", "title": "Reflection Lake, sunrise", "alt": "Sunlit Mount Rainier above a misty lake, with fireweed and a frosted fir in front", "lead": true},
+      {"file": "reflection-lake.jpg", "title": "Reflection Lake, sunrise", "alt": "Sunlit Mount Rainier above a misty lake, with fireweed and a frosted fir in front"},
       {"file": "moss-stream.jpg", "title": "Stream and moss", "alt": "White water blurred over dark rocks and bright green moss"},
       {"file": "dusk-tarn.jpg", "alt": "A still alpine lake at dusk reflecting tall firs, pink clouds and a snowy peak"},
       {"file": "blue-glacier.jpg", "alt": "A blue-shadowed glacier spilling between jagged peaks, with wisps of cloud under a clear sky"},
@@ -17,7 +17,7 @@
     "text": "",
     "black": true,
     "photos": [
-      {"file": "milky-way-snag.jpg", "title": "Milky Way over the ridge", "alt": "The Milky Way rising over a black ridgeline with a dead tree in silhouette", "lead": true},
+      {"file": "milky-way-snag.jpg", "title": "Milky Way over the ridge", "alt": "The Milky Way rising over a black ridgeline with a dead tree in silhouette"},
       {"file": "milky-way-firs.jpg", "alt": "The Milky Way glowing in blue, white and rust above a dark line of firs, with a black cloud to one side"},
       {"file": "tarn-stars.jpg", "alt": "Stars over a dark alpine lake, with tall firs in silhouette and snowy Mount Rainier in the distance"},
       {"file": "rainier-stars.jpg", "title": "Mount Rainier under stars", "alt": "Snow on Mount Rainier against a blue night sky with stars"},
@@ -34,12 +34,12 @@
     "id": "mount-baker",
     "text": "",
     "photos": [
-      {"file": "picture-lake.jpg", "title": "Mount Shuksan from Picture Lake", "alt": "Mount Shuksan mirrored in a still lake under a pink sunrise", "lead": true},
+      {"file": "picture-lake.jpg", "title": "Mount Shuksan from Picture Lake", "alt": "Mount Shuksan mirrored in a still lake under a pink sunrise"},
       {"file": "baker-firs.jpg", "alt": "Snow-covered Mount Baker under a clear blue sky, with firs in silhouette in front"},
       {"file": "baker-glacier.jpg", "alt": "Close view of glaciers and rock ridges high on Mount Baker, touched by low sun"},
       {"file": "baker-blue-lake.jpg", "alt": "Mount Baker beyond a deep blue mountain lake ringed with firs"},
       {"file": "ember-peaks.jpg", "alt": "Jagged mountains in deep blue shadow, with low sun catching the highest peak in red"},
-      {"file": "autumn-slope.jpg", "alt": "A mountainside in autumn, with scarlet leaves in front and grey scree behind", "lead": true}
+      {"file": "autumn-slope.jpg", "alt": "A mountainside in autumn, with scarlet leaves in front and grey scree behind"}
     ]
   },
   {
@@ -47,7 +47,7 @@
     "id": "japan",
     "text": "",
     "photos": [
-      {"file": "fuji-cherry.jpg", "title": "Cherry trees and Mount Fuji", "alt": "Mount Fuji across a lake with pink cherry trees in the foreground", "lead": true},
+      {"file": "fuji-cherry.jpg", "title": "Cherry trees and Mount Fuji", "alt": "Mount Fuji across a lake with pink cherry trees in the foreground"},
       {"file": "fuji-lantern.jpg", "title": "Lantern", "alt": "A paper lantern painted with Mount Fuji, with the mountain itself behind it"},
       {"file": "fuji-summit.jpg", "title": "Summit of Mount Fuji", "alt": "The snow-covered summit of Mount Fuji with a single cloud above it"},
       {"file": "fuji-red-blossom.jpg", "alt": "Mount Fuji under a blue sky, seen through branches of deep pink blossom"},
@@ -76,8 +76,8 @@
       {"file": "twin-peak-mist.jpg", "alt": "Black and white photograph of a double-topped rock peak above dark forest, with mist drifting across it"},
       {"file": "coastal-forest.jpg", "alt": "Low sun lighting the mist between tall trees in a coastal forest"},
       {"file": "wildflower-meadow.jpg", "alt": "A hillside meadow full of pink and yellow wildflowers below a line of mountains"},
-      {"file": "last-light-ridge.jpg", "alt": "The last warm light along a rocky mountain ridge above dark forest", "lead": true},
-      {"file": "lake-blue-gold.jpg", "alt": "A wide, still lake under a sky that runs from deep blue on the left to gold on the right", "lead": true}
+      {"file": "last-light-ridge.jpg", "alt": "The last warm light along a rocky mountain ridge above dark forest"},
+      {"file": "lake-blue-gold.jpg", "alt": "A wide, still lake under a sky that runs from deep blue on the left to gold on the right"}
     ]
   },
   {
@@ -96,7 +96,7 @@
     "photos": [
       {"file": "desert-rocks.jpg", "alt": "Orange boulders leaning against each other under a clear blue sky, seen from below"},
       {"file": "joshua-tree-boulders.jpg", "alt": "A Joshua tree in front of stacked, rounded boulders under a deep blue sky"},
-      {"file": "joshua-tree.jpg", "title": "Joshua Tree", "alt": "A wide view of rounded golden boulders and desert brush under a deep teal sky", "lead": true},
+      {"file": "joshua-tree.jpg", "title": "Joshua Tree", "alt": "A wide view of rounded golden boulders and desert brush under a deep teal sky"},
       {"file": "desert-moon.jpg", "title": "Moon, Death Valley", "alt": "A full yellow moon over bare desert hills at dusk"},
       {"file": "badlands.jpg", "title": "Badlands, Death Valley", "alt": "Folded golden badlands in front of dark ridges"},
       {"file": "dahlia.jpg", "title": "Dahlia", "alt": "A white dahlia with an orange center against black"},
@@ -105,7 +105,7 @@
       {"file": "soaring-bird.jpg", "alt": "A dark bird of prey with its wings spread, alone against plain white"},
       {"file": "pink-macro.jpg", "title": "After rain", "alt": "Close view of a pink daisy covered in water drops"},
       {"file": "curving-trunks.jpg", "alt": "Pale, curving tree trunks standing in dark woods"},
-      {"file": "bay-bridge-fireboat.jpg", "alt": "A red fireboat under the Bay Bridge, with a bright blue sky above", "lead": true}
+      {"file": "bay-bridge-fireboat.jpg", "alt": "A red fireboat under the Bay Bridge, with a bright blue sky above"}
     ]
   }
 ]
