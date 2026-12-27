@@ -1,3 +1,4 @@
 adventor.woff and adventor-bold.woff are subsets of TeX Gyre Adventor by the GUST e-foundry
 (B. Jackowski and J. M. Nowacki), based on URW Gothic L. Used under the GUST Font License:
 https://www.gust.org.pl/projects/e-foundry/licenses
+assets/adventor.otf in the repository is adventor.woff unpacked, used to draw the sharing images.

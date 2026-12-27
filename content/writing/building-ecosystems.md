@@ -1,6 +1,7 @@
 ---
 title: Building ecosystems: lessons in advocacy and execution
 date: 2024-12-03
+image: moss-stream
 summary: Ten years of building app and agent ecosystems.
 original: https://www.linkedin.com/pulse/building-ecosystems-lessons-advocacy-execution-steven-abrahams-3flxc
 ---

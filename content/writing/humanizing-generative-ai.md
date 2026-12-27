@@ -2,6 +2,7 @@
 title: Humanizing generative AI: insights for designers and product teams
 date: 2024-11-12
 home: true
+image: fuji-lantern
 summary: An anthropologist’s view of AI agents: trust, identity and ritual.
 original: https://www.linkedin.com/pulse/humanizing-generative-ai-insights-designers-product-teams-abrahams-ehwtc
 ---

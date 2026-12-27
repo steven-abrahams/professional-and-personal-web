@@ -1,6 +1,7 @@
 ---
 title: The Value Explorer Framework
 date: 2025-05-03
+image: mountain-valley
 summary: Jobs-to-be-Done isn’t enough for product managers working with agents.
 original: https://www.linkedin.com/pulse/value-explorer-framework-steven-abrahams-ramdc
 ---

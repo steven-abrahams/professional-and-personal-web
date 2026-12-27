@@ -2,6 +2,7 @@
 title: Humans, desire and shaping the narrative of our relationship with AI
 date: 2023-12-22
 home: true
+image: dahlia
 summary: Reading Michael Pollan’s The Botany of Desire and thinking about AI.
 original: https://www.linkedin.com/pulse/humans-desire-shaping-narrative-our-relationship-ai-steven-abrahams-2psnc
 ---

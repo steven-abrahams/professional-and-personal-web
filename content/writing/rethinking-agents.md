@@ -1,6 +1,7 @@
 ---
 title: Rethinking agents: more than apps, true SMEs and co-collaborators for the future of work
 date: 2024-11-11
+image: bridge
 summary: The difference between apps and agents, and why it matters.
 original: https://www.linkedin.com/pulse/rethinking-agents-more-than-apps-true-smes-future-work-abrahams-zk7gc/
 ---

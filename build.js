@@ -57,6 +57,46 @@ for (const p of listed) p.im = await image(`photos/${p.file}`, path.parse(p.file
 const photos = listed;
 const series = groups.filter((g) => g.photos.length); // Empty groups stay off the site.
 
+// ---- Sharing images: what LinkedIn, Messages and others show beside a link. ----
+// A black card with the page title, a photograph (never cropped) and the name. Without a photograph, the portrait.
+// The text needs assets/adventor.otf, the same font as static/fonts/adventor.woff: the image library cannot read .woff.
+const CARD = { w: 1200, h: 630, pad: 48 };
+const PORTRAIT = { file: 'img/share.jpg', alt: 'Steven Abrahams beside a misty lake, with Mount Rainier behind him' };
+const cardText = (markup, size, width, spacing) => sharp({ text: { text: `<span foreground="white" letter_spacing="${Math.round(size * spacing * 1024)}">${markup}</span>`, font: `TeX Gyre Adventor ${size}`, fontfile: 'assets/adventor.otf', width: Math.floor(width), spacing: Math.round(size * 0.1), dpi: 72, rgba: true } }).png().toBuffer({ resolveWithObject: true });
+async function shareImage(slug, heading, picture) {
+  if (!picture) return PORTRAIT;
+  const photo = photos.find((p) => p.im.name === picture);
+  if (!photo && !picture.file) {
+    console.warn(`"${picture}", the sharing image for ${slug}, is not a photograph on the site, so the portrait is used.`);
+    return PORTRAIT;
+  }
+  const { w, h, pad } = CARD;
+  const { file, alt, mono } = photo ? { file: `photos/${photo.file}`, alt: photo.alt } : picture;
+  const { width, height } = (await sharp(file).metadata()).autoOrient;
+  // Upright and square photographs stand beside the title; wide ones sit under it.
+  const beside = width / height < 1.2;
+  const base = sharp(file).rotate().resize(w, beside ? h : 420, { fit: 'inside' });
+  const shot = await (mono ? base.grayscale() : base).toBuffer({ resolveWithObject: true });
+  const left = w - shot.info.width;
+  const room = beside ? { w: left - 2 * pad, h: h - 3 * pad - 24 } : { w: w - 2 * pad, h: h - shot.info.height - 1.75 * pad };
+  // The largest title that fits. Like the headlines, it never breaks inside a hyphenated word.
+  const markup = text(heading).replace(/\w+-\w+/g, '<span allow_breaks="false">$&</span>');
+  let words;
+  for (let size = 88; size >= 28; size -= 2) {
+    words = await cardText(markup, size, room.w, -0.02);
+    if (words.info.width <= room.w && words.info.height <= room.h) break;
+  }
+  const name = await cardText(esc(site.name.toUpperCase()), 20, left - 1.25 * pad, 0.12);
+  await sharp({ create: { width: w, height: h, channels: 3, background: '#000' } })
+    .composite([
+      { input: shot.data, left, top: h - shot.info.height },
+      { input: words.data, left: pad, top: pad },
+      { input: name.data, left: pad, top: h - pad - name.info.height },
+    ])
+    .jpeg({ quality: 84, mozjpeg: true }).toFile(`${OUT}/img/share-${slug}.jpg`);
+  return { file: `img/share-${slug}.jpg`, alt };
+}
+
 // ---- Writing ----
 const writing = fs.readdirSync('content/writing').filter((f) => f.endsWith('.md')).map((f) => {
   const [, head, body] = read(`content/writing/${f}`).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
@@ -72,7 +112,7 @@ const PERSON = { '@type': 'Person', '@id': `${site.url}/#person`, name: site.nam
 const AUTHOR = { '@type': 'Person', '@id': PERSON['@id'], name: site.name, url: PERSON.url };
 const address = (file) => `${site.url}/${file === 'index.html' ? '' : file}`;
 const built = [];
-function page(file, { title, seo, description = site.description, body, current, cls = '', script = '', facts, type = 'website', updated, pictures = [] }) {
+function page(file, { title, seo, description = site.description, body, current, cls = '', script = '', facts, type = 'website', updated, pictures = [], share = PORTRAIT }) {
   if (file !== '404.html') built.push({ file, updated, pictures });
   const root = '../'.repeat(file.split('/').length - 1);
   const full = seo ?? (title ? `${curl(title)} – ${site.name}` : site.name);
@@ -89,7 +129,10 @@ ${DRAFTS ? '<meta name="robots" content="noindex">\n<meta name="claude:search" c
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${text(description)}">
-<meta property="og:image" content="${site.url ? `${site.url}/` : root}img/share.jpg">
+<meta property="og:image" content="${site.url ? `${site.url}/` : root}${share.file}">
+<meta property="og:image:width" content="${CARD.w}">
+<meta property="og:image:height" content="${CARD.h}">
+<meta property="og:image:alt" content="${text(share.alt)}">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}fonts/adventor.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="${root}${v('style.css')}">
@@ -172,7 +215,7 @@ ${featured ? feature(root, featured) : ''}<section aria-labelledby="h-photos"><h
 });
 
 page('photographs.html', {
-  title: 'Photographs', current: 'photographs', script: 'photos.js', pictures: photos.map((p) => p.im),
+  title: 'Photographs', share: await shareImage('photographs', 'Photographs', 'reflection-lake'), current: 'photographs', script: 'photos.js', pictures: photos.map((p) => p.im),
   seo: `Photographs of Mount Rainier, Mount Fuji and the Northwest – ${site.name}`,
   description: 'Photographs by Steven Abrahams: Mount Rainier at sunrise and under the Milky Way, Mount Fuji, the Pacific Northwest, Death Valley, Paris and Amsterdam.',
   facts: { '@type': 'ImageGallery', name: `Photographs by ${site.name}`, url: address('photographs.html'), author: AUTHOR, image: photos.map((p) => ({ '@type': 'ImageObject', contentUrl: `${site.url}/${src(p.im, '')}`, description: p.alt, creator: AUTHOR, creditText: site.name })) },
@@ -181,20 +224,21 @@ page('photographs.html', {
 });
 
 page('writing.html', {
-  title: 'Essays and Prototypes', current: 'writing', seo: `Essays and prototypes on product management, ecosystems and AI – ${site.name}`,
+  title: 'Essays and Prototypes', share: await shareImage('writing', 'Essays and Prototypes', 'lake-washington-dock'), current: 'writing', seo: `Essays and prototypes on product management, ecosystems and AI – ${site.name}`,
   description: 'Essays and prototypes by Steven Abrahams on product management, software ecosystems, AI agents and the future of work.',
   body: (root) => `<h1 class="big">Essays and Prototypes</h1>${list(root)}<p class="note">I also write about product management and agents <a href="${site.linkedin}">on LinkedIn</a>.</p>`,
 });
 for (const a of writing) {
+  const share = await shareImage(a.slug, a.title, a.image);
   page(`writing/${a.slug}.html`, {
-    title: a.title, current: 'writing', description: a.summary, type: 'article', updated: a.date,
-    facts: { '@type': 'BlogPosting', headline: a.title, description: a.summary, datePublished: a.date, url: address(`writing/${a.slug}.html`), mainEntityOfPage: address(`writing/${a.slug}.html`), image: `${site.url}/img/share.jpg`, author: AUTHOR, ...(a.original ? { sameAs: a.original } : {}) },
+    title: a.title, current: 'writing', description: a.summary, type: 'article', updated: a.date, share,
+    facts: { '@type': 'BlogPosting', headline: a.title, description: a.summary, datePublished: a.date, url: address(`writing/${a.slug}.html`), mainEntityOfPage: address(`writing/${a.slug}.html`), image: `${site.url}/${share.file}`, author: AUTHOR, ...(a.original ? { sameAs: a.original } : {}) },
     body: () => `<article class="essay"><h1${a.title.length > 45 ? ' class="long"' : ''}>${title(a.title)}</h1><p class="date">${a.draft ? 'Draft, not published' : `<time datetime="${a.date}">${when(a.date)}</time>`}</p>${md(a.body)}${a.original ? `<p class="original"><a href="${esc(a.original)}">First published on LinkedIn</a></p>` : ''}</article>`,
   });
 }
 
 page('riri.html', {
-  title: 'RiRi', current: 'riri', cls: 'is-black', description: 'RiRi is a directory where makers and small businesses say how much AI went into their work.',
+  title: 'RiRi', share: await shareImage('riri', 'RiRi', 'ivy-building'), current: 'riri', cls: 'is-black', description: 'RiRi is a directory where makers and small businesses say how much AI went into their work.',
   body: (root) => `<section class="riri"><h1>RiRi</h1><div class="riri-text">${md(read('content/riri.md'))}<p><a href="${site.riri}">Visit RiRi.studio</a></p><p><a href="${root}writing/why-i-built-riri-with-ai.html">Read why I built it with AI</a></p></div></section>`,
 });
 
@@ -205,11 +249,12 @@ const timeline = () => `<section class="timeline" aria-labelledby="h-timeline"><
 <nav class="years" aria-label="Timeline">${jobs.map((j, i) => `<a href="#t${i + 1}" class="${j.lane === 2 ? 'under' : ''}" style="left:${(((j.from - START) / SPAN) * 100).toFixed(2)}%;width:${(((j.to - j.from) / SPAN) * 100).toFixed(2)}%" aria-label="${text(j.name)}, ${j.years}"></a>`).join('')}${[1987, 1997, 2007, 2017].map((y) => `<span style="left:${((y - START) / SPAN) * 100}%">${y}</span>`).join('')}<span class="now">Now</span></nav>
 <ol class="strip" tabindex="0" aria-label="Roles from 1987 to now">${jobs.map((j, i) => `<li id="t${i + 1}">${art[j.art]}<div class="job"><p class="when">${j.years}</p><h3>${text(j.name)}</h3><p class="role">${text(j.role)}</p>${j.text ? `<p>${text(j.text)}</p>` : ''}</div></li>`).join('')}</ol></section>`;
 
+const ABOUT_ALT = 'Steven Abrahams smiling, with dark curly hair and black-rimmed glasses';
 page('about.html', {
-  title: 'About', current: 'about', script: 'timeline.js', pictures: [aboutPhoto], seo: `About ${site.name}, product manager at Microsoft`,
+  title: 'About', share: await shareImage('about', 'About', { file: 'assets/about.jpg', alt: ABOUT_ALT, mono: true }), current: 'about', script: 'timeline.js', pictures: [aboutPhoto], seo: `About ${site.name}, product manager at Microsoft`,
   description: 'Steven Abrahams is a Group Product Manager at Microsoft in Seattle. Messenger, Windows, Skype, Teams and Copilot since 2005; before that ShareBuilder and Getty Images.',
   facts: { '@type': 'AboutPage', url: address('about.html'), mainEntity: PERSON },
-  body: (root) => `<div class="about"><div class="about-photo">${img(aboutPhoto, root, { alt: 'Steven Abrahams smiling, with dark curly hair and black-rimmed glasses', sizes: '(max-width: 700px) 100vw, 40vw', eager: true })}</div>
+  body: (root) => `<div class="about"><div class="about-photo">${img(aboutPhoto, root, { alt: ABOUT_ALT, sizes: '(max-width: 700px) 100vw, 40vw', eager: true })}</div>
 <div class="about-text"><h1>About</h1>${md(read('content/about.md'))}<p class="resume"><a href="${root}steven-abrahams-resume.pdf">Read my resume (PDF)</a></p>
 </div></div>${timeline()}`,
 });
