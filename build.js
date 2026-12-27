@@ -6,6 +6,7 @@ import { marked } from 'marked';
 import sharp from 'sharp';
 import { art } from './src/timeline-art.js';
 import { essayArt } from './src/essay-art.js';
+import { heroArt } from './src/hero-art.js';
 
 const DRAFTS = process.argv.includes('--drafts');
 const OUT = 'dist';
@@ -238,7 +239,7 @@ page('index.html', {
   cls: 'is-home', script: 'home.js', seo: site.title, pictures: [homePhoto],
   facts: { '@graph': [{ '@type': 'WebSite', '@id': `${site.url}/#site`, name: site.name, url: `${site.url}/`, publisher: { '@id': PERSON['@id'] } }, { '@type': 'ProfilePage', url: `${site.url}/`, mainEntity: { '@id': PERSON['@id'] } }, PERSON] },
   body: (root) => `<section class="hero">
-<div class="hero-text"><h1>Steven Abrahams</h1><p>${text(site.intro)}</p></div>
+<div class="hero-text">${heroArt}<h1>Steven Abrahams</h1><p>${text(site.intro)}</p></div>
 <div class="hero-photo">${img(homePhoto, root, { alt: 'Steven Abrahams in a cap and down jacket beside a misty lake, with Mount Rainier behind him', sizes: '(max-width: 700px) 100vw, 42vw', eager: true })}</div>
 </section>
 ${featured ? feature(root, featured) : ''}<section aria-labelledby="h-photos"><h2 id="h-photos" class="bar"><a href="photographs.html">Photographs</a></h2>${prints(root)}<p class="prints-more"><a href="photographs.html">All photographs</a></p></section>

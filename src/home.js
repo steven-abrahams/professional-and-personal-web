@@ -21,3 +21,8 @@
     }, { threshold: 0.45 }).observe(table);
   }
 }
+// The slow drawing above the name: a click holds it still, another lets it go on.
+document.querySelector('.stage')?.addEventListener('click', (e) => {
+  const b = e.currentTarget;
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+});
