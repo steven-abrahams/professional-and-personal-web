@@ -360,37 +360,24 @@
   addEventListener('resize', arrange);
   document.fonts?.ready.then(arrange);
 
-  // ---- The opening, once a visit. A few photographs come forward one over another, then all of them settle into the grid. ----
+  // ---- The opening, once a visit. The grid opens out softly from its middle, each photograph easing forward into place. ----
   async function opening() {
-    const leads = sets.map((s) => s.links[0]);
+    const near = links.filter((a) => a.getBoundingClientRect().top < innerHeight);
     wall.style.visibility = 'hidden';
-    leads.forEach((a) => { const im = a.querySelector('img'); im.loading = 'eager'; im.sizes = '60vw'; });
-    await Promise.race([Promise.all(leads.map((a) => a.querySelector('img').decode().catch(() => {}))), new Promise((r) => setTimeout(r, 1500))]);
+    await Promise.race([Promise.all(near.map((a) => a.querySelector('img').decode().catch(() => {}))), new Promise((r) => setTimeout(r, 1500))]);
     wall.style.visibility = '';
     if (view !== all || box.open || inDeck()) return;
-    const each = 190; // between one photograph and the next
-    const gather = leads.length * each + 420; // when they start to settle
-    const total = gather + 1000;
     const cx = innerWidth / 2;
-    const cy = innerHeight / 2;
-    const moves = links.map((a, i) => {
+    const cy = (shelf.getBoundingClientRect().bottom + Math.min(innerHeight, wall.getBoundingClientRect().bottom)) / 2;
+    const moves = near.flatMap((a) => {
       const r = a.getBoundingClientRect();
-      const to = (x, y, scale) => `translate(${x - r.x - r.width / 2}px, ${y - r.y - r.height / 2}px) scale(${scale})`;
-      const k = leads.indexOf(a);
-      if (k < 0) {
-        return a.animate([{ transform: to(cx, cy, 0.7), opacity: 0 }, { opacity: 1, offset: 0.3 }, { transform: 'none', opacity: 1 }], { duration: 850, delay: gather + (i % 9) * 18, easing: EASE, fill: 'backwards' });
-      }
-      const big = Math.min((innerHeight * 0.62) / r.height, (innerWidth * 0.66) / r.width);
-      const rise = k * each;
-      a.style.position = 'relative';
-      a.style.zIndex = k + 1;
-      return a.animate([
-        { transform: to(cx, innerHeight + r.height * big * 0.3, big * 0.5), offset: 0, easing: 'linear' },
-        { transform: to(cx, innerHeight + r.height * big * 0.3, big * 0.5), offset: rise / total, easing: EASE },
-        { transform: to(cx, cy, big), offset: (rise + 620) / total, easing: 'linear' },
-        { transform: to(cx, cy, big * 1.03), offset: Math.max(gather, rise + 640) / total, easing: EASE },
-        { transform: 'none', offset: 1 },
-      ], { duration: total, fill: 'backwards' });
+      const x = cx - r.x - r.width / 2;
+      const y = cy - r.y - r.height / 2;
+      const delay = 900 * Math.min(1, Math.hypot(x / cx, y / cy) / 1.4); // the middle first, the corners last
+      return [
+        a.animate([{ transform: `translate(${x * 0.07}px, ${y * 0.07}px) scale(.9)` }, { transform: 'none' }], { duration: 2200, delay, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' }),
+        a.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1500, delay, easing: 'ease-in-out', fill: 'backwards' }),
+      ];
     });
     // Anything the visitor does ends it.
     const end = () => moves.forEach((m) => m.finish());
@@ -398,7 +385,6 @@
     signs.forEach((t) => addEventListener(t, end, { once: true, passive: true }));
     await Promise.allSettled(moves.map((m) => m.finished));
     signs.forEach((t) => removeEventListener(t, end));
-    leads.forEach((a) => { a.style.position = a.style.zIndex = ''; });
   }
   let seen = calm;
   try { seen ||= sessionStorage.getItem('photo-opening'); sessionStorage.setItem('photo-opening', '1'); } catch { /* It plays each time. */ }
