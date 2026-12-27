@@ -4,6 +4,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { marked } from 'marked';
 import sharp from 'sharp';
+import { art } from './src/timeline-art.js';
 
 const DRAFTS = process.argv.includes('--drafts');
 const OUT = 'dist';
@@ -23,8 +24,9 @@ fs.cpSync('static', OUT, { recursive: true });
 fs.copyFileSync('src/style.css', `${OUT}/style.css`);
 fs.copyFileSync('src/photos.js', `${OUT}/photos.js`);
 fs.copyFileSync('src/home.js', `${OUT}/home.js`);
+fs.copyFileSync('src/timeline.js', `${OUT}/timeline.js`);
 // The address of the styles and script changes with their content, so browsers never mix old and new.
-const v = (f) => `${f}?v=${createHash('sha256').update(fs.readFileSync(`src/${f}`)).digest('hex').slice(0, 8)}`;
+const v = (f) => DRAFTS ? f : `${f}?v=${createHash('sha256').update(fs.readFileSync(`src/${f}`)).digest('hex').slice(0, 8)}`;
 fs.mkdirSync(`${OUT}/img`, { recursive: true });
 
 // ---- Images. EXIF (including location) is stripped; colour is converted to sRGB. ----
@@ -190,13 +192,20 @@ page('riri.html', {
   body: (root) => `<section class="riri"><h1>RiRi</h1><div class="riri-text">${md(read('content/riri.md'))}<p><a href="${site.riri}">Visit RiRi.studio</a></p><p><a href="${root}writing/why-i-built-riri-with-ai.html">Read why I built it with AI</a></p></div></section>`,
 });
 
+// The way from NYU to now. The bars above the posters are drawn to scale; the posters are all one size.
+const jobs = json('content/timeline.json');
+const START = 1987, SPAN = 2027 - START;
+const timeline = () => `<section class="timeline" aria-labelledby="h-timeline"><div class="timeline-head"><h2 id="h-timeline">From NYU to Copilot</h2><div class="steps"><button type="button" data-step="-1">Previous</button><button type="button" data-step="1">Next</button></div></div>
+<nav class="years" aria-label="Timeline">${jobs.map((j, i) => `<a href="#t${i + 1}" class="${j.lane === 2 ? 'under' : ''}" style="left:${(((j.from - START) / SPAN) * 100).toFixed(2)}%;width:${(((j.to - j.from) / SPAN) * 100).toFixed(2)}%" aria-label="${text(j.name)}, ${j.years}"></a>`).join('')}${[1987, 1997, 2007, 2017].map((y) => `<span style="left:${((y - START) / SPAN) * 100}%">${y}</span>`).join('')}<span class="now">Now</span></nav>
+<ol class="strip" tabindex="0" aria-label="Roles from 1987 to now">${jobs.map((j, i) => `<li id="t${i + 1}">${art[j.art]}<div class="job"><p class="when">${j.years}</p><h3>${text(j.name)}</h3><p class="role">${text(j.role)}</p>${j.text ? `<p>${text(j.text)}</p>` : ''}</div></li>`).join('')}</ol></section>`;
+
 page('about.html', {
-  title: 'About', current: 'about', pictures: [aboutPhoto], seo: `About ${site.name}, product manager at Microsoft`,
+  title: 'About', current: 'about', script: 'timeline.js', pictures: [aboutPhoto], seo: `About ${site.name}, product manager at Microsoft`,
   description: 'Steven Abrahams is a Group Product Manager at Microsoft in Seattle. Messenger, Windows, Skype, Teams and Copilot since 2005; before that ShareBuilder and Getty Images.',
   facts: { '@type': 'AboutPage', url: address('about.html'), mainEntity: PERSON },
   body: (root) => `<div class="about"><div class="about-photo">${img(aboutPhoto, root, { alt: 'Steven Abrahams smiling, with dark curly hair and black-rimmed glasses', sizes: '(max-width: 700px) 100vw, 40vw', eager: true })}</div>
 <div class="about-text"><h1>About</h1>${md(read('content/about.md'))}<p class="resume"><a href="${root}steven-abrahams-resume.pdf">Read my resume (PDF)</a></p>
-<table><caption>Work and school</caption><tbody>${json('content/career.json').map(([y, w, d]) => `<tr><td>${y}</td><th scope="row">${w}</th><td>${text(d)}</td></tr>`).join('')}</tbody></table></div></div>`,
+</div></div>${timeline()}`,
 });
 
 page('404.html', { title: 'Page not found', body: () => `<h1 class="big">Page not found</h1><p class="note">Use the links at the top to find your way back.</p>` });
