@@ -47,6 +47,7 @@
     "text": "",
     "photos": [
       {"file": "desert-rocks.jpg", "alt": "Orange boulders leaning against each other under a clear blue sky, seen from below", "lead": true},
+      {"file": "joshua-tree.jpg", "title": "Joshua Tree", "alt": "A wide view of rounded golden boulders and desert brush under a deep teal sky", "lead": true},
       {"file": "desert-moon.jpg", "title": "Moon, Death Valley", "alt": "A full yellow moon over bare desert hills at dusk"},
       {"file": "badlands.jpg", "title": "Badlands, Death Valley", "alt": "Folded golden badlands in front of dark ridges"},
       {"file": "dahlia.jpg", "title": "Dahlia", "alt": "A white dahlia with an orange center against black", "lead": true},
