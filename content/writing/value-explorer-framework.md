@@ -2,6 +2,8 @@
 title: The Value Explorer Framework
 date: 2025-05-03
 summary: Jobs-to-be-Done isn’t enough for product managers working with agents.
+topic: Agents and ecosystems
+related: rethinking-agents, building-ecosystems
 original: https://www.linkedin.com/pulse/value-explorer-framework-steven-abrahams-ramdc
 ---
 It is again Saturday and I find myself digesting the week's news, decompressing from the intensity and urgency of work and climbing up to 50k feet to look down on the whole of what was accomplished, what the industry brought us this week, the market efficiency of hype vs product truth.

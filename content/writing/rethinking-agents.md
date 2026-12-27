@@ -2,6 +2,8 @@
 title: Rethinking agents: more than apps, true SMEs and co-collaborators for the future of work
 date: 2024-11-11
 summary: The difference between apps and agents, and why it matters.
+topic: Agents and ecosystems
+related: do-agents-have-product-truth, humanizing-generative-ai
 original: https://www.linkedin.com/pulse/rethinking-agents-more-than-apps-true-smes-future-work-abrahams-zk7gc/
 ---
 In today's digital landscape, the terms "apps" and "agents" are often used interchangeably, but they represent distinct concepts with unique lifecycles and value props. Understanding the difference between the two can help you make more informed decisions about the tools you use and develop.

@@ -2,6 +2,8 @@
 title: Building ecosystems: lessons in advocacy and execution
 date: 2024-12-03
 summary: Ten years of building app and agent ecosystems.
+topic: Agents and ecosystems
+related: value-explorer-framework, do-agents-have-product-truth
 original: https://www.linkedin.com/pulse/building-ecosystems-lessons-advocacy-execution-steven-abrahams-3flxc
 ---
 Reflecting on ten years of building app and agent ecosystems, many moments stick out. However, one concept resonates deeply and embodies why I love my job. Ultimately I am a strong believer in purpose-built platforms. A purpose-built platform isn’t just a digital environment—it’s a tailored set of constructs that an ecosystem grows from - that’s designed from advocacy of specific needs of its users, partners, and the broader market in mind. These platforms thrive because they facilitate value creation not just for the platform owners, but for everyone involved.

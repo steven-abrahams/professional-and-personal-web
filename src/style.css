@@ -96,6 +96,9 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
 .essay .original { margin-top: 3em; }
 .essay h1.long { font-size: clamp(30px, 4vw, 90px); max-width: 19em; }
 
+.next .bar { padding-top: 0; }
+.big + .bar { padding-top: 2vw; }
+
 /* RiRi */
 .riri { background: #000; color: #fff; padding: 7vw var(--edge); display: grid; grid-template-columns: 58vw 1fr; align-items: end; }
 .riri :is(h1, h2) { font-size: 24vw; line-height: .8; margin-left: -.06em; }
@@ -183,6 +186,8 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
   .row a { flex: none; }
   .titles a { padding-block: 20px 22px; }
   .bar { font-size: 28px; padding-top: 52px; padding-bottom: 18px; }
+  .next .bar { padding-top: 0; }
+  .big + .bar { padding-top: 12px; }
   .riri { display: block; padding-block: 64px; }
   .riri :is(h1, h2) { font-size: 45vw; margin-bottom: .3em; }
   .about { display: block; }
