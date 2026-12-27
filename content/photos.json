@@ -18,7 +18,8 @@
     "black": true,
     "photos": [
       {"file": "milky-way-snag.jpg", "title": "Milky Way over the ridge", "alt": "The Milky Way rising over a black ridgeline with a dead tree in silhouette", "lead": true},
-      {"file": "milky-way-firs.jpg", "alt": "The Milky Way in a clear, star-filled sky above a dark line of firs"},
+      {"file": "milky-way-firs.jpg", "alt": "The Milky Way glowing in blue, white and rust above a dark line of firs, with a black cloud to one side"},
+      {"file": "tarn-stars.jpg", "alt": "Stars over a dark alpine lake, with tall firs in silhouette and snowy Mount Rainier in the distance"},
       {"file": "rainier-stars.jpg", "title": "Mount Rainier under stars", "alt": "Snow on Mount Rainier against a blue night sky with stars"},
       {"file": "crescent-moon.jpg", "alt": "A thin crescent moon alone in a deep blue sky"}
     ],
