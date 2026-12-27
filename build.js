@@ -243,12 +243,15 @@ ${featured ? feature(root, featured) : ''}<section aria-labelledby="h-photos"><h
 <section class="riri" aria-labelledby="h-riri"><h2 id="h-riri">RiRi</h2><div class="riri-text">${md(read('content/riri.md'))}<p><a href="${site.riri}">Visit RiRi.studio</a></p></div></section>`,
 });
 
+// What is in the camera bag, from content/equipment.json. It closes the Photographs page.
+const equipment = () => `<section id="equipment"><h2 class="bar">Equipment</h2><div class="gear">${json('content/equipment.json').map((g) => `<section><h3>${text(g.title)}</h3><div>${g.note ? `<p>${text(g.note)}</p>` : ''}<ul>${g.items.map((t) => `<li>${text(t)}</li>`).join('')}</ul></div></section>`).join('')}</div></section>`;
+
 page('photographs.html', {
   title: 'Photographs', share: await shareImage('photographs', 'Photographs', 'reflection-lake'), current: 'photographs', cls: 'is-photos', script: 'photos.js', pictures: photos.map((p) => p.im),
   seo: `Photographs of Mount Rainier, Mount Fuji and the Northwest – ${site.name}`,
-  description: 'Photographs by Steven Abrahams: Mount Rainier at sunrise and under the Milky Way, Mount Fuji, the Pacific Northwest, Death Valley, Paris and Amsterdam.',
+  description: 'Photographs by Steven Abrahams: Mount Rainier at sunrise, astrophotography of the Milky Way and the moon, Mount Fuji, the Pacific Northwest, Death Valley, Paris and Amsterdam, with the equipment behind them.',
   facts: { '@type': 'ImageGallery', name: `Photographs by ${site.name}`, url: address('photographs.html'), author: AUTHOR, image: photos.map((p) => ({ '@type': 'ImageObject', contentUrl: `${site.url}/${src(p.im, '')}`, description: p.alt, creator: AUTHOR, creditText: site.name })) },
-  body: (root) => `<h1 class="big">Photographs</h1>${series.map((g) => `<section class="series${g.black ? ' on-black' : ''}">${series.length > 1 ? `<h2 class="bar">${text(g.title)}</h2>` : ''}${g.text ? `<p class="series-text">${text(g.text)}</p>` : ''}<div class="wall">${wall(g.photos, root, full)}</div></section>`).join('')}
+  body: (root) => `<h1 class="big">Photographs</h1>${series.map((g) => `<section class="series${g.black ? ' on-black' : ''}"${g.id ? ` id="${g.id}"` : ''}>${series.length > 1 ? `<h2 class="bar">${text(g.title)}</h2>` : ''}${g.text ? `<p class="series-text">${text(g.text)}</p>` : ''}<div class="wall">${wall(g.photos, root, full)}</div>${g.equipment ? `<p class="to-gear"><a href="#equipment">The equipment I use</a></p>` : ''}</section>`).join('')}${equipment()}
 <dialog id="viewer" aria-label="Photograph"><img alt=""><div class="viewer-bar"><p></p><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div></dialog>`,
 });
 
