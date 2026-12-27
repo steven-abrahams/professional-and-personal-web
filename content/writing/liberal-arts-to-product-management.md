@@ -2,6 +2,7 @@
 title: How a creative liberal arts foundation prepared me for a career in product management
 date: 2024-11-14
 home: true
+image: amsterdam-cyclist
 summary: From film school at NYU to Mojis, Teams and Copilot.
 topic: Work and people
 related: humanizing-generative-ai, humans-desire

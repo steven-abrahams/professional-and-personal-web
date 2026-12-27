@@ -2,6 +2,7 @@
 title: Manifesting 2027
 date: 2026-12-26
 featured: true
+image: lake-blue-gold
 summary: Instead of predictions, a set of hopes for things I’d like to see in 2027.
 topic: Work and people
 related: why-i-built-riri-with-ai, giving-people-time

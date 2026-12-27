@@ -1,6 +1,7 @@
 ---
 title: Do agents have product truth yet?
 date: 2024-11-13
+image: driftwood
 summary: What AI agents could and couldn’t do in November 2024.
 topic: Agents and ecosystems
 related: rethinking-agents, value-explorer-framework

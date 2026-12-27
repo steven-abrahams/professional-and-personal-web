@@ -1,6 +1,7 @@
 ---
 title: Ground School, an experiment at work in peer-based learning and development
 date: 2024-12-22
+image: oaks
 summary: How a monthly session with a guest speaker grew into a community.
 topic: Work and people
 related: giving-people-time, liberal-arts-to-product-management

@@ -2,6 +2,7 @@
 title: Humanizing generative AI: insights for designers and product teams
 date: 2024-11-12
 home: true
+image: fuji-lantern
 summary: An anthropologist’s view of AI agents: trust, identity and ritual.
 topic: Living with AI
 related: humans-desire, do-agents-have-product-truth
