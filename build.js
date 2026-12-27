@@ -197,8 +197,9 @@ const list = (root, essays = writing, protos = prototypes) => {
   return `<ul class="titles">${out.join('')}</ul>`;
 };
 
-// Photos are grouped into rows that fill the full width without cropping.
-// A photo marked "lead": true gets a row to itself.
+// Photos are grouped into rows, never cropped. A row fills the width inside the margins, up to the height set
+// by --tall in style.css; TALL repeats it so browsers fetch the right file. A photo marked "lead": true gets a row to itself.
+const TALL = { desktop: 'max(52vh, 320px)', phone: '50vh' };
 function rows(items, target = 2) {
   const out = [[]];
   let sum = 0;
@@ -210,7 +211,7 @@ function rows(items, target = 2) {
 }
 const wall = (items, root, link) => rows(items).map((r) => {
   const total = r.reduce((n, p) => n + p.im.ratio, 0);
-  return `<div class="row">${r.map((p) => `<a id="${p.im.name}" style="--r:${p.im.ratio.toFixed(4)}" href="${link(p)}">${img(p.im, root, { alt: p.alt, sizes: `(max-width: 700px) 100vw, ${Math.ceil((100 * p.im.ratio) / total)}vw` })}${p.title ? `<span class="caption">${text(p.title)}</span>` : ''}</a>`).join('')}</div>`;
+  return `<div class="row" style="--all:${total.toFixed(4)};--gaps:${r.length - 1}">${r.map((p) => `<a id="${p.im.name}" style="--r:${p.im.ratio.toFixed(4)}" href="${link(p)}">${img(p.im, root, { alt: p.alt, sizes: `(max-width: 700px) min(88vw, ${TALL.phone} * ${p.im.ratio.toFixed(3)}), min(${Math.ceil((96 * p.im.ratio) / total)}vw, ${TALL.desktop} * ${p.im.ratio.toFixed(3)})` })}${p.title ? `<span class="caption">${text(p.title)}</span>` : ''}</a>`).join('')}</div>`;
 }).join('');
 const full = (p) => src(p.im, '');
 
@@ -243,7 +244,7 @@ ${featured ? feature(root, featured) : ''}<section aria-labelledby="h-photos"><h
 });
 
 page('photographs.html', {
-  title: 'Photographs', share: await shareImage('photographs', 'Photographs', 'reflection-lake'), current: 'photographs', script: 'photos.js', pictures: photos.map((p) => p.im),
+  title: 'Photographs', share: await shareImage('photographs', 'Photographs', 'reflection-lake'), current: 'photographs', cls: 'is-photos', script: 'photos.js', pictures: photos.map((p) => p.im),
   seo: `Photographs of Mount Rainier, Mount Fuji and the Northwest – ${site.name}`,
   description: 'Photographs by Steven Abrahams: Mount Rainier at sunrise and under the Milky Way, Mount Fuji, the Pacific Northwest, Death Valley, Paris and Amsterdam.',
   facts: { '@type': 'ImageGallery', name: `Photographs by ${site.name}`, url: address('photographs.html'), author: AUTHOR, image: photos.map((p) => ({ '@type': 'ImageObject', contentUrl: `${site.url}/${src(p.im, '')}`, description: p.alt, creator: AUTHOR, creditText: site.name })) },

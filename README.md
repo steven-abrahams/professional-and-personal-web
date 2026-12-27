@@ -6,7 +6,7 @@ A small static site: bio, photographs, RiRi and writing. Plain HTML and CSS, bui
 
 | To change | Edit |
 | --- | --- |
-| Photographs | Put the file in `photos/`, then add it to a group in `content/photos.json` with alt text. A `title` is optional and shows under the photo and in the full-screen view. The order there is the order on the site. Empty groups are hidden. `"lead": true` gives a photo its own full-width row. One photo per subject. Each photo's address comes from its file name (`photographs.html#picture-lake`), so renaming a file breaks links to it. |
+| Photographs | Put the file in `photos/`, then add it to a group in `content/photos.json` with alt text. A `title` is optional and shows under the photo and in the full-screen view. The order there is the order on the site. Empty groups are hidden. `"lead": true` gives a photo its own row. No photo on the page is taller than about half of the screen; `--tall` in `src/style.css` (and `TALL` in `build.js`) sets that. One photo per subject. Each photo's address comes from its file name (`photographs.html#picture-lake`), so renaming a file breaks links to it. |
 | Timeline | `content/timeline.json`. `art` names a poster drawn in `src/timeline-art.js`; the same circle is in the middle of each. |
 | Resume | Replace `static/steven-abrahams-resume.pdf`, keeping the file name. Leave the phone number out: this repository is public. |
 | Prototypes | Add an entry to `content/prototypes.json`: title, address, summary and a short note. `after` is how many essays come before it; on the Essays page, Prototypes follows the topic that reaches that number. `home: true` also lists it on the home page. |
@@ -40,6 +40,6 @@ Each essay and main page gets its own image for shared links: the page title and
 
 ## Design rules
 
-- Black, white and one grey. Colour comes only from the photographs.
+- Black, white and one grey. Other colour comes only from the photographs, and from the soft grey blue behind them on the Photographs page (`.is-photos` in `src/style.css`).
 - Adventor, a light geometric face, for headlines and navigation; Helvetica for text. The name is the only all-caps text. The portrait is black and white; the photographs are never altered or cropped.
 - No cards, rounded corners or gradients. The prints on the home page have the only shadow and the only scroll animation: a neat stack that opens out once. `PRINTS` in `build.js` lists which photographs they are.
