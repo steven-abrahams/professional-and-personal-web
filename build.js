@@ -248,8 +248,8 @@ const equipment = () => `<section id="equipment"><h2 class="bar">Equipment</h2><
 
 page('photographs.html', {
   title: 'Photographs', share: await shareImage('photographs', 'Photographs', 'reflection-lake'), current: 'photographs', cls: 'is-photos', script: 'photos.js', pictures: photos.map((p) => p.im),
-  seo: `Photographs of Mount Rainier, Mount Fuji and the Northwest – ${site.name}`,
-  description: 'Photographs by Steven Abrahams: Mount Rainier at sunrise, astrophotography of the Milky Way and the moon, Mount Fuji, the Pacific Northwest, Death Valley, Paris and Amsterdam, with the equipment behind them.',
+  seo: `Photographs of Mount Rainier, Mount Baker, Mount Fuji and the Northwest – ${site.name}`,
+  description: 'Photographs by Steven Abrahams: Mount Rainier at sunrise, astrophotography of the Milky Way and the moon, Mount Baker, Mount Fuji, the Pacific Northwest, Death Valley, Paris and Amsterdam, with the equipment behind them.',
   facts: { '@type': 'ImageGallery', name: `Photographs by ${site.name}`, url: address('photographs.html'), author: AUTHOR, image: photos.map((p) => ({ '@type': 'ImageObject', contentUrl: `${site.url}/${src(p.im, '')}`, description: p.alt, creator: AUTHOR, creditText: site.name })) },
   body: (root) => `<h1 class="big">Photographs</h1>${series.map((g) => `<section class="series${g.black ? ' on-black' : ''}"${g.id ? ` id="${g.id}"` : ''}>${series.length > 1 ? `<h2 class="bar">${text(g.title)}</h2>` : ''}${g.text ? `<p class="series-text">${text(g.text)}</p>` : ''}<div class="wall">${wall(g.photos, root, full)}</div>${g.equipment ? `<p class="to-gear"><a href="#equipment">The equipment I use</a></p>` : ''}</section>`).join('')}${equipment()}
 <dialog id="viewer" aria-label="Photograph"><img alt=""><div class="viewer-bar"><p></p><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div></dialog>`,
