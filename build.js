@@ -41,7 +41,7 @@ const img = (im, root, { alt, sizes, eager }) =>
   `<img src="${src(im, root)}" srcset="${im.widths.map((w) => `${src(im, root, w)} ${w}w`).join(', ')}" sizes="${sizes}" width="${im.w}" height="${im.h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 
 const homePhoto = await image('assets/home.jpg', 'steven-abrahams-rainier', { mono: true });
-const aboutPhoto = await image('assets/about.jpg', 'steven-abrahams-desert', { mono: true });
+const aboutPhoto = await image('assets/about.jpg', 'steven-abrahams-portrait', { mono: true });
 await sharp('assets/home.jpg').rotate().extract({ left: 0, top: 615, width: 1449, height: 761 }).grayscale().resize(1200, 630).jpeg({ quality: 84 }).toFile(`${OUT}/img/share.jpg`);
 
 const groups = json('content/photos.json');
@@ -194,8 +194,8 @@ page('about.html', {
   title: 'About', current: 'about', pictures: [aboutPhoto], seo: `About ${site.name}, product manager at Microsoft`,
   description: 'Steven Abrahams is a Group Product Manager at Microsoft in Seattle. Messenger, Windows, Skype, Teams and Copilot since 2005; before that ShareBuilder and Getty Images.',
   facts: { '@type': 'AboutPage', url: address('about.html'), mainEntity: PERSON },
-  body: (root) => `<div class="about"><div class="about-photo">${img(aboutPhoto, root, { alt: 'Steven Abrahams in a cap and black-rimmed glasses, with desert and rock hills behind him', sizes: '(max-width: 700px) 100vw, 40vw', eager: true })}</div>
-<div class="about-text"><h1>About</h1>${md(read('content/about.md'))}
+  body: (root) => `<div class="about"><div class="about-photo">${img(aboutPhoto, root, { alt: 'Steven Abrahams smiling, with dark curly hair and black-rimmed glasses', sizes: '(max-width: 700px) 100vw, 40vw', eager: true })}</div>
+<div class="about-text"><h1>About</h1>${md(read('content/about.md'))}<p class="resume"><a href="${root}steven-abrahams-resume.pdf">Read my resume (PDF)</a></p>
 <table><caption>Work and school</caption><tbody>${json('content/career.json').map(([y, w, d]) => `<tr><td>${y}</td><th scope="row">${w}</th><td>${text(d)}</td></tr>`).join('')}</tbody></table></div></div>`,
 });
 
