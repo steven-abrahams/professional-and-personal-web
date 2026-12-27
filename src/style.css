@@ -1,7 +1,7 @@
-/* Black, white and one grey. The only other colour comes from the photographs and the soft grey blue behind them. */
+/* Black, white and one grey, with a blue for the page or view that is open. The only other colour comes from the photographs and the soft grey blue behind them. */
 @font-face { font-family: "Adventor"; src: url("fonts/adventor.woff") format("woff"); font-display: swap; }
 @font-face { font-family: "Adventor"; font-weight: 700; src: url("fonts/adventor-bold.woff") format("woff"); font-display: swap; }
-:root { color-scheme: light; --ink: #000; --paper: #fff; --quiet: #666; --edge: clamp(16px, 2.2vw, 40px); --display: "Adventor", "Century Gothic", "Avant Garde", Futura, sans-serif; }
+:root { color-scheme: light; --ink: #000; --paper: #fff; --quiet: #666; --active: #1f62a8; --edge: clamp(16px, 2.2vw, 40px); --display: "Adventor", "Century Gothic", "Avant Garde", Futura, sans-serif; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 clamp(17px, 1.25vw, 22px)/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
@@ -22,6 +22,8 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em
 .top a:hover, .top nav [aria-current] { text-decoration: underline; text-decoration-thickness: 1px; }
 .top .home { text-transform: uppercase; letter-spacing: .12em; }
 .top nav { display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 2vw, 32px); }
+
+.top nav [aria-current], .shelf :is([aria-current], [aria-pressed="true"]) { color: var(--active); }
 
 .top .glyph { display: flex; align-items: center; }
 .glyph svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.25; position: relative; top: -2.5px; }
@@ -51,7 +53,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em
 
 /* Photographs. photos.js gathers them in one grid with three sizes. Without the script each collection has its own heading. */
 .is-photos { --paper: #d6e1ea; --gap: clamp(10px, 1.1vw, 20px); }
-.is-photos[data-ground="black"] { --paper: #000; --ink: #fff; }
+.is-photos[data-ground="black"] { --paper: #000; --ink: #fff; --active: #8fbfee; }
 .shelf { position: sticky; top: 0; z-index: 1; background: var(--paper); display: flex; justify-content: space-between; align-items: center; gap: 0 40px; padding: 4px var(--edge) 10px; font: 400 17px/1.5 var(--display); }
 .shelf nav { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 1.7vw, 28px); }
 .shelf a { text-decoration: none; padding: 10px 0; }
@@ -169,7 +171,7 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
 .riri-text p:last-child { margin: 0; }
 .riri-text a { font-weight: 700; }
 .is-home .riri { margin-top: 8vw; }
-.is-black { background: #000; color: #fff; }
+.is-black { --active: #8fbfee; background: #000; color: #fff; }
 .is-black .riri { min-height: calc(100vh - 180px); }
 
 /* About */

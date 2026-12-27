@@ -1,6 +1,7 @@
 ---
 title: Rethinking agents: more than apps, true SMEs and co-collaborators for the future of work
 date: 2024-11-11
+art: agents
 image: bridge
 summary: The difference between apps and agents, and why it matters.
 topic: Agents and ecosystems
