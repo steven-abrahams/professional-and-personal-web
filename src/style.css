@@ -148,6 +148,18 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
 .job .role { font-weight: 700; }
 .around { transform-box: view-box; transform-origin: 50% 50%; transition: opacity .9s .1s, transform 1.1s cubic-bezier(.22, .8, .2, 1) .1s; }
 .strip.waiting li:not(.seen) .around { opacity: 0; transform: scale(.86); }
+/* On a computer the whole timeline fits the height of the window, down to about 580px. Posters take what the text leaves. */
+@media (min-width: 701px) and (min-height: 480px) {
+  .timeline { --size: clamp(15px, 2.1vh, 20px); --poster: clamp(230px, 100vh - 170px - 12 * var(--size), max(300px, min(34vw, 620px))); padding: 16px 0; }
+  .timeline h2 { font-size: clamp(26px, 4.4vh, 60px); }
+  .steps button { padding-block: 6px; }
+  .years { height: 64px; margin-block: 6px 12px; }
+  .strip li { width: var(--poster); }
+  .job { padding: 10px 18px 0 0; font-size: var(--size); line-height: 1.35; }
+  .job p { margin-top: .25em; }
+  .job .when { font-size: max(14px, .9em); }
+  .job h3 { font-size: 1.6em; }
+}
 
 .foot { padding: 5vw var(--edge) var(--edge); font-size: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; }
 .foot p { margin: 0; }
