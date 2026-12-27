@@ -2,6 +2,8 @@
 title: Giving people time to finish their thoughts
 date: 2024-12-08
 summary: On being interrupted in meetings, and doing the interrupting.
+topic: Work and people
+related: ground-school, manifesting-2027
 original: https://www.linkedin.com/pulse/giving-people-time-finish-thoughts-steven-abrahams-etmic
 ---
 How often do you see colleagues getting interrupted in meetings in the interest of "well we just have a few minutes left..."? When you see that happen it is time to stand up for that person. They were likely forming an important opinion or thought and someone else took it upon themselves to "speed things up".

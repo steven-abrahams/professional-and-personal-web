@@ -3,6 +3,8 @@ title: Humans, desire and shaping the narrative of our relationship with AI
 date: 2023-12-22
 home: true
 summary: Reading Michael Pollan’s The Botany of Desire and thinking about AI.
+topic: Living with AI
+related: humanizing-generative-ai, why-i-built-riri-with-ai
 original: https://www.linkedin.com/pulse/humans-desire-shaping-narrative-our-relationship-ai-steven-abrahams-2psnc
 ---
 As a student of film, I can't help but marvel at the similarities and dynamic relationship between humans, desire and artificial intelligence (AI) in all its nuanced forms and examples. In the grand narrative of technological progress, it's becoming increasingly clear to some that AI plays the role of a supporting actor, enhancing our capabilities and contributing to the plot rather than stealing the spotlight.

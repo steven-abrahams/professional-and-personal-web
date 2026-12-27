@@ -2,6 +2,8 @@
 title: Ground School, an experiment at work in peer-based learning and development
 date: 2024-12-22
 summary: How a monthly session with a guest speaker grew into a community.
+topic: Work and people
+related: giving-people-time, liberal-arts-to-product-management
 original: https://www.linkedin.com/pulse/ground-school-experiment-peer-based-learning-steven-abrahams-r4rac
 ---
 *Note: These are my thoughts and opinions and not meant to reflect those of my employer, Microsoft.*

@@ -58,11 +58,26 @@ const photos = listed;
 const series = groups.filter((g) => g.photos.length); // Empty groups stay off the site.
 
 // ---- Writing ----
-const writing = fs.readdirSync('content/writing').filter((f) => f.endsWith('.md')).map((f) => {
+const allWriting = fs.readdirSync('content/writing').filter((f) => f.endsWith('.md')).map((f) => {
   const [, head, body] = read(`content/writing/${f}`).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   const meta = Object.fromEntries(head.split('\n').map((l) => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]));
   return { ...meta, draft: meta.draft === 'true', slug: f.replace(/\.md$/, ''), body };
-}).filter((a) => DRAFTS || !a.draft).sort((a, b) => b.date.localeCompare(a.date));
+}).sort((a, b) => b.date.localeCompare(a.date));
+const writing = allWriting.filter((a) => DRAFTS || !a.draft);
+// Essays by topic. The topic with the newest essay comes first; pieces without a topic come last.
+const OTHER = 'More essays';
+const topicOf = (a) => a.topic || OTHER;
+const topics = [...new Set(writing.map(topicOf))].sort((a, b) => (a === OTHER) - (b === OTHER)).map((name) => ({ name, items: writing.filter((a) => topicOf(a) === name) }));
+// Two essays to read next: those named in `related:`, then the newest on the same topic, then the newest of all.
+function next(a) {
+  const named = (a.related ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  for (const s of named) {
+    if (s === a.slug || !allWriting.some((b) => b.slug === s)) throw new Error(`content/writing/${a.slug}.md: "${s}" in related: is not another essay.`);
+  }
+  const picks = named.map((s) => writing.find((b) => b.slug === s)).filter(Boolean); // An unpublished draft is skipped.
+  const others = writing.filter((b) => b !== a);
+  return [...new Set([...picks, ...others.filter((b) => a.topic && b.topic === a.topic), ...others])].slice(0, 2);
+}
 const when = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 // ---- Pages. Links are relative, so the site works at any address or sub-path. The exception is 404.html:
@@ -181,16 +196,27 @@ page('photographs.html', {
 <dialog id="viewer" aria-label="Photograph"><img alt=""><div class="viewer-bar"><p></p><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div></dialog>`,
 });
 
+// One heading per topic. Prototypes come after the topic that reaches the number of essays the first of them asks for.
+function sections(root) {
+  const out = topics.map((t) => `<h2 class="bar">${text(t.name)}</h2>${list(root, t.items, [])}`);
+  if (prototypes.length) {
+    const after = Math.min(...prototypes.map((p) => p.after ?? 0));
+    let at = 0;
+    for (let n = 0; at < topics.length && n < after; at++) n += topics[at].items.length;
+    out.splice(at, 0, `<h2 class="bar">Prototypes</h2><ul class="titles">${prototypes.map(protoRow).join('')}</ul>`);
+  }
+  return out.join('');
+}
 page('writing.html', {
   title: 'Essays and Prototypes', current: 'writing', seo: `Essays and prototypes on product management, ecosystems and AI – ${site.name}`,
   description: 'Essays and prototypes by Steven Abrahams on product management, software ecosystems, AI agents and the future of work.',
-  body: (root) => `<h1 class="big">Essays and Prototypes</h1>${list(root)}<p class="note">I also write about product management and agents <a href="${site.linkedin}">on LinkedIn</a>.</p>`,
+  body: (root) => `<h1 class="big">Essays and Prototypes</h1>${sections(root)}<p class="note">I also write about product management and agents <a href="${site.linkedin}">on LinkedIn</a>.</p>`,
 });
 for (const a of writing) {
   page(`writing/${a.slug}.html`, {
     title: a.title, current: 'writing', description: a.summary, type: 'article', updated: a.date,
     facts: { '@type': 'BlogPosting', headline: a.title, description: a.summary, datePublished: a.date, url: address(`writing/${a.slug}.html`), mainEntityOfPage: address(`writing/${a.slug}.html`), image: `${site.url}/img/share.jpg`, author: AUTHOR, ...(a.original ? { sameAs: a.original } : {}) },
-    body: () => `<article class="essay"><h1${a.title.length > 45 ? ' class="long"' : ''}>${title(a.title)}</h1><p class="date">${a.draft ? 'Draft, not published' : `<time datetime="${a.date}">${when(a.date)}</time>`}</p>${md(a.body)}${a.original ? `<p class="original"><a href="${esc(a.original)}">First published on LinkedIn</a></p>` : ''}</article>`,
+    body: (root) => `<article class="essay"><h1${a.title.length > 45 ? ' class="long"' : ''}>${title(a.title)}</h1><p class="date">${a.draft ? 'Draft, not published' : `<time datetime="${a.date}">${when(a.date)}</time>`}</p>${md(a.body)}${a.original ? `<p class="original"><a href="${esc(a.original)}">First published on LinkedIn</a></p>` : ''}</article>${next(a).length ? `<section class="next" aria-labelledby="h-next"><h2 id="h-next" class="bar">Read next</h2>${list(root, next(a), [])}<p class="more"><a href="${root}writing.html">All essays and prototypes</a></p></section>` : ''}`,
   });
 }
 
