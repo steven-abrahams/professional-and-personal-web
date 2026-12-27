@@ -22,6 +22,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync('static', OUT, { recursive: true });
 fs.copyFileSync('src/style.css', `${OUT}/style.css`);
 fs.copyFileSync('src/photos.js', `${OUT}/photos.js`);
+fs.copyFileSync('src/home.js', `${OUT}/home.js`);
 // The address of the styles and script changes with their content, so browsers never mix old and new.
 const v = (f) => `${f}?v=${createHash('sha256').update(fs.readFileSync(`src/${f}`)).digest('hex').slice(0, 8)}`;
 fs.mkdirSync(`${OUT}/img`, { recursive: true });
@@ -121,18 +122,29 @@ const wall = (items, root, link) => rows(items).map((r) => {
 }).join('');
 const full = (p) => src(p.im, '');
 
+// Eight photographs for the home page, four to a row on a computer and two on a phone, never cropped.
+const PRINTS = ['reflection-lake', 'ferry-booth', 'fuji-summit', 'montmartre', 'driftwood', 'dahlia', 'amsterdam-cyclist', 'milky-way-snag'];
+function prints(root) {
+  const set = PRINTS.map((n) => photos.find((p) => p.im.name === n)).filter(Boolean);
+  const share = (i, n) => {
+    const from = i - (i % n);
+    return (set[i].im.ratio / set.slice(from, from + n).reduce((t, p) => t + p.im.ratio, 0)).toFixed(5);
+  };
+  return `<div class="prints">${set.map((p, i) => `<a style="--r:${p.im.ratio.toFixed(4)};--four:${share(i, 4)};--two:${share(i, 2)}" href="${root}photographs.html#${p.im.name}">${img(p.im, root, { alt: p.alt, sizes: `(max-width: 700px) ${Math.ceil(90 * share(i, 2))}vw, ${Math.ceil(95 * share(i, 4))}vw` })}</a>`).join('')}</div>`;
+}
+
 // The newest piece marked `featured: true` sits under the opening of the home page.
 const featured = writing.find((a) => a.featured === 'true');
 const feature = (root, a) => `<section class="feature" aria-labelledby="h-feature"><h2 id="h-feature"><a href="${root}writing/${a.slug}.html">${title(a.title)}</a></h2><div><p>${text(a.summary)}</p><p><a href="${root}writing/${a.slug}.html">Read the essay</a></p></div></section>
 `;
 
 page('index.html', {
-  cls: 'is-home',
+  cls: 'is-home', script: 'home.js',
   body: (root) => `<section class="hero">
 <div class="hero-text"><h1>Steven Abrahams</h1><p>${text(site.intro)}</p></div>
 <div class="hero-photo">${img(homePhoto, root, { alt: 'Steven Abrahams in a cap and down jacket beside a misty lake, with Mount Rainier behind him', sizes: '(max-width: 700px) 100vw, 42vw', eager: true })}</div>
 </section>
-${featured ? feature(root, featured) : ''}<section aria-labelledby="h-photos"><h2 id="h-photos" class="bar"><a href="photographs.html">Photographs</a></h2><div class="wall">${wall(rows(photos)[0], root, () => 'photographs.html')}</div></section>
+${featured ? feature(root, featured) : ''}<section aria-labelledby="h-photos"><h2 id="h-photos" class="bar"><a href="photographs.html">Photographs</a></h2>${prints(root)}<p class="prints-more"><a href="photographs.html">All photographs</a></p></section>
 <section aria-labelledby="h-writing"><h2 id="h-writing" class="bar"><a href="writing.html">Writing</a></h2>${list(root, writing.filter((a) => a.home === 'true'))}<p class="more"><a href="writing.html">All writing</a></p></section>
 <section class="riri" aria-labelledby="h-riri"><h2 id="h-riri">RiRi</h2><div class="riri-text">${md(read('content/riri.md'))}<p><a href="${site.riri}">Visit RiRi.studio</a></p></div></section>`,
 });

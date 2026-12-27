@@ -48,6 +48,16 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em
 .row a { flex: var(--r) 1 0; min-width: 0; }
 .row img { width: 100%; height: 100%; object-fit: cover; }
 .row a:focus-visible { outline-offset: -6px; outline-color: #fff; box-shadow: inset 0 0 0 9px #000; }
+/* Prints on the home page */
+.prints { --gap: 2.2vw; position: relative; display: flex; flex-wrap: wrap; gap: var(--gap); padding: 1vw var(--edge) 0; }
+.prints a { position: relative; flex: none; width: calc((100% - 3 * var(--gap)) * var(--four) - .1px); aspect-ratio: var(--r); box-shadow: 0 1px 2px rgb(0 0 0 / .16), 0 14px 30px -10px rgb(0 0 0 / .34); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+.prints img { width: 100%; height: 100%; object-fit: cover; }
+.prints.pile a { transform: translate(var(--x), var(--y)) rotate(var(--turn)); transition: none; }
+.prints:is(.pile, .deal) a { z-index: var(--top); }
+.prints.deal a { transition: transform 1.4s cubic-bezier(.22, .8, .2, 1) var(--wait); }
+.prints:not(.pile, .deal) a:is(:hover, :focus-visible) { transform: translateY(-5px); box-shadow: 0 1px 2px rgb(0 0 0 / .16), 0 24px 40px -12px rgb(0 0 0 / .42); }
+.prints-more { margin: 0; padding: 3.4vw var(--edge) 0; }
+@media (prefers-reduced-motion: reduce) { .prints a { transition: none; } }
 /* Night photographs sit on black. */
 .on-black { background: #000; color: #fff; padding-bottom: 6vw; }
 .series-text { padding: 0 var(--edge); margin: 0 0 3vw; max-width: 34em; }
@@ -142,6 +152,10 @@ td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .feature > div { padding: 0; font-size: 17px; margin-top: 18px; }
   .feature p + p { margin-top: 8px; }
   .feature p a { display: inline-block; padding: 10px 0; }
+  .prints { --gap: 16px; padding-top: 4px; }
+  .prints a { width: calc((100% - var(--gap)) * var(--two) - .1px); }
+  .prints-more { padding-top: 26px; }
+  .prints-more a { display: inline-block; padding: 10px 0; }
   .row { flex-direction: column; }
   .row a { flex: none; }
   .titles a { padding-block: 20px 22px; }

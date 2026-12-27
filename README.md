@@ -30,4 +30,4 @@ GitHub Pages at www.stevenabrahams.com, from Actions > Publish site > Run workfl
 
 - Black, white and one grey. Colour comes only from the photographs.
 - Adventor, a light geometric face, for headlines and navigation; Helvetica for text. The name is the only all-caps text. The portrait is black and white; the photographs are never altered or cropped.
-- No cards, rounded corners, gradients, shadows or scroll animations.
+- No cards, rounded corners or gradients. The prints on the home page have the only shadow and the only scroll animation: a neat stack that opens out once. `PRINTS` in `build.js` lists which photographs they are.
