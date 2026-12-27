@@ -2,6 +2,7 @@
 title: Manifesting 2027
 date: 2026-12-26
 featured: true
+art: sunrise
 image: mountain-valley
 summary: Instead of predictions, a set of hopes for things I’d like to see in 2027.
 topic: Work and people
