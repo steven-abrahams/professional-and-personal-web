@@ -1,0 +1,73 @@
+[
+  {
+    "title": "Camera bodies",
+    "items": ["Fujifilm X-H2", "Fujifilm X-T30 II"]
+  },
+  {
+    "title": "Lenses",
+    "note": "X-mount, with the filter size in parentheses",
+    "items": [
+      "Sigma 12mm f/1.4 DC DN (62mm)",
+      "Sigma 16-300mm f/3.5-6.7 DC OS Contemporary (67mm)",
+      "Fujifilm XF 18-55mm f/2.8-4 kit zoom (58mm)",
+      "TTArtisan AF 27mm f/2.8 (43mm)",
+      "TTArtisan 7.5mm f/2.8 fisheye",
+      "Macro extension tube set for Fujifilm X"
+    ]
+  },
+  {
+    "title": "Support and astro",
+    "items": [
+      "Asterra Z+ star tracker with L bracket",
+      "Gitzo GT1545T Series 1 carbon traveler",
+      "Manfrotto Element M2",
+      "SmallRig tabletop tripod",
+      "Oben QR-20 quick-release plate",
+      "ProMaster 68579 articulating arm and clamp",
+      "iPad mini (Shutter+ for remote control)"
+    ]
+  },
+  {
+    "title": "Filters",
+    "items": [
+      "77mm: Schneider-Kreuznach ND Pro 1.8 (6-stop) and ND Pro 3.0 (10-stop)",
+      "77mm: K&F Concept variable ND",
+      "77mm: Breakthrough X4 CPL",
+      "62mm: Breakthrough X4 Night Sky",
+      "62mm: Haida NanoPro Magnetic Clear Night and magnetic adapter",
+      "62mm: Urth magnetic kit (CPL, ND8, ND1000)",
+      "58mm: Breakthrough X4 Night Sky",
+      "58mm: Hoya NST Plus",
+      "Kase Wolverine 67mm magnetic adapter",
+      "Sensei step-up rings (58 to 77, 62 to 77, 62 to 67, 67 to 77)",
+      "Sensei filter wrench set"
+    ]
+  },
+  {
+    "title": "Storage and power",
+    "items": [
+      "CFexpress 4.0 Type B 512GB card",
+      "Multi-format card reader (USB-C)",
+      "NP-W235 battery and charger kit",
+      "Extra batteries",
+      "Nimble Champ Pro 65W USB-C power bank"
+    ]
+  },
+  {
+    "title": "Field gear",
+    "items": [
+      "Shimoda Action X 30L and Capture Strap",
+      "Peak Design Capture Clip V3",
+      "Rain sleeve",
+      "Coast WPH10R headlamp",
+      "Garmin Forerunner 170",
+      "The Heat Company Wind Pro Liner gloves and shell mitten",
+      "Vallerret Hatchet gloves",
+      "Lens caps: Sensei 62mm and 67mm, Sigma magnetic 62mm"
+    ]
+  },
+  {
+    "title": "Computing and software",
+    "items": ["MacBook Pro M5 Pro", "Lightroom Classic with cloud sync (no Photoshop)"]
+  }
+]

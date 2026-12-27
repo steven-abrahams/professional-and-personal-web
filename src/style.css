@@ -68,6 +68,15 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em
 /* Night photographs sit on black. */
 .on-black { background: #000; color: #fff; padding-bottom: 6vw; }
 .series-text { padding: 0 var(--edge); margin: 0 0 3vw; max-width: 34em; }
+.to-gear { margin: 0; padding: 3.4vw var(--edge) 0; }
+/* Equipment */
+.gear { padding: 0 var(--edge); }
+.gear section { display: grid; grid-template-columns: 25vw 1fr; gap: 0 32px; padding: 2.4vw 0 2.8vw; border-top: 1px solid var(--ink); }
+.gear section:last-child { border-bottom: 1px solid var(--ink); }
+.gear h2 { font-size: clamp(25px, 2.4vw, 50px); line-height: 1.15; }
+.gear p { margin: .2em 0 .8em; }
+.gear ul { list-style: none; margin: 0; padding: 0; max-width: 42em; }
+.gear li { padding: .25em 0; }
 dialog { border: 0; padding: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: #000; color: #fff; }
 dialog[open] { display: flex; flex-direction: column; }
 dialog img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
@@ -181,6 +190,10 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
   .essay .date { margin-top: 18px; font-size: 15px; }
   .riri-text { font-size: 17px; }
   .series-text { margin-bottom: 20px; }
+  .gear section { display: block; padding: 22px 0 24px; }
+  .gear h2 { font-size: 23px; margin-bottom: 10px; }
+  .to-gear { padding-top: 26px; }
+  .to-gear a { display: inline-block; padding: 10px 0; }
   .more { padding-top: 14px; }
   .more a, .foot-links a { display: inline-block; padding: 10px 0; }
   .viewer-bar { flex-wrap: wrap; justify-content: space-between; padding-bottom: 14px; }

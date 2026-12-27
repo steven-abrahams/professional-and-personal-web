@@ -5,14 +5,25 @@
     "black": true,
     "photos": [
       {"file": "reflection-lake.jpg", "title": "Reflection Lake, sunrise", "alt": "Sunlit Mount Rainier above a misty lake, with fireweed and a frosted fir in front", "lead": true},
-      {"file": "milky-way-snag.jpg", "title": "Milky Way over the ridge", "alt": "The Milky Way rising over a black ridgeline with a dead tree in silhouette", "lead": true},
       {"file": "moss-stream.jpg", "title": "Stream and moss", "alt": "White water blurred over dark rocks and bright green moss"},
-      {"file": "rainier-stars.jpg", "title": "Mount Rainier under stars", "alt": "Snow on Mount Rainier against a blue night sky with stars"},
       {"file": "dusk-tarn.jpg", "alt": "A still alpine lake at dusk reflecting tall firs, pink clouds and a snowy peak"},
       {"file": "blue-glacier.jpg", "alt": "A blue-shadowed glacier spilling between jagged peaks, with wisps of cloud under a clear sky"},
       {"file": "rainier-across-water.jpg", "alt": "Black and white photograph of Mount Rainier on the horizon, across still water under streaked clouds"},
       {"file": "crag-and-cloud.jpg", "alt": "Black and white photograph of a snow-streaked rocky crag above a glacier, with a bank of cloud rolling in"}
     ]
+  },
+  {
+    "title": "Astrophotography",
+    "id": "astrophotography",
+    "text": "",
+    "black": true,
+    "photos": [
+      {"file": "milky-way-snag.jpg", "title": "Milky Way over the ridge", "alt": "The Milky Way rising over a black ridgeline with a dead tree in silhouette", "lead": true},
+      {"file": "milky-way-firs.jpg", "alt": "The Milky Way in a clear, star-filled sky above a dark line of firs"},
+      {"file": "rainier-stars.jpg", "title": "Mount Rainier under stars", "alt": "Snow on Mount Rainier against a blue night sky with stars"},
+      {"file": "crescent-moon.jpg", "alt": "A thin crescent moon alone in a deep blue sky"}
+    ],
+    "equipment": true
   },
   {
     "title": "Mount Fuji",
@@ -71,7 +82,6 @@
       {"file": "pink-macro.jpg", "title": "After rain", "alt": "Close view of a pink daisy covered in water drops"},
       {"file": "ivy-building.jpg", "title": "Ivy and vending machines, Japan", "alt": "Black and white photograph of an ivy-covered building with vending machines and overhead wires"},
       {"file": "hat-shop.jpg", "alt": "A bicycle with one large and one small wheel leaning outside a dark wooden shopfront with straw hats in the window"},
-      {"file": "crescent-moon.jpg", "alt": "A thin crescent moon alone in a deep blue sky"},
       {"file": "curving-trunks.jpg", "alt": "Pale, curving tree trunks standing in dark woods"},
       {"file": "bay-bridge-fireboat.jpg", "alt": "A red fireboat under the Bay Bridge, with a bright blue sky above"},
       {"file": "soaring-bird.jpg", "alt": "A dark bird of prey with its wings spread, alone against plain white"}
