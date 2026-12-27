@@ -6,7 +6,7 @@ A small static site: bio, photographs, RiRi and writing. Plain HTML and CSS, bui
 
 | To change | Edit |
 | --- | --- |
-| Photographs | Put the file in `photos/`, then add it to a group in `content/photos.json` with alt text. A `title` is optional and shows only in the full-screen view. The order there is the order on the site. Empty groups are hidden. `"lead": true` gives a photo its own full-width row. One photo per subject. |
+| Photographs | Put the file in `photos/`, then add it to a group in `content/photos.json` with alt text. A `title` is optional and shows under the photo and in the full-screen view. The order there is the order on the site. Empty groups are hidden. `"lead": true` gives a photo its own full-width row. One photo per subject. Each photo's address comes from its file name (`photographs.html#picture-lake`), so renaming a file breaks links to it. |
 | Timeline | `content/timeline.json`. `art` names a poster drawn in `src/timeline-art.js`; the same circle is in the middle of each. |
 | Resume | Replace `static/steven-abrahams-resume.pdf`, keeping the file name. Leave the phone number out: this repository is public. |
 | Prototypes | Add an entry to `content/prototypes.json`: title, address, summary and a short note. `after` is how many essays come before it. `home: true` also lists it on the home page. |
