@@ -112,7 +112,7 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
 .about-photo img { width: 100%; aspect-ratio: 4 / 5; position: sticky; top: 0; max-height: 100vh; object-fit: cover; object-position: 50% 45%; }
 .about-text { padding: 0 var(--edge) 6vw 4vw; }
 .about-text h1 { font-size: clamp(40px, 6.4vw, 150px); margin: 0 0 .5em -.05em; line-height: 1; }
-.about-text > p { max-width: 34em; }
+.about-text > p { max-width: 27em; font-size: clamp(19px, 1.75vw, 32px); line-height: 1.45; }
 .about-text .resume { font-weight: 700; margin-top: 2em; }
 /* Timeline */
 .timeline { padding: 5vw 0 2vw; }
@@ -188,6 +188,7 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
   .about { display: block; }
   .about-photo img { position: static; aspect-ratio: auto; max-height: 110vw; }
   .resume a { display: inline-block; padding: 10px 0; }
+  .about-text > p { font-size: 18px; }
   .about-text .resume { margin-top: 1em; }
   .about-text { padding: 36px var(--edge) 48px; }
   .essay { padding-block: 32px 56px; }
