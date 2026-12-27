@@ -30,7 +30,7 @@ const v = (f) => DRAFTS ? f : `${f}?v=${createHash('sha256').update(fs.readFileS
 fs.mkdirSync(`${OUT}/img`, { recursive: true });
 
 // ---- Images. EXIF (including location) is stripped; colour is converted to sRGB. ----
-const WIDTHS = [640, 1280, 2000, 2800];
+const WIDTHS = [320, 640, 1280, 2000, 2800];
 async function image(file, name, { mono = false, flat = false } = {}) {
   const base = flat ? sharp(file).rotate().flatten({ background: '#fff' }) : sharp(file).rotate(); // flat: clear areas turn white, not black
   const { data, info } = await (mono ? base.grayscale() : base).toBuffer({ resolveWithObject: true });
@@ -197,22 +197,13 @@ const list = (root, essays = writing, protos = prototypes) => {
   return `<ul class="titles">${out.join('')}</ul>`;
 };
 
-// Photos are grouped into rows, never cropped. A row fills the width inside the margins, up to the height set
-// by --tall in style.css; TALL repeats it so browsers fetch the right file. A photo marked "lead": true gets a row to itself.
-const TALL = { desktop: 'max(52vh, 320px)', phone: '50vh' };
-function rows(items, target = 2) {
-  const out = [[]];
-  let sum = 0;
-  for (const p of items) {
-    if (out.at(-1).length && (sum >= target || p.lead || out.at(-1).at(-1).lead)) { out.push([]); sum = 0; }
-    out.at(-1).push(p); sum += p.im.ratio;
-  }
-  return out;
-}
-const wall = (items, root, link) => rows(items).map((r) => {
-  const total = r.reduce((n, p) => n + p.im.ratio, 0);
-  return `<div class="row" style="--all:${total.toFixed(4)};--gaps:${r.length - 1}">${r.map((p) => `<a id="${p.im.name}" style="--r:${p.im.ratio.toFixed(4)}" href="${link(p)}">${img(p.im, root, { alt: p.alt, sizes: `(max-width: 700px) min(88vw, ${TALL.phone} * ${p.im.ratio.toFixed(3)}), min(${Math.ceil((96 * p.im.ratio) / total)}vw, ${TALL.desktop} * ${p.im.ratio.toFixed(3)})` })}${p.title ? `<span class="caption">${text(p.title)}</span>` : ''}</a>`).join('')}</div>`;
-}).join('');
+// Each collection has an address of its own, photographs.html#japan, from its `id` or its title.
+const slug = (g) => g.id ?? g.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const ids = [...series.map(slug), ...photos.map((p) => p.im.name), 'equipment'];
+for (const id of ids) if (ids.indexOf(id) !== ids.lastIndexOf(id)) throw new Error(`content/photos.json: two things on the Photographs page would share the address #${id}.`);
+// Photos sit in even rows, never cropped. src/photos.js gathers them in one grid, small, medium or large; without it each
+// collection stands under its own heading.
+const wall = (items, root, link) => `<div class="wall">${items.map((p) => `<a id="${p.im.name}" style="--r:${p.im.ratio.toFixed(4)}" href="${link(p)}"${p.title ? ` data-title="${text(p.title)}"` : ''}>${img(p.im, root, { alt: p.alt, sizes: '(max-width: 700px) 60vw, 30vw' })}</a>`).join('')}</div>`;
 const full = (p) => src(p.im, '');
 
 // Eight photographs for the home page, four to a row on a computer and two on a phone, never cropped.
@@ -244,15 +235,16 @@ ${featured ? feature(root, featured) : ''}<section aria-labelledby="h-photos"><h
 });
 
 // What is in the camera bag, from content/equipment.json. It closes the Photographs page.
-const equipment = () => `<section id="equipment"><h2 class="bar">Equipment</h2><div class="gear">${json('content/equipment.json').map((g) => `<section><h3>${text(g.title)}</h3><div>${g.note ? `<p>${text(g.note)}</p>` : ''}<ul>${g.items.map((t) => `<li>${text(t)}</li>`).join('')}</ul></div></section>`).join('')}</div></section>`;
+const equipment = () => `<section id="equipment"><h2 class="bar" tabindex="-1">Equipment</h2><div class="gear">${json('content/equipment.json').map((g) => `<section><h3>${text(g.title)}</h3><div>${g.note ? `<p>${text(g.note)}</p>` : ''}<ul>${g.items.map((t) => `<li>${text(t)}</li>`).join('')}</ul></div></section>`).join('')}</div></section>`;
 
 page('photographs.html', {
   title: 'Photographs', share: await shareImage('photographs', 'Photographs', 'reflection-lake'), current: 'photographs', cls: 'is-photos', script: 'photos.js', pictures: photos.map((p) => p.im),
   seo: `Photographs of Mount Rainier, Mount Baker, Mount Fuji and the Northwest – ${site.name}`,
   description: 'Photographs by Steven Abrahams: Mount Rainier at sunrise, astrophotography of the Milky Way and the moon, Mount Baker, Mount Fuji and Tokyo, the Pacific Northwest, Death Valley, Paris and Amsterdam, with the equipment behind them.',
   facts: { '@type': 'ImageGallery', name: `Photographs by ${site.name}`, url: address('photographs.html'), author: AUTHOR, image: photos.map((p) => ({ '@type': 'ImageObject', contentUrl: `${site.url}/${src(p.im, '')}`, description: p.alt, creator: AUTHOR, creditText: site.name })) },
-  body: (root) => `<h1 class="big">Photographs</h1>${series.map((g) => `<section class="series${g.black ? ' on-black' : ''}"${g.id ? ` id="${g.id}"` : ''}>${series.length > 1 ? `<h2 class="bar">${text(g.title)}</h2>` : ''}${g.text ? `<p class="series-text">${text(g.text)}</p>` : ''}<div class="wall">${wall(g.photos, root, full)}</div>${g.equipment ? `<p class="to-gear"><a href="#equipment">The equipment I use</a></p>` : ''}</section>`).join('')}${equipment()}
-<dialog id="viewer" aria-label="Photograph"><img alt=""><div class="viewer-bar"><p></p><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div></dialog>`,
+  body: (root) => `<h1 class="unseen">Photographs</h1><div class="shelf"><nav aria-label="Collections"><a href="#">All</a>${series.map((g) => `<a href="#${slug(g)}">${text(g.title)}</a>`).join('')}<a href="#equipment">Equipment</a></nav><div class="sizes" role="group" aria-label="Photograph size">${['Small', 'Medium', 'Large'].map((n) => `<button type="button" data-size="${n[0].toLowerCase()}" aria-label="${n}">${n[0]}</button>`).join('')}</div></div>
+${series.map((g) => `<section class="series" id="${slug(g)}"${g.black ? ' data-ground="black"' : ''}><h2 class="bar" tabindex="-1">${text(g.title)}</h2>${g.text ? `<p class="series-text">${text(g.text)}</p>` : ''}${wall(g.photos, root, full)}${g.equipment ? `<p class="to-gear"><a href="#equipment">The equipment I use</a></p>` : ''}</section>`).join('')}${equipment()}
+<dialog id="viewer" aria-label="Photograph"><img alt=""><div class="viewer-bar"><p></p><span class="count"></span><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div></dialog>`,
 });
 
 // One heading per topic. Prototypes come after the topic that reaches the number of essays the first of them asks for.

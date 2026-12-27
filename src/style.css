@@ -45,16 +45,34 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em
 .bar a { text-decoration: none; }
 .bar a:hover { text-decoration: underline; text-decoration-thickness: .07em; }
 
-/* Photographs */
-.is-photos { --paper: #d6e1ea; }
-.wall { --tall: max(52vh, 320px); --gap: clamp(16px, 1.7vw, 32px); display: grid; gap: clamp(36px, 3.4vw, 64px); padding: 0 var(--edge); }
-.row { display: flex; gap: var(--gap); width: min(100%, var(--tall) * var(--all) + var(--gap) * var(--gaps)); }
-.row a { flex: var(--r) 1 0; min-width: 0; text-decoration: none; }
-.row img { width: 100%; aspect-ratio: var(--r); object-fit: cover; }
-.row a:focus-visible { outline: 0; }
-.row a:focus-visible img { outline: 3px solid #fff; outline-offset: -6px; }
-.caption { display: block; padding-top: 12px; font-size: 16px; line-height: 1.35; }
-.row a:is(:hover, :focus-visible) .caption { text-decoration: underline; }
+/* Photographs. photos.js gathers them in one grid with three sizes. Without the script each collection has its own heading. */
+.is-photos { --paper: #d6e1ea; --gap: clamp(10px, 1.1vw, 20px); }
+.is-photos[data-ground="black"] { --paper: #000; --ink: #fff; }
+.shelf { position: sticky; top: 0; z-index: 1; background: var(--paper); display: flex; justify-content: space-between; align-items: center; gap: 0 40px; padding: 4px var(--edge) 10px; font: 400 17px/1.5 var(--display); }
+.shelf nav { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 1.7vw, 28px); }
+.shelf a { text-decoration: none; padding: 10px 0; }
+.shelf :is(a:hover, button:hover, [aria-current], [aria-pressed="true"]) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.js.is-photos { overflow-x: clip; }
+.sizes { display: none; }
+.sizes button { font-weight: 400; width: 40px; }
+.js .sizes { display: flex; margin-right: -14px; }
+.js[data-view="equipment"] .sizes { visibility: hidden; }
+.wall { display: flex; flex-wrap: wrap; gap: var(--gap); padding: 0 var(--edge); }
+.wall a { flex: var(--r) 1 calc(var(--r) * 200px); min-width: 0; }
+.wall.set { flex-direction: column; flex-wrap: nowrap; align-items: center; }
+.wall[data-size="s"] { --gap: clamp(8px, .8vw, 14px); align-items: flex-start; }
+.wall.set a { flex: none; }
+.wall.set[data-size="l"] { display: block; position: relative; overflow: hidden; touch-action: pan-y pinch-zoom; user-select: none; }
+.wall[data-size="l"] a { position: absolute; will-change: transform; }
+.wall[data-size="l"] a[hidden] { display: none; }
+.js[data-size="l"]:not([data-view="equipment"]) .foot { padding-block: 12px; }
+.js[data-size="l"] .to-gear { display: none; }
+.rank { display: flex; gap: var(--gap); }
+.wall img { width: 100%; aspect-ratio: var(--r); object-fit: cover; }
+.wall a:focus-visible { outline: 0; }
+.wall a:focus-visible img { outline: 3px solid #fff; outline-offset: -6px; box-shadow: 0 0 0 3px #000; }
+.js.is-photos .series, .js:not([data-view="equipment"]) #equipment, .js[data-view="equipment"] .wall, .js:not([data-gear]) .to-gear { display: none; }
+.js #equipment .bar { padding-top: 3vw; }
 /* Prints on the home page */
 .prints { --gap: 2.2vw; position: relative; display: flex; flex-wrap: wrap; gap: var(--gap); padding: 1vw var(--edge) 0; }
 .prints a { position: relative; flex: none; width: calc((100% - 3 * var(--gap)) * var(--four) - .1px); aspect-ratio: var(--r); box-shadow: 0 1px 2px rgb(0 0 0 / .16), 0 14px 30px -10px rgb(0 0 0 / .34); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
@@ -65,10 +83,8 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em
 .prints:not(.pile, .deal) a:is(:hover, :focus-visible) { transform: translateY(-5px); box-shadow: 0 1px 2px rgb(0 0 0 / .16), 0 24px 40px -12px rgb(0 0 0 / .42); }
 .prints-more { margin: 0; padding: 3.4vw var(--edge) 0; }
 @media (prefers-reduced-motion: reduce) { .prints a { transition: none; } }
-/* Night photographs sit on black. */
-.on-black { background: #000; color: #fff; padding-bottom: 6vw; }
 .series-text { padding: 0 var(--edge); margin: 0 0 3vw; max-width: 34em; }
-.to-gear { margin: 0; padding: 3.4vw var(--edge) 0; }
+.to-gear { margin: 0; padding: 24px var(--edge) 0; }
 /* Equipment */
 .gear { padding: 0 var(--edge); }
 .gear section { display: grid; grid-template-columns: 25vw 1fr; gap: 0 32px; padding: 2.4vw 0 2.8vw; border-top: 1px solid var(--ink); }
@@ -77,11 +93,13 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em
 .gear p { margin: .2em 0 .8em; }
 .gear ul { list-style: none; margin: 0; padding: 0; max-width: 42em; }
 .gear li { padding: .25em 0; }
-dialog { border: 0; padding: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: #000; color: #fff; }
+dialog { --room: clamp(12px, 2.6vw, 44px); border: 0; padding: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: var(--paper); color: var(--ink); }
 dialog[open] { display: flex; flex-direction: column; }
-dialog img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+dialog img { flex: 1; min-height: 0; width: 100%; padding: var(--room) var(--room) 0; object-fit: scale-down; cursor: e-resize; }
+dialog img.back { cursor: w-resize; }
 .viewer-bar { display: flex; align-items: center; gap: 8px 24px; padding: 8px var(--edge); }
 .viewer-bar p { margin: 0 auto 0 0; }
+.count { font-variant-numeric: tabular-nums; }
 button { font: inherit; font-weight: 700; color: inherit; background: none; border: 0; padding: 12px 0; min-height: 44px; cursor: pointer; }
 button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .18em; }
 
@@ -214,11 +232,11 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
   .prints a { width: calc((100% - var(--gap)) * var(--two) - .1px); }
   .prints-more { padding-top: 26px; }
   .prints-more a { display: inline-block; padding: 10px 0; }
-  .wall { --tall: 50vh; gap: 34px; }
-  .row { flex-direction: column; width: auto; gap: 34px; }
-  .row a { flex: none; }
-  .row img { width: min(100%, var(--tall) * var(--r)); }
-  .caption { padding-top: 10px; }
+  .is-photos { --edge: 16px; --gap: 8px; }
+  .shelf { font-size: 16px; gap: 0 12px; padding-block: 2px 8px; }
+  .shelf nav { flex-wrap: nowrap; gap: 0 20px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .wall[data-size="s"] { --gap: 5px; }
+  .sizes button { width: 34px; }
   .titles a { padding-block: 20px 22px; }
   .bar { font-size: 28px; padding-top: 52px; padding-bottom: 18px; }
   .next .bar { padding-top: 0; }
