@@ -73,7 +73,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em
 .gear { padding: 0 var(--edge); }
 .gear section { display: grid; grid-template-columns: 25vw 1fr; gap: 0 32px; padding: 2.4vw 0 2.8vw; border-top: 1px solid var(--ink); }
 .gear section:last-child { border-bottom: 1px solid var(--ink); }
-.gear h2 { font-size: clamp(25px, 2.4vw, 50px); line-height: 1.15; }
+.gear h3 { font: 400 clamp(25px, 2.4vw, 50px)/1.15 var(--display); letter-spacing: -.02em; margin: 0; text-wrap: balance; }
 .gear p { margin: .2em 0 .8em; }
 .gear ul { list-style: none; margin: 0; padding: 0; max-width: 42em; }
 .gear li { padding: .25em 0; }
@@ -191,7 +191,7 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
   .riri-text { font-size: 17px; }
   .series-text { margin-bottom: 20px; }
   .gear section { display: block; padding: 22px 0 24px; }
-  .gear h2 { font-size: 23px; margin-bottom: 10px; }
+  .gear h3 { font-size: 23px; margin-bottom: 10px; }
   .to-gear { padding-top: 26px; }
   .to-gear a { display: inline-block; padding: 10px 0; }
   .more { padding-top: 14px; }
