@@ -4,6 +4,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { marked } from 'marked';
 import sharp from 'sharp';
+import { art } from './src/timeline-art.js';
 
 const DRAFTS = process.argv.includes('--drafts');
 const OUT = 'dist';
@@ -23,8 +24,9 @@ fs.cpSync('static', OUT, { recursive: true });
 fs.copyFileSync('src/style.css', `${OUT}/style.css`);
 fs.copyFileSync('src/photos.js', `${OUT}/photos.js`);
 fs.copyFileSync('src/home.js', `${OUT}/home.js`);
+fs.copyFileSync('src/timeline.js', `${OUT}/timeline.js`);
 // The address of the styles and script changes with their content, so browsers never mix old and new.
-const v = (f) => `${f}?v=${createHash('sha256').update(fs.readFileSync(`src/${f}`)).digest('hex').slice(0, 8)}`;
+const v = (f) => DRAFTS ? f : `${f}?v=${createHash('sha256').update(fs.readFileSync(`src/${f}`)).digest('hex').slice(0, 8)}`;
 fs.mkdirSync(`${OUT}/img`, { recursive: true });
 
 // ---- Images. EXIF (including location) is stripped; colour is converted to sRGB. ----
@@ -113,10 +115,16 @@ ${script ? `<script src="${root}${v(script)}"></script>\n` : ''}</body>
 }
 
 const month = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
-const list = (root, items = writing) => `<ul class="titles">${items.map((a) => `<li><a href="${root}writing/${a.slug}.html"><span class="t">${title(a.title)}</span><span class="s">${text(a.summary)}${a.draft ? ' (Draft, not published)' : ''}</span><span class="d">${month(a.date)}</span></a></li>`).join('')}</ul>`;
+const essayRow = (root) => (a) => `<li><a href="${root}writing/${a.slug}.html"><span class="t">${title(a.title)}</span><span class="s">${text(a.summary)}${a.draft ? ' (Draft, not published)' : ''}</span><span class="d">${month(a.date)}</span></a></li>`;
 
 const prototypes = json('content/prototypes.json');
-const protoList = (items) => `<ul class="titles">${items.map((p) => `<li><a href="${esc(p.url)}"><span class="t">${title(p.title)}</span><span class="s">${text(p.summary)}</span><span class="d">${text(p.note)}</span></a></li>`).join('')}</ul>`;
+const protoRow = (p) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="t">${title(p.title)}</span><span class="s">${text(p.summary)}</span><span class="d">${text(p.note)}<span class="unseen"> (opens in a new tab)</span></span></a></li>`;
+// Essays, newest first, with each prototype set after the number of essays it asks for.
+const list = (root, essays = writing, protos = prototypes) => {
+  const out = essays.map(essayRow(root));
+  protos.forEach((p) => out.splice(p.after, 0, protoRow(p)));
+  return `<ul class="titles">${out.join('')}</ul>`;
+};
 
 // Photos are grouped into rows that fill the full width without cropping.
 // A photo marked "lead": true gets a row to itself.
@@ -159,7 +167,7 @@ page('index.html', {
 <div class="hero-photo">${img(homePhoto, root, { alt: 'Steven Abrahams in a cap and down jacket beside a misty lake, with Mount Rainier behind him', sizes: '(max-width: 700px) 100vw, 42vw', eager: true })}</div>
 </section>
 ${featured ? feature(root, featured) : ''}<section aria-labelledby="h-photos"><h2 id="h-photos" class="bar"><a href="photographs.html">Photographs</a></h2>${prints(root)}<p class="prints-more"><a href="photographs.html">All photographs</a></p></section>
-<section aria-labelledby="h-writing"><h2 id="h-writing" class="bar"><a href="writing.html">Essays and Prototypes</a></h2>${protoList(prototypes.filter((p) => p.home))}${list(root, writing.filter((a) => a.home === 'true'))}<p class="more"><a href="writing.html">All essays and prototypes</a></p></section>
+<section aria-labelledby="h-writing"><h2 id="h-writing" class="bar"><a href="writing.html">Essays and Prototypes</a></h2>${list(root, writing.filter((a) => a.home === 'true'), prototypes.filter((p) => p.home))}<p class="more"><a href="writing.html">All essays and prototypes</a></p></section>
 <section class="riri" aria-labelledby="h-riri"><h2 id="h-riri">RiRi</h2><div class="riri-text">${md(read('content/riri.md'))}<p><a href="${site.riri}">Visit RiRi.studio</a></p></div></section>`,
 });
 
@@ -175,7 +183,7 @@ page('photographs.html', {
 page('writing.html', {
   title: 'Essays and Prototypes', current: 'writing', seo: `Essays and prototypes on product management, ecosystems and AI – ${site.name}`,
   description: 'Essays and prototypes by Steven Abrahams on product management, software ecosystems, AI agents and the future of work.',
-  body: (root) => `<h1 class="big">Essays and Prototypes</h1>${protoList(prototypes)}${list(root)}<p class="note">I also write about product management and agents <a href="${site.linkedin}">on LinkedIn</a>.</p>`,
+  body: (root) => `<h1 class="big">Essays and Prototypes</h1>${list(root)}<p class="note">I also write about product management and agents <a href="${site.linkedin}">on LinkedIn</a>.</p>`,
 });
 for (const a of writing) {
   page(`writing/${a.slug}.html`, {
@@ -190,13 +198,20 @@ page('riri.html', {
   body: (root) => `<section class="riri"><h1>RiRi</h1><div class="riri-text">${md(read('content/riri.md'))}<p><a href="${site.riri}">Visit RiRi.studio</a></p><p><a href="${root}writing/why-i-built-riri-with-ai.html">Read why I built it with AI</a></p></div></section>`,
 });
 
+// The way from NYU to now. The bars above the posters are drawn to scale; the posters are all one size.
+const jobs = json('content/timeline.json');
+const START = 1987, SPAN = 2027 - START;
+const timeline = () => `<section class="timeline" aria-labelledby="h-timeline"><div class="timeline-head"><h2 id="h-timeline">From NYU to Copilot</h2><div class="steps"><button type="button" data-step="-1">Previous</button><button type="button" data-step="1">Next</button></div></div>
+<nav class="years" aria-label="Timeline">${jobs.map((j, i) => `<a href="#t${i + 1}" class="${j.lane === 2 ? 'under' : ''}" style="left:${(((j.from - START) / SPAN) * 100).toFixed(2)}%;width:${(((j.to - j.from) / SPAN) * 100).toFixed(2)}%" aria-label="${text(j.name)}, ${j.years}"></a>`).join('')}${[1987, 1997, 2007, 2017].map((y) => `<span style="left:${((y - START) / SPAN) * 100}%">${y}</span>`).join('')}<span class="now">Now</span></nav>
+<ol class="strip" tabindex="0" aria-label="Roles from 1987 to now">${jobs.map((j, i) => `<li id="t${i + 1}">${art[j.art]}<div class="job"><p class="when">${j.years}</p><h3>${text(j.name)}</h3><p class="role">${text(j.role)}</p>${j.text ? `<p>${text(j.text)}</p>` : ''}</div></li>`).join('')}</ol></section>`;
+
 page('about.html', {
-  title: 'About', current: 'about', pictures: [aboutPhoto], seo: `About ${site.name}, product manager at Microsoft`,
+  title: 'About', current: 'about', script: 'timeline.js', pictures: [aboutPhoto], seo: `About ${site.name}, product manager at Microsoft`,
   description: 'Steven Abrahams is a Group Product Manager at Microsoft in Seattle. Messenger, Windows, Skype, Teams and Copilot since 2005; before that ShareBuilder and Getty Images.',
   facts: { '@type': 'AboutPage', url: address('about.html'), mainEntity: PERSON },
   body: (root) => `<div class="about"><div class="about-photo">${img(aboutPhoto, root, { alt: 'Steven Abrahams smiling, with dark curly hair and black-rimmed glasses', sizes: '(max-width: 700px) 100vw, 40vw', eager: true })}</div>
 <div class="about-text"><h1>About</h1>${md(read('content/about.md'))}<p class="resume"><a href="${root}steven-abrahams-resume.pdf">Read my resume (PDF)</a></p>
-<table><caption>Work and school</caption><tbody>${json('content/career.json').map(([y, w, d]) => `<tr><td>${y}</td><th scope="row">${w}</th><td>${text(d)}</td></tr>`).join('')}</tbody></table></div></div>`,
+</div></div>${timeline()}`,
 });
 
 page('404.html', { title: 'Page not found', body: () => `<h1 class="big">Page not found</h1><p class="note">Use the links at the top to find your way back.</p>` });

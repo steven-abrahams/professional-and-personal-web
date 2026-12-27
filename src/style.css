@@ -12,6 +12,8 @@ h1, h2, .t { font-family: var(--display); font-weight: 400; line-height: 1.08; l
 p { text-wrap: pretty; }
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: var(--edge); top: 12px; z-index: 9; background: var(--paper); padding: 8px; }
 
@@ -110,12 +112,32 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
 .about-photo img { width: 100%; aspect-ratio: 4 / 5; position: sticky; top: 0; max-height: 100vh; object-fit: cover; object-position: 50% 45%; }
 .about-text { padding: 0 var(--edge) 6vw 4vw; }
 .about-text h1 { font-size: clamp(40px, 6.4vw, 150px); margin: 0 0 .5em -.05em; line-height: 1; }
-.about-text > p { max-width: 34em; }
+.about-text > p { max-width: 27em; font-size: clamp(19px, 1.75vw, 32px); line-height: 1.45; }
 .about-text .resume { font-weight: 700; margin-top: 2em; }
-table { border-collapse: collapse; width: 100%; margin-top: 4vw; line-height: 1.35; }
-caption { text-align: left; font: 400 clamp(24px, 2.2vw, 44px)/1.1 var(--display); letter-spacing: -.02em; padding-bottom: .7em; }
-th, td { text-align: left; vertical-align: top; padding: .7em 1.2em .7em 0; border-top: 1px solid var(--ink); }
-td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Timeline */
+.timeline { padding: 5vw 0 2vw; }
+.timeline-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 32px; padding: 0 var(--edge); }
+.timeline h2 { font-size: clamp(32px, 4.2vw, 96px); }
+.steps { display: flex; gap: 24px; }
+.years { position: relative; height: 74px; margin: 2vw var(--edge) 1.6vw; font-size: 14px; color: var(--quiet); }
+.years a { position: absolute; top: 0; height: 22px; border-right: 3px solid var(--paper); background: linear-gradient(var(--quiet), var(--quiet)) 0 50% / 100% 6px no-repeat; transition: background-size .35s; }
+.years a.under { top: 22px; }
+.years a:hover { background-size: 100% 14px; }
+.years a[aria-current] { background: linear-gradient(var(--ink), var(--ink)) 0 50% / 100% 22px no-repeat; }
+.years span { position: absolute; bottom: 0; }
+.years .now { right: 0; }
+.strip { position: relative; list-style: none; margin: 0; padding: 0 var(--edge); scroll-padding-left: var(--edge); display: flex; overflow-x: auto; scrollbar-width: none; }
+.strip::-webkit-scrollbar { display: none; }
+.strip li { flex: none; width: clamp(300px, 34vw, 620px); scroll-snap-align: start; }
+.strip svg { display: block; width: 100%; border-block: 1px solid var(--ink); }
+.strip li:first-child svg { border-left: 1px solid var(--ink); }
+.job { padding: 1.4vw 2.4vw 0 0; }
+.job p { margin: .35em 0 0; max-width: 22em; }
+.job .when { color: var(--quiet); font-size: 16px; }
+.job h3 { font: 400 clamp(26px, 2.9vw, 60px)/1.1 var(--display); letter-spacing: -.02em; margin: .1em 0 0; }
+.job .role { font-weight: 700; }
+.around { transform-box: view-box; transform-origin: 50% 50%; transition: opacity .9s .1s, transform 1.1s cubic-bezier(.22, .8, .2, 1) .1s; }
+.strip.waiting li:not(.seen) .around { opacity: 0; transform: scale(.86); }
 
 .foot { padding: 5vw var(--edge) var(--edge); font-size: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; }
 .foot p { margin: 0; }
@@ -166,13 +188,18 @@ td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .about { display: block; }
   .about-photo img { position: static; aspect-ratio: auto; max-height: 110vw; }
   .resume a { display: inline-block; padding: 10px 0; }
+  .about-text > p { font-size: 18px; }
   .about-text .resume { margin-top: 1em; }
   .about-text { padding: 36px var(--edge) 48px; }
   .essay { padding-block: 32px 56px; }
   .essay > :not(h1) { margin-left: 0; }
   .foot { padding-top: 48px; }
-  table, caption, tbody, tr, th, td { display: block; }
-  table { margin-top: 44px; }
-  tr { border-top: 1px solid; padding: 12px 0; }
-  th, td { border: 0; padding: 0; }
+  .timeline { padding: 24px 0 0; }
+  .timeline h2 { font-size: 28px; }
+  .steps { display: none; }
+  .years { margin-top: 20px; margin-bottom: 18px; }
+  .strip { scroll-snap-type: x proximity; }
+  .strip li { width: 78vw; }
+  .job { padding: 14px 20px 0 0; }
+  .job h3 { font-size: 28px; }
 }
