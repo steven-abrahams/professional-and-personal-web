@@ -6,5 +6,5 @@
   { "art": "chat", "from": 2005, "to": 2014, "years": "2005 to 2014", "name": "Messenger", "role": "Principal Lead Program Manager, Microsoft", "text": "Led the client PM team for chat and video, reaching 200 million daily users and $350M in annual ad revenue." },
   { "art": "clip", "from": 2014, "to": 2019, "years": "2014 to 2019", "name": "Skype", "role": "Group Product Manager", "text": "Directed monetization, about $80M a year, and shipped integrations with the BBC, Spotify and Tripadvisor." },
   { "art": "meeting", "from": 2019, "to": 2023.5, "years": "2019 to 2023", "name": "Teams", "role": "Principal Lead PM, app ecosystem", "text": "Led product strategy for third-party apps on a platform with 330 million monthly users." },
-  { "art": "network", "from": 2023.5, "to": 2027, "years": "2023 to now", "name": "Copilot", "role": "Group Product Manager, Copilot Ecosystem", "text": "Leading the partner ecosystem for enterprise productivity and vertical workflows, with SAP, Salesforce, Workday, Atlassian and Databricks." }
+  { "art": "network", "from": 2023.5, "to": 2027, "years": "2023 to now", "name": "Copilot", "role": "Group Product Manager, Copilot Ecosystem", "text": "Leading the partner ecosystem for enterprise productivity and vertical workflows, with SAP, Salesforce, Workday, Atlassian, Databricks and others." }
 ]
