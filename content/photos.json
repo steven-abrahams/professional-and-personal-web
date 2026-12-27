@@ -39,12 +39,19 @@
     ]
   },
   {
-    "title": "Mount Fuji",
+    "title": "Japan",
+    "id": "japan",
     "text": "",
     "photos": [
       {"file": "fuji-cherry.jpg", "title": "Cherry trees and Mount Fuji", "alt": "Mount Fuji across a lake with pink cherry trees in the foreground", "lead": true},
       {"file": "fuji-lantern.jpg", "title": "Lantern", "alt": "A paper lantern painted with Mount Fuji, with the mountain itself behind it"},
-      {"file": "fuji-summit.jpg", "title": "Summit", "alt": "The snow-covered summit of Mount Fuji with a single cloud above it"}
+      {"file": "fuji-summit.jpg", "title": "Summit of Mount Fuji", "alt": "The snow-covered summit of Mount Fuji with a single cloud above it"},
+      {"file": "fuji-red-blossom.jpg", "alt": "Mount Fuji under a blue sky, seen through branches of deep pink blossom"},
+      {"file": "cherry-blossom.jpg", "alt": "Pale pink cherry blossom close up against a bright blue sky"},
+      {"file": "tokyo-tower.jpg", "title": "Tokyo Tower", "alt": "Tokyo Tower in red and white above a dense city skyline, with a dark skyscraper to the right"},
+      {"file": "vending-machine.jpg", "alt": "A red drinks vending machine beside a graffiti-covered shutter"},
+      {"file": "ivy-building.jpg", "title": "Ivy and vending machines, Japan", "alt": "Black and white photograph of an ivy-covered building with vending machines and overhead wires"},
+      {"file": "hat-shop.jpg", "alt": "A bicycle with one large and one small wheel leaning outside a dark wooden shopfront with straw hats in the window"}
     ]
   },
   {
@@ -91,12 +98,10 @@
       {"file": "dahlia.jpg", "title": "Dahlia", "alt": "A white dahlia with an orange center against black"},
       {"file": "yellow-sailboat.jpg", "alt": "A yellow sailboat at its mooring, mirrored with its mast in calm water"},
       {"file": "oaks.jpg", "alt": "Two bare oak trees on a grassy hillside with the sun low behind them"},
+      {"file": "soaring-bird.jpg", "alt": "A dark bird of prey with its wings spread, alone against plain white"},
       {"file": "pink-macro.jpg", "title": "After rain", "alt": "Close view of a pink daisy covered in water drops"},
-      {"file": "ivy-building.jpg", "title": "Ivy and vending machines, Japan", "alt": "Black and white photograph of an ivy-covered building with vending machines and overhead wires"},
-      {"file": "hat-shop.jpg", "alt": "A bicycle with one large and one small wheel leaning outside a dark wooden shopfront with straw hats in the window"},
       {"file": "curving-trunks.jpg", "alt": "Pale, curving tree trunks standing in dark woods"},
-      {"file": "bay-bridge-fireboat.jpg", "alt": "A red fireboat under the Bay Bridge, with a bright blue sky above"},
-      {"file": "soaring-bird.jpg", "alt": "A dark bird of prey with its wings spread, alone against plain white"}
+      {"file": "bay-bridge-fireboat.jpg", "alt": "A red fireboat under the Bay Bridge, with a bright blue sky above", "lead": true}
     ]
   }
 ]
