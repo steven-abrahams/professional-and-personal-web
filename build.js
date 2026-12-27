@@ -139,7 +139,7 @@ function rows(items, target = 2) {
 }
 const wall = (items, root, link) => rows(items).map((r) => {
   const total = r.reduce((n, p) => n + p.im.ratio, 0);
-  return `<div class="row">${r.map((p) => `<a id="${p.im.name}" style="--r:${p.im.ratio.toFixed(4)}" href="${link(p)}"${link === full && p.title ? ` data-title="${text(p.title)}"` : ''}>${img(p.im, root, { alt: p.alt, sizes: `(max-width: 700px) 100vw, ${Math.ceil((100 * p.im.ratio) / total)}vw` })}</a>`).join('')}</div>`;
+  return `<div class="row">${r.map((p) => `<a id="${p.im.name}" style="--r:${p.im.ratio.toFixed(4)}" href="${link(p)}">${img(p.im, root, { alt: p.alt, sizes: `(max-width: 700px) 100vw, ${Math.ceil((100 * p.im.ratio) / total)}vw` })}${p.title ? `<span class="caption">${text(p.title)}</span>` : ''}</a>`).join('')}</div>`;
 }).join('');
 const full = (p) => src(p.im, '');
 
