@@ -26,6 +26,10 @@ Open `dist/index.html`.
 
 GitHub Pages at www.stevenabrahams.com, from Actions > Publish site > Run workflow. In Settings > Pages, Source is "GitHub Actions" and the custom domain is set there. The domain is registered at Cloudflare.
 
+## Search engines
+
+The build writes `sitemap.xml`, `robots.txt`, page titles and descriptions, and structured facts about Steven and each essay. The home title and description are in `content/site.json`.
+
 ## Design rules
 
 - Black, white and one grey. Colour comes only from the photographs.

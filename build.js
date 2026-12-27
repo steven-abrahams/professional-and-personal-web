@@ -65,9 +65,15 @@ const when = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { yea
 
 // ---- Pages. All links are relative, so the site works at any address or sub-path. ----
 const NAV = [['photographs', 'Photographs'], ['writing', 'Writing'], ['riri', 'RiRi'], ['about', 'About']];
-function page(file, { title, description = site.description, body, current, cls = '', script = '' }) {
+// Facts for search engines, the same ones the pages state in words.
+const PERSON = { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: `${site.url}/`, image: `${site.url}/img/steven-abrahams-rainier-1280.jpg`, description: site.description, jobTitle: 'Group Product Manager', worksFor: { '@type': 'Organization', name: 'Microsoft' }, alumniOf: { '@type': 'CollegeOrUniversity', name: 'NYU Tisch School of the Arts' }, homeLocation: { '@type': 'Place', name: 'Seattle' }, knowsAbout: ['Software ecosystems', 'Product management', 'AI agents', 'Future of work', 'Landscape photography'], sameAs: [site.linkedin, site.instagram] };
+const AUTHOR = { '@type': 'Person', '@id': PERSON['@id'], name: site.name, url: PERSON.url };
+const address = (file) => `${site.url}/${file === 'index.html' ? '' : file}`;
+const built = [];
+function page(file, { title, seo, description = site.description, body, current, cls = '', script = '', facts, type = 'website', updated, pictures = [] }) {
+  if (file !== '404.html') built.push({ file, updated, pictures });
   const root = '../'.repeat(file.split('/').length - 1);
-  const full = title ? `${curl(title)} – ${site.name}` : site.name;
+  const full = seo ?? (title ? `${curl(title)} – ${site.name}` : site.name);
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -75,13 +81,17 @@ function page(file, { title, description = site.description, body, current, cls 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(full)}</title>
 <meta name="description" content="${text(description)}">
-${DRAFTS ? '<meta name="robots" content="noindex">\n<meta name="claude:search" content="Preview of a black-and-white personal website with photographs, writing, a project page and a biography.">\n' : ''}${site.url && file !== '404.html' ? `<link rel="canonical" href="${site.url}/${file === 'index.html' ? '' : file}">\n` : ''}<meta property="og:title" content="${esc(full)}">
+${DRAFTS ? '<meta name="robots" content="noindex">\n<meta name="claude:search" content="Preview of a black-and-white personal website with photographs, writing, a project page and a biography.">\n' : ''}${file !== '404.html' ? `<link rel="canonical" href="${address(file)}">\n<meta property="og:url" content="${address(file)}">\n` : ''}<meta property="og:type" content="${type}">
+<meta property="og:site_name" content="${site.name}">
+<meta name="author" content="${site.name}">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${text(description)}">
 <meta property="og:image" content="${site.url ? `${site.url}/` : root}img/share.jpg">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}fonts/adventor.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="${root}${v('style.css')}">
-</head>
+${facts ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...facts }).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body class="${cls}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
@@ -92,7 +102,7 @@ ${DRAFTS ? '<meta name="robots" content="noindex">\n<meta name="claude:search" c
 ${body(root)}
 </main>
 <footer class="foot">
-<p class="foot-links"><a href="${site.linkedin}">LinkedIn</a><a href="${site.instagram}">Instagram</a><a href="${site.riri}">RiRi.studio</a></p>
+<p class="foot-links"><a rel="me" href="${site.linkedin}">LinkedIn</a><a rel="me" href="${site.instagram}">Instagram</a><a href="${site.riri}">RiRi.studio</a></p>
 <p>The views here are mine and not Microsoft’s. I built this site with Claude.</p>
 </footer>
 ${script ? `<script src="${root}${v(script)}"></script>\n` : ''}</body>
@@ -139,7 +149,8 @@ const feature = (root, a) => `<section class="feature" aria-labelledby="h-featur
 `;
 
 page('index.html', {
-  cls: 'is-home', script: 'home.js',
+  cls: 'is-home', script: 'home.js', seo: site.title, pictures: [homePhoto],
+  facts: { '@graph': [{ '@type': 'WebSite', '@id': `${site.url}/#site`, name: site.name, url: `${site.url}/`, publisher: { '@id': PERSON['@id'] } }, { '@type': 'ProfilePage', url: `${site.url}/`, mainEntity: { '@id': PERSON['@id'] } }, PERSON] },
   body: (root) => `<section class="hero">
 <div class="hero-text"><h1>Steven Abrahams</h1><p>${text(site.intro)}</p></div>
 <div class="hero-photo">${img(homePhoto, root, { alt: 'Steven Abrahams in a cap and down jacket beside a misty lake, with Mount Rainier behind him', sizes: '(max-width: 700px) 100vw, 42vw', eager: true })}</div>
@@ -150,18 +161,23 @@ ${featured ? feature(root, featured) : ''}<section aria-labelledby="h-photos"><h
 });
 
 page('photographs.html', {
-  title: 'Photographs', current: 'photographs', description: 'Photographs by Steven Abrahams.', script: 'photos.js',
+  title: 'Photographs', current: 'photographs', script: 'photos.js', pictures: photos.map((p) => p.im),
+  seo: `Photographs of Mount Rainier, Mount Fuji and the Northwest – ${site.name}`,
+  description: 'Photographs by Steven Abrahams: Mount Rainier at sunrise and under the Milky Way, Mount Fuji, the Pacific Northwest, Death Valley, Paris and Amsterdam.',
+  facts: { '@type': 'ImageGallery', name: `Photographs by ${site.name}`, url: address('photographs.html'), author: AUTHOR, image: photos.map((p) => ({ '@type': 'ImageObject', contentUrl: `${site.url}/${src(p.im, '')}`, description: p.alt, creator: AUTHOR, creditText: site.name })) },
   body: (root) => `<h1 class="big">Photographs</h1>${series.map((g) => `<section class="series${g.black ? ' on-black' : ''}">${series.length > 1 ? `<h2 class="bar">${text(g.title)}</h2>` : ''}${g.text ? `<p class="series-text">${text(g.text)}</p>` : ''}<div class="wall">${wall(g.photos, root, full)}</div></section>`).join('')}
 <dialog id="viewer" aria-label="Photograph"><img alt=""><div class="viewer-bar"><p></p><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div></dialog>`,
 });
 
 page('writing.html', {
-  title: 'Writing', current: 'writing', description: 'Steven Abrahams on AI, apps and the people who use them.',
+  title: 'Writing', current: 'writing', seo: `Writing on product management, ecosystems and AI – ${site.name}`,
+  description: 'Essays by Steven Abrahams on product management, software ecosystems, AI agents and the future of work.',
   body: (root) => `<h1 class="big">Writing</h1>${list(root)}<p class="note">I also write about product management and agents <a href="${site.linkedin}">on LinkedIn</a>.</p>`,
 });
 for (const a of writing) {
   page(`writing/${a.slug}.html`, {
-    title: a.title, current: 'writing', description: a.summary,
+    title: a.title, current: 'writing', description: a.summary, type: 'article', updated: a.date,
+    facts: { '@type': 'BlogPosting', headline: a.title, description: a.summary, datePublished: a.date, url: address(`writing/${a.slug}.html`), mainEntityOfPage: address(`writing/${a.slug}.html`), image: `${site.url}/img/share.jpg`, author: AUTHOR, ...(a.original ? { sameAs: a.original } : {}) },
     body: () => `<article class="essay"><h1${a.title.length > 45 ? ' class="long"' : ''}>${title(a.title)}</h1><p class="date">${a.draft ? 'Draft, not published' : `<time datetime="${a.date}">${when(a.date)}</time>`}</p>${md(a.body)}${a.original ? `<p class="original"><a href="${esc(a.original)}">First published on LinkedIn</a></p>` : ''}</article>`,
   });
 }
@@ -172,12 +188,21 @@ page('riri.html', {
 });
 
 page('about.html', {
-  title: 'About', current: 'about',
+  title: 'About', current: 'about', pictures: [aboutPhoto], seo: `About ${site.name}, product manager at Microsoft`,
+  description: 'Steven Abrahams is a Group Product Manager at Microsoft in Seattle. Messenger, Windows, Skype, Teams and Copilot since 2005; before that ShareBuilder and Getty Images.',
+  facts: { '@type': 'AboutPage', url: address('about.html'), mainEntity: PERSON },
   body: (root) => `<div class="about"><div class="about-photo">${img(aboutPhoto, root, { alt: 'Steven Abrahams in a cap and black-rimmed glasses, with desert and rock hills behind him', sizes: '(max-width: 700px) 100vw, 40vw', eager: true })}</div>
 <div class="about-text"><h1>About</h1>${md(read('content/about.md'))}
 <table><caption>Work and school</caption><tbody>${json('content/career.json').map(([y, w, d]) => `<tr><td>${y}</td><th scope="row">${w}</th><td>${text(d)}</td></tr>`).join('')}</tbody></table></div></div>`,
 });
 
 page('404.html', { title: 'Page not found', body: () => `<h1 class="big">Page not found</h1><p class="note">Use the links at the top to find your way back.</p>` });
+
+fs.writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
+fs.writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${built.map((p) => `<url><loc>${address(p.file)}</loc>${p.updated ? `<lastmod>${p.updated}</lastmod>` : ''}${p.pictures.map((im) => `<image:image><image:loc>${site.url}/${src(im, '')}</image:loc></image:image>`).join('')}</url>`).join('\n')}
+</urlset>
+`);
 
 console.log(`Built ${OUT}/ with ${photos.length} photos and ${writing.length} pieces of writing${DRAFTS ? ' (drafts included)' : ''}.`);
