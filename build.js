@@ -65,7 +65,8 @@ const writing = fs.readdirSync('content/writing').filter((f) => f.endsWith('.md'
 }).filter((a) => DRAFTS || !a.draft).sort((a, b) => b.date.localeCompare(a.date));
 const when = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
-// ---- Pages. All links are relative, so the site works at any address or sub-path. ----
+// ---- Pages. Links are relative, so the site works at any address or sub-path. The exception is 404.html:
+// GitHub Pages serves it at whatever address was mistyped, however deep, so its links start from the site's root. ----
 const NAV = [['photographs', 'Photographs'], ['writing', 'Essays'], ['riri', 'RiRi'], ['about', 'About']];
 // Facts for search engines, the same ones the pages state in words.
 const PERSON = { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: `${site.url}/`, image: `${site.url}/img/steven-abrahams-rainier-1280.jpg`, description: site.description, jobTitle: 'Group Product Manager', worksFor: { '@type': 'Organization', name: 'Microsoft' }, alumniOf: { '@type': 'CollegeOrUniversity', name: 'NYU Tisch School of the Arts' }, homeLocation: { '@type': 'Place', name: 'Seattle' }, knowsAbout: ['Software ecosystems', 'Product management', 'AI agents', 'Future of work', 'Landscape photography'], sameAs: [site.linkedin, site.instagram] };
@@ -74,7 +75,7 @@ const address = (file) => `${site.url}/${file === 'index.html' ? '' : file}`;
 const built = [];
 function page(file, { title, seo, description = site.description, body, current, cls = '', script = '', facts, type = 'website', updated, pictures = [] }) {
   if (file !== '404.html') built.push({ file, updated, pictures });
-  const root = '../'.repeat(file.split('/').length - 1);
+  const root = file === '404.html' ? new URL(`${site.url}/`).pathname : '../'.repeat(file.split('/').length - 1);
   const full = seo ?? (title ? `${curl(title)} – ${site.name}` : site.name);
   const html = `<!DOCTYPE html>
 <html lang="en">
