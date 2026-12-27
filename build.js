@@ -190,10 +190,12 @@ ${script ? `<script src="${root}${v(script)}"></script>\n` : ''}</body>
 }
 
 const month = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
-const essayRow = (root) => (a) => `<li><a href="${root}writing/${a.slug}.html"><span class="t">${title(a.title)}</span><span class="s">${text(a.summary)}${a.draft ? ' (Draft, not published)' : ''}</span><span class="d">${month(a.date)}</span></a></li>`;
+const essayRow = (root) => (a) => `<li><a href="${root}writing/${a.slug}.html"><span class="t"><span>${title(a.title)}</span></span><span class="s">${text(a.summary)}${a.draft ? ' (Draft, not published)' : ''}</span><span class="d">${month(a.date)}</span></a></li>`;
 
 const prototypes = json('content/prototypes.json');
-const protoRow = (p) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="t">${title(p.title)}</span><span class="s">${text(p.summary)}</span><span class="d">${text(p.note)}<span class="unseen"> (opens in a new tab)</span></span></a></li>`;
+// A row with its small poster, for the Essays page and Read next.
+const withArt = (x, row) => row(x).replace(/^<li><a [^>]*>/, (a) => a + (essayArt[x.art] ?? essayArt.plain));
+const protoRow = (p) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="t"><span>${title(p.title)}</span></span><span class="s">${text(p.summary)}</span><span class="d">${text(p.note)}<span class="unseen"> (opens in a new tab)</span></span></a></li>`;
 // Essays, newest first, with each prototype set after the number of essays it asks for.
 const list = (root, essays = writing, protos = prototypes) => {
   const out = essays.map(essayRow(root));
@@ -263,7 +265,7 @@ function sections(root) {
   // data-at is a row's place when everything shows: newest first, each prototype after the number of essays it asks for.
   const order = [...writing];
   prototypes.forEach((p) => order.splice(p.after, 0, p));
-  const rows = (items, row) => `<ul class="titles">${items.map((x) => row(x).replace(/^<li>(<a [^>]*>)/, (_, a) => `<li data-at="${order.indexOf(x)}">${a}${essayArt[x.art] ?? essayArt.plain}`)).join('')}</ul>`;
+  const rows = (items, row) => `<ul class="titles">${items.map((x) => withArt(x, row).replace('<li>', `<li data-at="${order.indexOf(x)}">`)).join('')}</ul>`;
   const section = (name, body) => `<section class="topic" id="${topicId(name)}"><h2 class="bar">${text(name)}</h2>${body}</section>`;
   return topics.map((t) => section(t.name, rows(t.items, essayRow(root)))).join('') + (prototypes.length ? section(PROTOTYPES, rows(prototypes, protoRow)) : '');
 }
@@ -277,7 +279,7 @@ for (const a of writing) {
   page(`writing/${a.slug}.html`, {
     title: a.title, current: 'writing', cls: 'is-essays', script: 'essays.js', description: a.summary, type: 'article', updated: a.date, share, pictures: a.figures.map((f) => f.im),
     facts: { '@type': 'BlogPosting', headline: a.title, description: a.summary, datePublished: a.date, url: address(`writing/${a.slug}.html`), mainEntityOfPage: address(`writing/${a.slug}.html`), image: `${site.url}/${share.file}`, author: AUTHOR, ...(a.original ? { sameAs: a.original } : {}) },
-    body: (root) => `${topicNav(`${root}writing.html`, topicOf(a))}<article class="essay"><h1${a.title.length > 45 ? ' class="long"' : ''}>${title(a.title)}</h1><p class="date">${a.draft ? 'Draft, not published' : `<time datetime="${a.date}">${when(a.date)}</time>`}</p>${essay(a, root)}${a.original ? `<p class="original"><a href="${esc(a.original)}">First published on LinkedIn</a></p>` : ''}</article>${next(a).length ? `<section class="next" aria-labelledby="h-next"><h2 id="h-next" class="bar">Read next</h2>${list(root, next(a), [])}<p class="more"><a href="${root}writing.html">All essays and prototypes</a></p></section>` : ''}`,
+    body: (root) => `${topicNav(`${root}writing.html`, topicOf(a))}<article class="essay"><h1${a.title.length > 45 ? ' class="long"' : ''}>${title(a.title)}</h1><p class="date">${a.draft ? 'Draft, not published' : `<time datetime="${a.date}">${when(a.date)}</time>`}</p>${essay(a, root)}${a.original ? `<p class="original"><a href="${esc(a.original)}">First published on LinkedIn</a></p>` : ''}</article>${next(a).length ? `<section class="next" aria-labelledby="h-next"><h2 id="h-next" class="bar">Read next</h2><ul class="titles">${next(a).map((b) => withArt(b, essayRow(root))).join('')}</ul><p class="more"><a href="${root}writing.html">All essays and prototypes</a></p></section>` : ''}`,
   });
 }
 

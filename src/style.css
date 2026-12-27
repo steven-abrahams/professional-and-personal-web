@@ -141,18 +141,20 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
 /* The Essays page and each essay share the Photographs page's row of names and the headings and lines of its Equipment view. */
 .is-essays .titles { padding: 0 var(--edge); }
 .is-essays .titles li:last-child { border-bottom: 1px solid var(--ink); }
-.is-essays .titles a { display: grid; grid-template: auto 1fr / 50vw 1fr; gap: 0 32px; padding: 1.7vw 0 1.9vw; }
+/* Each row: a small poster from src/essay-art.js, as tall as the row so that they stand in a column, then the title, then the summary. */
+.is-essays .titles a { --art: round(clamp(104px, 8.4vw, 190px), 1px); display: grid; grid-template: 1fr auto auto 1fr / var(--art) 1fr 32vw; min-height: calc(var(--art) - 2px); padding: 0; }
 .is-essays .titles a:is(:hover, :focus-visible) { background: none; color: inherit; }
-.is-essays .titles a:hover .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
-.is-essays .titles a:hover .d { color: var(--quiet); }
-.is-essays .t { grid-row: span 2; font-size: clamp(25px, 2.4vw, 50px); line-height: 1.15; }
-.is-essays .s { margin-top: .25em; font-size: inherit; }
-/* On the Essays page each row starts with a small poster from src/essay-art.js, as tall as the row, so they stand in a column. */
-.is-essays .titles a:has(svg) { --art: round(clamp(104px, 8.4vw, 190px), 1px); grid-template: auto 1fr / var(--art) 1fr 30vw; gap: 0 2vw; min-height: calc(var(--art) - 2px); padding: 0; }
-.is-essays .titles svg { grid-row: span 2; align-self: start; display: block; width: 100%; border-inline: 1px solid var(--ink); box-shadow: 0 1px var(--ink); }
-.is-essays .titles svg ~ .t { padding-block: 1.2vw; }
-.is-essays .titles svg ~ .s { margin-top: calc(1.2vw + .2em); }
-.is-essays .titles svg ~ .d { padding-bottom: 10px; }
+.is-essays .titles a:is(:hover, :focus-visible) .d { color: var(--quiet); }
+.is-essays .titles svg { grid-area: 1 / 1 / -1; align-self: start; display: block; width: 100%; border-inline: 1px solid var(--ink); box-shadow: 0 1px var(--ink); }
+.is-essays .t { position: relative; isolation: isolate; grid-area: 1 / 2 / -1; display: grid; align-items: center; max-width: none; padding: 10px 2vw; background: var(--paper); font-size: clamp(20px, 1.65vw, 36px); line-height: 1.2; }
+.is-essays .s { grid-area: 2 / 3; margin: 10px 0 0 2vw; font-size: inherit; }
+.is-essays .d { grid-area: 3 / 3; margin: .3em 0 10px 2vw; }
+/* Pointing at a row sets its poster moving, slowly, and turns the title's cell to white on black, spreading from the poster. */
+.is-essays .t::after { content: ""; position: absolute; inset: 0; background: #fff; mix-blend-mode: difference; transform: scaleX(0); transform-origin: 0; transition: transform .9s cubic-bezier(.3, .1, .2, 1); }
+.is-essays .titles a:is(:hover, :focus-visible) .t::after { transform: none; }
+.move { transform: var(--from, none); transform-box: view-box; transform-origin: 50% 50%; transition: transform 1.4s cubic-bezier(.35, .05, .2, 1); }
+.titles a:is(:hover, :focus-visible) .move { transform: var(--to); }
+@media (prefers-reduced-motion: reduce) { .is-essays .t::after { transition: none; } .titles a .move, .titles a:is(:hover, :focus-visible) .move { transform: var(--from, none); transition: none; } }
 .is-essays .more { border: 0; }
 .js.is-essays .topic { display: none; }
 .is-essays .shelf { min-height: 63.5px; } /* the height the size buttons give it on the Photographs page */
@@ -271,15 +273,11 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
   .titles a { padding-block: 20px 22px; }
   .bar { font-size: 28px; padding-top: 52px; padding-bottom: 18px; }
   .next .bar { padding-top: 0; }
-  .is-essays .titles a { display: block; padding: 20px 0 22px; }
-  .is-essays .titles a:has(svg) { --art: 84px; display: grid; grid-template: auto auto 1fr / var(--art) 1fr; gap: 0 16px; padding: 0; }
-  .is-essays .titles svg { grid-row: span 3; }
-  .is-essays .titles svg ~ .t { grid-row: auto; padding: 12px 0 0; }
-  .is-essays .titles svg ~ .s { margin-top: .4em; }
-  .is-essays .titles svg ~ .d { padding-bottom: 16px; }
+  .is-essays .titles a { --art: 84px; grid-template: auto auto 1fr / var(--art) 1fr; min-height: var(--art); }
+  .is-essays .t { grid-area: 1 / 2; padding: 12px 16px 8px; font-size: 20px; }
+  .is-essays .s { grid-area: 2 / 2; margin: 0 0 0 16px; }
+  .is-essays .d { grid-area: 3 / 2; margin: .3em 0 16px 16px; }
   .is-essays .shelf { min-height: 58px; }
-  .is-essays .t { font-size: 23px; }
-  .is-essays .s { margin-top: .5em; }
   .is-essays .essay { padding-top: 22px; }
   .is-essays .essay h1 { font-size: 30px; }
   .is-essays .essay h1.long { font-size: 27px; }
