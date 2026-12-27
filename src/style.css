@@ -148,11 +148,11 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
 /* The Essays page and each essay share the Photographs page's row of names and the headings and lines of its Equipment view. */
 .is-essays .titles { padding: 0 var(--edge); }
 .is-essays .titles li:last-child { border-bottom: 1px solid var(--ink); }
-/* Each row: a small poster from src/essay-art.js, as tall as the row so that they stand in a column, then the title, then the summary. */
-.is-essays .titles a { --art: round(clamp(104px, 8.4vw, 190px), 1px); display: grid; grid-template: 1fr auto auto 1fr / var(--art) 1fr 32vw; min-height: calc(var(--art) - 2px); padding: 0; }
+/* Each row: a small poster from src/essay-art.js, always as tall as the row so that they stand in an unbroken column, then the title, then the summary. */
+.is-essays .titles a { --art: round(clamp(104px, 8.4vw, 190px), 1px); display: grid; grid-template: 1fr auto auto 1fr / var(--art) 1fr 32vw; min-height: calc(var(--art) - 1px); padding: 0; position: relative; }
 .is-essays .titles a:is(:hover, :focus-visible) { background: none; color: inherit; }
 .is-essays .titles a:is(:hover, :focus-visible) .d { color: var(--quiet); }
-.is-essays .titles svg { grid-area: 1 / 1 / -1; align-self: start; display: block; width: 100%; border-inline: 1px solid var(--ink); box-shadow: 0 1px var(--ink); }
+.is-essays .titles svg { position: absolute; inset: 0 auto auto 0; width: var(--art); height: 100%; border-inline: 1px solid var(--ink); }
 .is-essays .t { position: relative; isolation: isolate; grid-area: 1 / 2 / -1; display: grid; align-items: center; max-width: none; padding: 10px 2vw; background: var(--paper); font-size: clamp(20px, 1.65vw, 36px); line-height: 1.2; }
 .is-essays .s { grid-area: 2 / 3; margin: 10px 0 0 2vw; font-size: inherit; }
 .is-essays .d { grid-area: 3 / 3; margin: .3em 0 10px 2vw; }
