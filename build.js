@@ -31,8 +31,8 @@ fs.mkdirSync(`${OUT}/img`, { recursive: true });
 
 // ---- Images. EXIF (including location) is stripped; colour is converted to sRGB. ----
 const WIDTHS = [640, 1280, 2000, 2800];
-async function image(file, name, { mono = false } = {}) {
-  const base = sharp(file).rotate();
+async function image(file, name, { mono = false, flat = false } = {}) {
+  const base = flat ? sharp(file).rotate().flatten({ background: '#fff' }) : sharp(file).rotate(); // flat: clear areas turn white, not black
   const { data, info } = await (mono ? base.grayscale() : base).toBuffer({ resolveWithObject: true });
   const widths = [...new Set(WIDTHS.map((w) => Math.min(w, info.width)))];
   for (const w of widths) await sharp(data).resize(w).jpeg({ quality: 84, mozjpeg: true }).toFile(`${OUT}/img/${name}-${w}.jpg`);
@@ -118,6 +118,18 @@ function next(a) {
   const others = writing.filter((b) => b !== a);
   return [...new Set([...picks, ...others.filter((b) => a.topic && b.topic === a.topic), ...others])].slice(0, 2);
 }
+// Pictures inside an essay: a line of its own such as ![What it shows](file.jpg "Optional caption"), with the file in content/writing/images/.
+for (const a of writing) {
+  a.figures = [];
+  for (const [line, alt, file, caption] of a.body.matchAll(/^!\[(.*?)\]\(([^\s)]+)(?: "(.*)")?\)[ \t]*$/gm)) {
+    if (!alt) throw new Error(`${a.slug}: describe ${file} between the square brackets.`);
+    const im = await image(`content/writing/images/${file}`, `${a.slug}-${path.parse(file).name}`, { flat: true });
+    a.body = a.body.replace(line, () => `\n\nFIGURE-${a.figures.length}\n\n`);
+    a.figures.push({ im, alt, caption });
+  }
+}
+const figure = (f, root) => `<figure>${img(f.im, root, { alt: curl(f.alt), sizes: '(max-width: 700px) 100vw, 48vw' })}${f.caption ? `<figcaption>${text(f.caption)}</figcaption>` : ''}</figure>`;
+const essay = (a, root) => md(a.body).replace(/<p>FIGURE-(\d+)<\/p>/g, (_, i) => figure(a.figures[i], root));
 const when = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 // ---- Pages. Links are relative, so the site works at any address or sub-path. The exception is 404.html:
@@ -258,9 +270,9 @@ page('writing.html', {
 for (const a of writing) {
   const share = await shareImage(a.slug, a.title, a.image);
   page(`writing/${a.slug}.html`, {
-    title: a.title, current: 'writing', description: a.summary, type: 'article', updated: a.date, share,
+    title: a.title, current: 'writing', description: a.summary, type: 'article', updated: a.date, share, pictures: a.figures.map((f) => f.im),
     facts: { '@type': 'BlogPosting', headline: a.title, description: a.summary, datePublished: a.date, url: address(`writing/${a.slug}.html`), mainEntityOfPage: address(`writing/${a.slug}.html`), image: `${site.url}/${share.file}`, author: AUTHOR, ...(a.original ? { sameAs: a.original } : {}) },
-    body: (root) => `<article class="essay"><h1${a.title.length > 45 ? ' class="long"' : ''}>${title(a.title)}</h1><p class="date">${a.draft ? 'Draft, not published' : `<time datetime="${a.date}">${when(a.date)}</time>`}</p>${md(a.body)}${a.original ? `<p class="original"><a href="${esc(a.original)}">First published on LinkedIn</a></p>` : ''}</article>${next(a).length ? `<section class="next" aria-labelledby="h-next"><h2 id="h-next" class="bar">Read next</h2>${list(root, next(a), [])}<p class="more"><a href="${root}writing.html">All essays and prototypes</a></p></section>` : ''}`,
+    body: (root) => `<article class="essay"><h1${a.title.length > 45 ? ' class="long"' : ''}>${title(a.title)}</h1><p class="date">${a.draft ? 'Draft, not published' : `<time datetime="${a.date}">${when(a.date)}</time>`}</p>${essay(a, root)}${a.original ? `<p class="original"><a href="${esc(a.original)}">First published on LinkedIn</a></p>` : ''}</article>${next(a).length ? `<section class="next" aria-labelledby="h-next"><h2 id="h-next" class="bar">Read next</h2>${list(root, next(a), [])}<p class="more"><a href="${root}writing.html">All essays and prototypes</a></p></section>` : ''}`,
   });
 }
 
