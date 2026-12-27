@@ -23,6 +23,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync('static', OUT, { recursive: true });
 fs.copyFileSync('src/style.css', `${OUT}/style.css`);
 fs.copyFileSync('src/photos.js', `${OUT}/photos.js`);
+fs.copyFileSync('src/essays.js', `${OUT}/essays.js`);
 fs.copyFileSync('src/home.js', `${OUT}/home.js`);
 fs.copyFileSync('src/timeline.js', `${OUT}/timeline.js`);
 // The address of the styles and script changes with their content, so browsers never mix old and new.
@@ -247,28 +248,33 @@ ${series.map((g) => `<section class="series" id="${slug(g)}"${g.black ? ' data-g
 <dialog id="viewer" aria-label="Photograph"><img alt=""><div class="viewer-bar"><p></p><span class="count"></span><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div></dialog>`,
 });
 
-// One heading per topic. Prototypes come after the topic that reaches the number of essays the first of them asks for.
+// The Essays page works like the Photographs page: src/essays.js shows everything in one list, or the topic in the address,
+// such as writing.html#work-and-people. Without it each topic stands under its own heading, with Prototypes last.
+const PROTOTYPES = 'Prototypes';
+const shelves = [...topics.map((t) => t.name), ...(prototypes.length ? [PROTOTYPES] : [])];
+const topicId = (name) => slug({ title: name });
+for (const id of shelves.map(topicId)) if (shelves.filter((n) => topicId(n) === id).length > 1) throw new Error(`Two topics on the Essays page would share the address #${id}.`);
+// The row of topics. On an essay's own page it leads back to the list, with the essay's topic marked.
+const topicNav = (base = '', current) => `<div class="shelf"><nav aria-label="Topics"><a href="${base || '#'}">All</a>${shelves.map((n) => `<a href="${base}#${topicId(n)}"${n === current ? ' aria-current="true"' : ''}>${text(n)}</a>`).join('')}</nav></div>`;
 function sections(root) {
-  const out = topics.map((t) => `<h2 class="bar">${text(t.name)}</h2>${list(root, t.items, [])}`);
-  if (prototypes.length) {
-    const after = Math.min(...prototypes.map((p) => p.after ?? 0));
-    let at = 0;
-    for (let n = 0; at < topics.length && n < after; at++) n += topics[at].items.length;
-    out.splice(at, 0, `<h2 class="bar">Prototypes</h2><ul class="titles">${prototypes.map(protoRow).join('')}</ul>`);
-  }
-  return out.join('');
+  // data-at is a row's place when everything shows: newest first, each prototype after the number of essays it asks for.
+  const order = [...writing];
+  prototypes.forEach((p) => order.splice(p.after, 0, p));
+  const rows = (items, row) => `<ul class="titles">${items.map((x) => row(x).replace('<li>', `<li data-at="${order.indexOf(x)}">`)).join('')}</ul>`;
+  const section = (name, body) => `<section class="topic" id="${topicId(name)}"><h2 class="bar">${text(name)}</h2>${body}</section>`;
+  return topics.map((t) => section(t.name, rows(t.items, essayRow(root)))).join('') + (prototypes.length ? section(PROTOTYPES, rows(prototypes, protoRow)) : '');
 }
 page('writing.html', {
-  title: 'Essays and Prototypes', share: await shareImage('writing', 'Essays and Prototypes', 'lake-washington-dock'), current: 'writing', seo: `Essays and prototypes on product management, ecosystems and AI – ${site.name}`,
+  title: 'Essays and Prototypes', share: await shareImage('writing', 'Essays and Prototypes', 'lake-washington-dock'), current: 'writing', cls: 'is-essays', script: 'essays.js', seo: `Essays and prototypes on product management, ecosystems and AI – ${site.name}`,
   description: 'Essays and prototypes by Steven Abrahams on product management, software ecosystems, AI agents and the future of work.',
-  body: (root) => `<h1 class="big">Essays and Prototypes</h1>${sections(root)}<p class="note">I also write about product management and agents <a href="${site.linkedin}">on LinkedIn</a>.</p>`,
+  body: (root) => `<h1 class="unseen">Essays and Prototypes</h1>${topicNav()}${sections(root)}<p class="note">I also write about product management and agents <a href="${site.linkedin}">on LinkedIn</a>.</p>`,
 });
 for (const a of writing) {
   const share = await shareImage(a.slug, a.title, a.image);
   page(`writing/${a.slug}.html`, {
-    title: a.title, current: 'writing', description: a.summary, type: 'article', updated: a.date, share, pictures: a.figures.map((f) => f.im),
+    title: a.title, current: 'writing', cls: 'is-essays', script: 'essays.js', description: a.summary, type: 'article', updated: a.date, share, pictures: a.figures.map((f) => f.im),
     facts: { '@type': 'BlogPosting', headline: a.title, description: a.summary, datePublished: a.date, url: address(`writing/${a.slug}.html`), mainEntityOfPage: address(`writing/${a.slug}.html`), image: `${site.url}/${share.file}`, author: AUTHOR, ...(a.original ? { sameAs: a.original } : {}) },
-    body: (root) => `<article class="essay"><h1${a.title.length > 45 ? ' class="long"' : ''}>${title(a.title)}</h1><p class="date">${a.draft ? 'Draft, not published' : `<time datetime="${a.date}">${when(a.date)}</time>`}</p>${essay(a, root)}${a.original ? `<p class="original"><a href="${esc(a.original)}">First published on LinkedIn</a></p>` : ''}</article>${next(a).length ? `<section class="next" aria-labelledby="h-next"><h2 id="h-next" class="bar">Read next</h2>${list(root, next(a), [])}<p class="more"><a href="${root}writing.html">All essays and prototypes</a></p></section>` : ''}`,
+    body: (root) => `${topicNav(`${root}writing.html`, topicOf(a))}<article class="essay"><h1${a.title.length > 45 ? ' class="long"' : ''}>${title(a.title)}</h1><p class="date">${a.draft ? 'Draft, not published' : `<time datetime="${a.date}">${when(a.date)}</time>`}</p>${essay(a, root)}${a.original ? `<p class="original"><a href="${esc(a.original)}">First published on LinkedIn</a></p>` : ''}</article>${next(a).length ? `<section class="next" aria-labelledby="h-next"><h2 id="h-next" class="bar">Read next</h2>${list(root, next(a), [])}<p class="more"><a href="${root}writing.html">All essays and prototypes</a></p></section>` : ''}`,
   });
 }
 
