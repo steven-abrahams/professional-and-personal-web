@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { marked } from 'marked';
 import sharp from 'sharp';
 import { art } from './src/timeline-art.js';
+import { essayArt } from './src/essay-art.js';
 
 const DRAFTS = process.argv.includes('--drafts');
 const OUT = 'dist';
@@ -262,7 +263,7 @@ function sections(root) {
   // data-at is a row's place when everything shows: newest first, each prototype after the number of essays it asks for.
   const order = [...writing];
   prototypes.forEach((p) => order.splice(p.after, 0, p));
-  const rows = (items, row) => `<ul class="titles">${items.map((x) => row(x).replace('<li>', `<li data-at="${order.indexOf(x)}">`)).join('')}</ul>`;
+  const rows = (items, row) => `<ul class="titles">${items.map((x) => row(x).replace(/^<li>(<a [^>]*>)/, (_, a) => `<li data-at="${order.indexOf(x)}">${a}${essayArt[x.art] ?? essayArt.plain}`)).join('')}</ul>`;
   const section = (name, body) => `<section class="topic" id="${topicId(name)}"><h2 class="bar">${text(name)}</h2>${body}</section>`;
   return topics.map((t) => section(t.name, rows(t.items, essayRow(root)))).join('') + (prototypes.length ? section(PROTOTYPES, rows(prototypes, protoRow)) : '');
 }

@@ -1,6 +1,7 @@
 ---
 title: Giving people time to finish their thoughts
 date: 2024-12-08
+art: room
 image: ferry-booth
 summary: On being interrupted in meetings, and doing the interrupting.
 topic: Work and people

@@ -1,6 +1,7 @@
 ---
 title: Ground School, an experiment at work in peer-based learning and development
 date: 2024-12-22
+art: runway
 image: oaks
 summary: How a monthly session with a guest speaker grew into a community.
 topic: Work and people

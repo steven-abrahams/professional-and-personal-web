@@ -1,6 +1,7 @@
 [
   {
     "title": "Ecosystems",
+    "art": "cycle",
     "url": "https://ecosystems.lovable.app",
     "summary": "A meditation on how living systems form, thrive, decay, and begin again.",
     "note": "Prototype, built with Claude Code and Lovable",

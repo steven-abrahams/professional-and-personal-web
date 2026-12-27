@@ -2,6 +2,7 @@
 title: The Value Explorer Framework
 date: 2025-05-03
 home: true
+art: compass
 image: lake-blue-gold
 summary: Jobs-to-be-Done isn’t enough for product managers working with agents.
 topic: Agents and ecosystems
