@@ -144,7 +144,6 @@
       const ratio = Number(a.style.getPropertyValue('--r'));
       const h = Math.min(tall - 16, (wide * share) / ratio);
       a.style.cssText = `--r:${ratio};width:${h * ratio}px;height:${h}px;left:${(wide - h * ratio) / 2}px;top:${(tall - h) / 2}px`;
-      a.querySelector('img').sizes = `${Math.ceil(h * ratio)}px`;
     });
     wall.replaceChildren(...links);
     draw();
@@ -157,6 +156,9 @@
       const far = Math.abs(d);
       a.hidden = far > 3.6;
       if (a.hidden) return;
+      const im = a.querySelector('img'); // Only photographs near the front fetch their larger files.
+      const w = `${Math.ceil(a.offsetWidth)}px`;
+      if (im.sizes !== w) im.sizes = w;
       const back = Math.min(far, 1); // 0 in front, 1 once behind
       const scale = (1 - 0.56 * back) * 0.8 ** Math.max(0, far - 1);
       const x = Math.sign(d) * wide * (0.37 * back + 0.06 * Math.max(0, far - 1));
