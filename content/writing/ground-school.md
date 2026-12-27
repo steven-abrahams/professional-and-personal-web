@@ -4,6 +4,8 @@ date: 2024-12-22
 summary: How a monthly session with a guest speaker grew into a community.
 original: https://www.linkedin.com/pulse/ground-school-experiment-peer-based-learning-steven-abrahams-r4rac
 ---
+![Title slide reading Ground School: a child in an old leather flying helmet and goggles looks up at a cloudy sky](ground-school-title.png)
+
 *Note: These are my thoughts and opinions and not meant to reflect those of my employer, Microsoft.*
 
 These days there are **many many resources** for people to learn about new technologies. It seems like the last three years have largely been about learning what the technology is capable of and then it changes and you need to re-learn.

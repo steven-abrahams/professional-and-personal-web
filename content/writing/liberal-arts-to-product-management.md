@@ -9,6 +9,8 @@ In the early 1990s, I stepped into [Tisch Film at NYU](https://tisch.nyu.edu/) w
 
 During my time at NYU I was fortunate to intern with Emmy winning directors [Jim and Ginger Brown](https://en.wikipedia.org/wiki/Jim_Brown_(director)) who had directed and produced a documentary about The Weavers, Wasn't That a Time. It's one example of activist-oriented documentary filmmaking. The film followed the iconic folk group The Weavers, who faced blacklisting during the McCarthy era for their leftist political views and commitment to social justice. It captures their 1980 reunion concert at Carnegie Hall, reflecting on the intersection of music, activism, and resilience. Brown’s work is celebrated for using music documentaries to delve into cultural and political movements.
 
+![Four young people huddled on a city street with a notebook, headphones and recording gear](film-school.png)
+
 Today, as a product manager at Microsoft, my career milestones sound different (e.g. products vs films), but the essence remains—creating experiences that empower people and give voice to their needs.
 
 The journey from film to product management was not a straight path and was not without its challenges. Along the way, I doubted my ability to excel in a technical field. I was under the mistaken belief that sheer technical skills would be a blocker to my ability to switch career trajectory. This proved to be a false concern. The skills and foundational behaviors I picked up while at NYU, studying film and social anthropology, have given me a lot of options to explore different paths. This experience has shaped my belief that a liberal arts education isn’t just preparation for one career but a foundation for many. Here’s how that path unfolded, what I learned, and how I’ve come to see a liberal arts background as an asset in a rapidly changing landscape.
@@ -20,6 +22,8 @@ Film school is an expensive pursuit, and the realities of financing my education
 At Microsoft I focused on communications and collaboration, almost exclusively, including MSN Messenger, Windows Inbox Apps, The People App, Skype, Teams and now Copilot.
 
 One of my more fun projects was working with [Sam Cundall](https://www.linkedin.com/in/samcundall/) and his creative team on Mojis, which were a way people could express more emotion in messaging through short six-second videos. We were fortunate to have a good partnership team and worked with Paul McCartney, Coldplay, and many other artists, movie companies and media platforms. This focus on emotion and communication, combined with a creative direction fed all of the outcomes I wanted from a career in technology.
+
+![A man in glasses and a dark blazer holds up two large emoji faces, one laughing and one thinking](mojis.png)
 
 Despite having sharpened my technical skills, this shift and my first steps in tech were intimidating. I sometimes felt like an outsider in an industry that seemed worlds apart from film. I wondered if I would ever bridge the gap between storytelling and software. But I quickly discovered that many of the skills I’d honed in film school—storytelling, empathy, creativity, and the ability to manage complex, interdisciplinary projects—were just as crucial in product management. My perspective as a storyteller provided a unique lens for understanding users and creating products that resonated with them.
 
