@@ -30,6 +30,19 @@
     "equipment": true
   },
   {
+    "title": "Timelapses",
+    "id": "timelapses",
+    "text": "",
+    "black": true,
+    "photos": [
+      {"video": "rainier-cloud-cap.mp4", "at": 5.67, "title": "Cloud cap, Mount Rainier", "alt": "Timelapse of a smooth cap of cloud flowing over snowy Mount Rainier as the sky turns pink"},
+      {"video": "rainier-overnight.mp4", "at": 19, "title": "Overnight, Mount Rainier", "alt": "Timelapse of stars and thin cloud crossing the night sky above Mount Rainier until the blue of early morning"},
+      {"video": "rainier-blue-hour.mp4", "at": 9.6, "alt": "Timelapse of soft clouds drifting over Mount Rainier in deep blue light, mirrored in a still lake"},
+      {"video": "shuksan-sunrise.mp4", "at": 1.6, "title": "Mount Shuksan", "alt": "Timelapse of pink and grey clouds moving over jagged Mount Shuksan and its reflection"},
+      {"video": "lake-washington-skyline.mp4", "at": 2, "alt": "Timelapse of light and wind on blue-green water in front of a city skyline"}
+    ]
+  },
+  {
     "title": "Mount Baker",
     "id": "mount-baker",
     "text": "",

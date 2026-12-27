@@ -8,6 +8,9 @@
   const sizes = [...shelf.querySelectorAll('[data-size]')];
   const box = document.getElementById('viewer');
   const pic = box.querySelector('img');
+  const film = box.querySelector('video');
+  const playing = box.querySelector('[data-play]');
+  let shown = pic; // the one of the two that shows
   const label = box.querySelector('p');
   const count = box.querySelector('.count');
   const wall = document.createElement('div');
@@ -264,14 +267,54 @@
     else travel(change);
   }
 
+  // ---- Timelapses. ----
+  const isFilm = (a) => 'still' in a.dataset;
+  const small = (a) => a.href.replace('.mp4', '-small.mp4');
+  const fetchStill = (a) => { new Image().src = a.dataset.still ?? a.href; };
+  const stop = () => { film.pause(); film.removeAttribute('src'); film.load(); };
+  film.muted = true;
+  film.addEventListener('play', () => { playing.textContent = 'Pause'; });
+  film.addEventListener('pause', () => { playing.textContent = 'Play'; });
+  // In the grid one plays, without sound, while the mouse rests on it.
+  wall.addEventListener('pointerover', (e) => {
+    const a = e.target.closest('a');
+    if (calm || e.pointerType !== 'mouse' || !a || !isFilm(a) || a.querySelector('video')) return;
+    const v = document.createElement('video');
+    Object.assign(v, { muted: true, loop: true, playsInline: true, src: small(a), currentTime: Number(a.dataset.at) });
+    v.setAttribute('aria-hidden', 'true');
+    v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+    const wait = setTimeout(() => { a.append(v); v.play().catch(() => {}); }, 200);
+    a.addEventListener('pointerleave', () => {
+      clearTimeout(wait);
+      v.classList.remove('on');
+      setTimeout(() => { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }, 600);
+    }, { once: true });
+  });
+
   // ---- Full screen. ----
   const show = (i) => {
     at = (i + links.length) % links.length;
-    pic.src = links[at].href;
-    pic.alt = links[at].querySelector('img').alt;
+    const a = links[at];
+    const { alt } = a.querySelector('img');
+    const moving = isFilm(a);
+    shown = moving ? film : pic;
+    pic.hidden = moving;
+    film.hidden = playing.hidden = !moving;
+    if (moving) {
+      film.poster = a.dataset.still;
+      film.setAttribute('aria-label', alt);
+      film.src = matchMedia('(max-width: 700px)').matches ? small(a) : a.href;
+      film.currentTime = Number(a.dataset.at); // It starts from its still.
+      playing.textContent = 'Play';
+      if (!calm) film.play().catch(() => { /* The Play button starts it. */ });
+    } else {
+      stop();
+      pic.src = a.href;
+      pic.alt = alt;
+    }
     label.textContent = links[at].dataset.title ?? '';
     count.textContent = `${at + 1} of ${links.length}`;
-    for (const step of [1, -1]) new Image().src = links[(at + step + links.length) % links.length].href;
+    for (const step of [1, -1]) fetchStill(links[(at + step + links.length) % links.length]);
   };
   wall.addEventListener('click', (e) => {
     const a = e.target.closest('a');
@@ -287,7 +330,7 @@
   // The large file starts loading as soon as the pointer is over a photograph.
   wall.addEventListener('pointerover', (e) => {
     const a = e.target.closest('a');
-    if (a) new Image().src = a.href;
+    if (a) fetchStill(a);
   });
   // The photograph grows out of its place in the grid.
   function grow(a) {
@@ -295,16 +338,18 @@
     box.animate([{ backgroundColor: 'transparent' }, {}], { duration: 350, easing: 'ease-out' });
     const from = a.getBoundingClientRect();
     const run = () => {
-      const r = pic.getBoundingClientRect();
-      const css = getComputedStyle(pic);
+      const r = shown.getBoundingClientRect();
+      const css = getComputedStyle(shown);
+      const wide = shown.naturalWidth || Number(a.querySelector('img').getAttribute('width'));
+      const tall = shown.naturalHeight || Number(a.querySelector('img').getAttribute('height'));
       const room = { x: parseFloat(css.paddingLeft), y: parseFloat(css.paddingTop) };
-      const w = Math.min(pic.naturalWidth, r.width - 2 * room.x, ((r.height - room.y) * pic.naturalWidth) / pic.naturalHeight);
+      const w = Math.min(wide, r.width - 2 * room.x, ((r.height - room.y) * wide) / tall);
       const cx = r.x + r.width / 2;
       const cy = r.y + room.y + (r.height - room.y) / 2;
-      pic.style.transformOrigin = `${cx - r.x}px ${cy - r.y}px`;
-      pic.animate([{ transform: `translate(${from.x + from.width / 2 - cx}px, ${from.y + from.height / 2 - cy}px) scale(${from.width / w})` }, { transform: 'none' }], { duration: 550, easing: EASE });
+      shown.style.transformOrigin = `${cx - r.x}px ${cy - r.y}px`;
+      shown.animate([{ transform: `translate(${from.x + from.width / 2 - cx}px, ${from.y + from.height / 2 - cy}px) scale(${from.width / w})` }, { transform: 'none' }], { duration: 550, easing: EASE });
     };
-    if (pic.complete) run();
+    if (shown === film || pic.complete) run();
     else pic.addEventListener('load', () => pic.animate([{ opacity: 0 }, { opacity: 1 }], 250), { once: true });
   }
   // Moving between photographs replaces the address, so Back always leaves the full-screen view.
@@ -314,9 +359,10 @@
   };
   // The left third of the photograph goes back; the rest goes on.
   const back = (e) => e.clientX < innerWidth / 3;
-  pic.addEventListener('mousemove', (e) => pic.classList.toggle('back', back(e)));
+  for (const it of [pic, film]) it.addEventListener('mousemove', (e) => it.classList.toggle('back', back(e)));
   box.addEventListener('click', (e) => {
-    if (e.target === pic) go(back(e) ? -1 : 1);
+    if (e.target === shown) go(back(e) ? -1 : 1);
+    else if (e.target === playing) film.paused ? film.play() : film.pause();
     else if (e.target.dataset.go) go(Number(e.target.dataset.go));
     else if ('close' in e.target.dataset) box.close();
   });
@@ -352,6 +398,7 @@
   addEventListener('load', () => requestAnimationFrame(() => scrollTo(0, 0)));
   // Closing goes back to the collection, or shows it if the visitor arrived at the photograph.
   box.addEventListener('close', () => {
+    stop();
     if (inDeck()) place = goal = at, draw();
     if (links.some((a) => a.id === location.hash.slice(1))) {
       if (history.state?.opened) history.back();

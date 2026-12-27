@@ -55,7 +55,13 @@ for (const f of fs.readdirSync('photos').filter((f) => /\.(jpe?g|png|tiff?|webp)
     console.warn(`photos/${f} is not in content/photos.json, so it was left out. Add alt text.`);
   }
 }
-for (const p of listed) p.im = await image(`photos/${p.file}`, path.parse(p.file).name);
+// A timelapse has its still beside it in videos/, and a -small copy for phones and for the grid.
+const still = (p) => p.video ? `videos/${path.parse(p.video).name}.jpg` : `photos/${p.file}`;
+for (const p of listed) p.im = await image(still(p), path.parse(p.video ?? p.file).name);
+for (const f of listed.filter((p) => p.video).flatMap((p) => [p.video, p.video.replace('.mp4', '-small.mp4')])) {
+  fs.mkdirSync(`${OUT}/video`, { recursive: true });
+  fs.copyFileSync(`videos/${f}`, `${OUT}/video/${f}`);
+}
 const photos = listed;
 const series = groups.filter((g) => g.photos.length); // Empty groups stay off the site.
 
@@ -73,7 +79,7 @@ async function shareImage(slug, heading, picture) {
     return PORTRAIT;
   }
   const { w, h, pad } = CARD;
-  const { file, alt, mono } = photo ? { file: `photos/${photo.file}`, alt: photo.alt } : picture;
+  const { file, alt, mono } = photo ? { file: still(photo), alt: photo.alt } : picture;
   const { width, height } = (await sharp(file).metadata()).autoOrient;
   // Upright and square photographs stand beside the title; wide ones sit under it.
   const beside = width / height < 1.2;
@@ -209,8 +215,8 @@ const ids = [...series.map(slug), ...photos.map((p) => p.im.name), 'equipment'];
 for (const id of ids) if (ids.indexOf(id) !== ids.lastIndexOf(id)) throw new Error(`content/photos.json: two things on the Photographs page would share the address #${id}.`);
 // Photos sit in even rows, never cropped. src/photos.js gathers them in one grid, small, medium or large; without it each
 // collection stands under its own heading.
-const wall = (items, root, link) => `<div class="wall">${items.map((p) => `<a id="${p.im.name}" style="--r:${p.im.ratio.toFixed(4)}" href="${link(p)}"${p.title ? ` data-title="${text(p.title)}"` : ''}>${img(p.im, root, { alt: p.alt, sizes: '(max-width: 700px) 60vw, 30vw' })}</a>`).join('')}</div>`;
-const full = (p) => src(p.im, '');
+const wall = (items, root, link) => `<div class="wall">${items.map((p) => `<a id="${p.im.name}" style="--r:${p.im.ratio.toFixed(4)}" href="${link(p)}"${p.title ? ` data-title="${text(p.title)}"` : ''}${p.video ? ` data-at="${p.at ?? 0}" data-still="${src(p.im, '')}"` : ''}>${img(p.im, root, { alt: p.alt, sizes: '(max-width: 700px) 60vw, 30vw' })}${p.video ? '<svg class="play" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>' : ''}</a>`).join('')}</div>`;
+const full = (p) => p.video ? `video/${p.video}` : src(p.im, '');
 
 // Eight photographs for the home page, four to a row on a computer and two on a phone, never cropped.
 const PRINTS = ['reflection-lake', 'ferry-booth', 'fuji-summit', 'montmartre', 'driftwood', 'dahlia', 'amsterdam-cyclist', 'milky-way-snag'];
@@ -246,11 +252,11 @@ const equipment = () => `<section id="equipment"><h2 class="bar" tabindex="-1">E
 page('photographs.html', {
   title: 'Photographs', share: await shareImage('photographs', 'Photographs', 'reflection-lake'), current: 'photographs', cls: 'is-photos', script: 'photos.js', pictures: photos.map((p) => p.im),
   seo: `Photographs of Mount Rainier, Mount Baker, Mount Fuji and the Northwest – ${site.name}`,
-  description: 'Photographs by Steven Abrahams: Mount Rainier at sunrise, astrophotography of the Milky Way and the moon, Mount Baker, Mount Fuji and Tokyo, the Pacific Northwest, Death Valley, Paris and Amsterdam, with the equipment behind them.',
+  description: 'Photographs by Steven Abrahams: Mount Rainier at sunrise, astrophotography of the Milky Way and the moon, Mount Baker, Mount Fuji and Tokyo, the Pacific Northwest, Death Valley, Paris and Amsterdam, timelapses of the mountains, and the equipment behind them.',
   facts: { '@type': 'ImageGallery', name: `Photographs by ${site.name}`, url: address('photographs.html'), author: AUTHOR, image: photos.map((p) => ({ '@type': 'ImageObject', contentUrl: `${site.url}/${src(p.im, '')}`, description: p.alt, creator: AUTHOR, creditText: site.name })) },
   body: (root) => `<h1 class="unseen">Photographs</h1><div class="shelf"><nav aria-label="Collections"><a href="#">All</a>${series.map((g) => `<a href="#${slug(g)}">${text(g.title)}</a>`).join('')}<a href="#equipment">Equipment</a></nav><div class="sizes" role="group" aria-label="Photograph size">${['Small', 'Medium', 'Large'].map((n) => `<button type="button" data-size="${n[0].toLowerCase()}" aria-label="${n}">${n[0]}</button>`).join('')}</div></div>
 ${series.map((g) => `<section class="series" id="${slug(g)}"${g.black ? ' data-ground="black"' : ''}><h2 class="bar" tabindex="-1">${text(g.title)}</h2>${g.text ? `<p class="series-text">${text(g.text)}</p>` : ''}${wall(g.photos, root, full)}${g.equipment ? `<p class="to-gear"><a href="#equipment">The equipment I use</a></p>` : ''}</section>`).join('')}${equipment()}
-<dialog id="viewer" aria-label="Photograph"><img alt=""><div class="viewer-bar"><p></p><span class="count"></span><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div></dialog>`,
+<dialog id="viewer" aria-label="Photograph"><img alt=""><video muted loop playsinline hidden></video><div class="viewer-bar"><p></p><span class="count"></span><button type="button" data-play hidden>Pause</button><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div></dialog>`,
 });
 
 // The Essays page works like the Photographs page: src/essays.js shows everything in one list, or the topic in the address,
