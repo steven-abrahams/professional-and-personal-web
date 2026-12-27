@@ -26,6 +26,19 @@
     "equipment": true
   },
   {
+    "title": "Mount Baker",
+    "id": "mount-baker",
+    "text": "",
+    "photos": [
+      {"file": "picture-lake.jpg", "title": "Mount Shuksan from Picture Lake", "alt": "Mount Shuksan mirrored in a still lake under a pink sunrise", "lead": true},
+      {"file": "baker-firs.jpg", "alt": "Snow-covered Mount Baker under a clear blue sky, with firs in silhouette in front"},
+      {"file": "baker-glacier.jpg", "alt": "Close view of glaciers and rock ridges high on Mount Baker, touched by low sun"},
+      {"file": "baker-blue-lake.jpg", "alt": "Mount Baker beyond a deep blue mountain lake ringed with firs"},
+      {"file": "ember-peaks.jpg", "alt": "Jagged mountains in deep blue shadow, with low sun catching the highest peak in red"},
+      {"file": "autumn-slope.jpg", "alt": "A mountainside in autumn, with scarlet leaves in front and grey scree behind", "lead": true}
+    ]
+  },
+  {
     "title": "Mount Fuji",
     "text": "",
     "photos": [
@@ -38,7 +51,6 @@
     "title": "Northwest",
     "text": "",
     "photos": [
-      {"file": "picture-lake.jpg", "title": "Mount Shuksan from Picture Lake", "alt": "Mount Shuksan mirrored in a still lake under a pink sunrise", "lead": true},
       {"file": "lake-washington-dock.jpg", "alt": "A wooden dock running straight out over choppy blue water, with a bridge and a city skyline on the far shore"},
       {"file": "ferry-booth.jpg", "alt": "An empty booth with tan seats beside a ferry window, looking out at water and a wooded shore"},
       {"file": "mountain-valley.jpg", "alt": "A forested valley between steep mountains, with patches of sun and a river at the bottom"},
