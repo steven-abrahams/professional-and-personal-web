@@ -136,6 +136,8 @@ const when = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { yea
 // ---- Pages. Links are relative, so the site works at any address or sub-path. The exception is 404.html:
 // GitHub Pages serves it at whatever address was mistyped, however deep, so its links start from the site's root. ----
 const NAV = [['photographs', 'Photographs'], ['writing', 'Essays'], ['riri', 'RiRi'], ['about', 'About']];
+// The home glyph, drawn as thin as the letters beside it.
+const HOUSE = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1.5 8.5 9 2l7.5 6.5M3.75 6.75V16h10.5V6.75"/></svg>';
 // Facts for search engines, the same ones the pages state in words.
 const PERSON = { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: `${site.url}/`, image: `${site.url}/img/steven-abrahams-rainier-1280.jpg`, description: site.description, jobTitle: 'Group Product Manager', worksFor: { '@type': 'Organization', name: 'Microsoft' }, alumniOf: { '@type': 'CollegeOrUniversity', name: 'NYU Tisch School of the Arts' }, homeLocation: { '@type': 'Place', name: 'Seattle' }, knowsAbout: ['Software ecosystems', 'Product management', 'AI agents', 'Future of work', 'Landscape photography'], sameAs: [site.linkedin, site.instagram] };
 const AUTHOR = { '@type': 'Person', '@id': PERSON['@id'], name: site.name, url: PERSON.url };
@@ -170,7 +172,7 @@ ${facts ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'ht
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
 <a class="home" href="${root}index.html"${file === 'index.html' ? ' aria-current="page"' : ''}>${site.name}</a>
-<nav aria-label="Main">${NAV.map(([s, l]) => `<a href="${root}${s}.html"${current === s ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
+<nav aria-label="Main"><a class="glyph" href="${root}index.html" aria-label="Home"${file === 'index.html' ? ' aria-current="page"' : ''}>${HOUSE}</a>${NAV.map(([s, l]) => `<a href="${root}${s}.html"${current === s ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
 </header>
 <main id="main">
 ${body(root)}

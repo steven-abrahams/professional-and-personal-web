@@ -42,6 +42,7 @@ Each essay and main page gets its own image for shared links: the page title and
 ## Design rules
 
 - Black, white and one grey. Other colour comes only from the photographs, and from the soft grey blue behind them on the Photographs page (`.is-photos` in `src/style.css`).
+- Every page has the home glyph first in the top navigation, drawn as thin as the letters.
 - Adventor, a light geometric face, for headlines and navigation; Helvetica for text. The name is the only all-caps text. The portrait is black and white; the photographs are never altered or cropped.
 - The Essays section shares the Photographs page's row of names, and the heading size and lines of its Equipment view.
 - No cards, rounded corners or gradients. The prints on the home page have the only shadow: a neat stack that opens out once. `PRINTS` in `build.js` lists which photographs they are.
