@@ -21,7 +21,11 @@
       {"file": "milky-way-firs.jpg", "alt": "The Milky Way glowing in blue, white and rust above a dark line of firs, with a black cloud to one side"},
       {"file": "tarn-stars.jpg", "alt": "Stars over a dark alpine lake, with tall firs in silhouette and snowy Mount Rainier in the distance"},
       {"file": "rainier-stars.jpg", "title": "Mount Rainier under stars", "alt": "Snow on Mount Rainier against a blue night sky with stars"},
-      {"file": "crescent-moon.jpg", "alt": "A thin crescent moon alone in a deep blue sky"}
+      {"file": "crescent-moon.jpg", "alt": "A thin crescent moon alone in a deep blue sky"},
+      {"file": "full-moon.jpg", "alt": "A nearly full moon against black, sharp enough to show its craters and dark plains"},
+      {"file": "moon-red-rock.jpg", "alt": "A pale full moon resting just above a ridge of red rock, beside an overhanging ledge"},
+      {"file": "golden-moon.jpg", "alt": "A golden full moon in a dusky sky above blue mountains and a wall of red rock"},
+      {"file": "moonrise-pink-peaks.jpg", "alt": "A small yellow moon over pink-lit mountains, seen across a long wall of red rock"}
     ],
     "equipment": true
   },
