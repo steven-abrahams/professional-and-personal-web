@@ -22,7 +22,7 @@ Photos are resized during the build, and location data is removed from the publi
 
 ## Copyright
 
-The notice is at the foot of every page and beside each photograph in the full-screen view. The build also writes it into the published copy of every photograph in `content/photos.json`, every film still and every sharing image made from them, where photo apps and Google can read it. Its years run from `since` in `content/site.json` to the year of the build. The portraits and the other pictures in essays are not marked, since someone else may have made them.
+The notice is at the foot of every page and beside each photograph in the full-screen view. The build also writes it into the published copy of every picture: photographs, film stills, portraits, pictures in essays and sharing images, where photo apps and Google can read it. Its years run from `since` in `content/site.json` to the year of the build. Steven owns every picture here, so a picture by someone else needs an exception in `build.js` before it is added.
 
 Films are copied as they are, so add it to each one first. This leaves the picture untouched:
 
