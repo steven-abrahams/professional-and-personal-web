@@ -26,3 +26,22 @@ document.querySelector('.stage')?.addEventListener('click', (e) => {
   const b = e.currentTarget;
   b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
 });
+// Photographs that pass over the portrait once. They wait until all have loaded, so none appears half drawn.
+{
+  const wrap = document.querySelector('.passing');
+  if (wrap && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+    const begin = async () => {
+      const set = [...document.importNode(wrap.content, true).children];
+      try { await Promise.all(set.map((im) => im.decode())); } catch { return; }
+      set.forEach((im, i) => {
+        im.className = 'pass';
+        im.style.setProperty('--n', i);
+        im.addEventListener('animationend', () => im.remove());
+        wrap.before(im);
+      });
+    };
+    const portrait = wrap.parentElement.querySelector('img');
+    if (portrait.complete) begin();
+    else portrait.addEventListener('load', begin, { once: true });
+  }
+}
