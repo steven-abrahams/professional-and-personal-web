@@ -23,4 +23,6 @@ export const art = {
   meeting: poster(W, range(9).map((i) => [i % 3, Math.floor(i / 3)]).filter(([x, y]) => x !== 1 || y !== 1).map(([x, y]) => `<circle cx="${x * 156 + 44}" cy="${y * 156 + 44}" r="70" fill="${(x + y) % 2 ? W : G}" stroke="${(x + y) % 2 ? K : G}" stroke-width="6"/>`).join(''), K),
   // Eighty partners, one line each.
   network: poster(K, range(80).map((i) => { const a = (i * 4.5 * Math.PI) / 180, r = [112, 150, 178, 130, 192][i % 5], x = n1(200 + r * Math.cos(a)), y = n1(200 + r * Math.sin(a)); return `<path d="M200 200 ${x} ${y}" stroke="${G}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="4.5" fill="${W}"/>`; }).join(''), W),
+  // Different makers, one centre.
+  makers: poster(W, `<rect x="40" y="40" width="160" height="160" fill="${K}"/><path d="M200 200V40A160 160 0 0 1 360 200Z" fill="${G}"/><path d="M200 200V360L40 200Z" fill="${G}"/><circle cx="280" cy="280" r="80" fill="${K}"/><circle cx="200" cy="200" r="82" fill="${W}"/>`, K),
 };

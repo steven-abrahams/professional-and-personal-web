@@ -222,11 +222,13 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
 .timeline-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 32px; padding: 0 var(--edge); }
 .timeline h2 { font-size: clamp(32px, 4.2vw, 96px); }
 .steps { display: flex; gap: 24px; }
-.years { position: relative; height: 74px; margin: 2vw var(--edge) 1.6vw; font-size: 14px; color: var(--quiet); }
-.years a { position: absolute; top: 0; height: 22px; border-right: 3px solid var(--paper); background: linear-gradient(var(--quiet), var(--quiet)) 0 50% / 100% 6px no-repeat; transition: background-size .35s; }
-.years a.under { top: 22px; }
+/* One line. Roles that overlap an earlier one sit on top of it, set off by gaps; the current role covers whatever it overlaps. */
+.years { position: relative; height: 52px; margin: 2vw var(--edge) 1.6vw; font-size: 14px; color: var(--quiet); }
+.years a { position: absolute; top: 0; left: min(var(--from), 100% - 14px); width: max(var(--long), 14px); height: 22px; border-right: 3px solid var(--paper); background: linear-gradient(var(--quiet), var(--quiet)) 0 50% / 100% 6px no-repeat; transition: background-size .35s; }
+.years a.over { border-left: 3px solid var(--paper); }
 .years a:hover { background-size: 100% 14px; }
-.years a[aria-current] { background: linear-gradient(var(--ink), var(--ink)) 0 50% / 100% 22px no-repeat; }
+.years a[aria-current] { background: linear-gradient(var(--ink), var(--ink)) 0 50% / 100% 22px no-repeat; z-index: 1; pointer-events: none; }
+.years a:focus-visible { z-index: 2; }
 .years span { position: absolute; bottom: 0; }
 .years .now { right: 0; }
 .strip { position: relative; list-style: none; margin: 0; padding: 0 var(--edge); scroll-padding-left: var(--edge); display: flex; overflow-x: auto; scrollbar-width: none; }
@@ -238,6 +240,7 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
 .job p { margin: .35em 0 0; max-width: 22em; }
 .job .when { color: var(--quiet); font-size: 16px; }
 .job h3 { font: 400 clamp(26px, 2.9vw, 60px)/1.1 var(--display); letter-spacing: -.02em; margin: .1em 0 0; }
+.job h3 a { text-decoration-thickness: 1px; }
 .job .role { font-weight: 700; }
 .around { transform-box: view-box; transform-origin: 50% 50%; transition: opacity .9s .1s, transform 1.1s cubic-bezier(.22, .8, .2, 1) .1s; }
 .strip.waiting li:not(.seen) .around { opacity: 0; transform: scale(.86); }
@@ -246,7 +249,7 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
   .timeline { --size: clamp(15px, 2.1vh, 20px); --poster: calc(clamp(230px, 100vh - 170px - 14 * var(--size), max(300px, min(34vw, 620px))) / 2); padding: 16px 0; }
   .timeline h2 { font-size: clamp(26px, 4.4vh, 60px); }
   .steps button { padding-block: 6px; }
-  .years { height: 64px; margin-block: 6px 12px; }
+  .years { height: 44px; margin-block: 6px 12px; }
   .strip li { width: max(264px, 1.45 * var(--poster)); }
   .strip li:nth-child(n) svg { width: var(--poster); border: 0; outline: 1px solid var(--ink); outline-offset: -1px; }
   .job { padding: 10px 24px 0 0; font-size: var(--size); line-height: 1.35; }
