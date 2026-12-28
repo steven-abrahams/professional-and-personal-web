@@ -246,6 +246,10 @@ function prints(root) {
   return `<div class="prints">${set.map((p, i) => `<a style="--r:${p.im.ratio.toFixed(4)};--four:${share(i, 4)};--two:${share(i, 2)}" href="${root}photographs.html#${p.im.name}">${img(p.im, root, { alt: p.alt, sizes: `(max-width: 700px) ${Math.ceil(90 * share(i, 2))}vw, ${Math.ceil(95 * share(i, 4))}vw` })}</a>`).join('')}</div>`;
 }
 
+// Three upright photographs pass over the portrait once while the introduction arrives. src/home.js shows them when they have loaded.
+const PASSING = ['driftwood', 'snowy-creek', 'golden-moon'];
+const passing = (root) => `<template class="passing">${PASSING.map((n) => photos.find((p) => p.im.name === n)).filter(Boolean).map((p) => img(p.im, root, { alt: '', sizes: '(max-width: 700px) 100vw, 42vw', eager: true }).replace(' fetchpriority="high"', '')).join('')}</template>`;
+
 // The newest piece marked `featured: true` sits under the opening of the home page.
 const featured = writing.find((a) => a.featured === 'true');
 const feature = (root, a) => `<section class="feature" aria-labelledby="h-feature"><h2 id="h-feature"><a href="${root}writing/${a.slug}.html">${title(a.title)}</a></h2><div><p>${text(a.summary)}</p><p><a href="${root}writing/${a.slug}.html">Read the essay</a></p></div></section>
@@ -255,8 +259,8 @@ page('index.html', {
   cls: 'is-home', script: 'home.js', seo: site.title, pictures: [homePhoto],
   facts: { '@graph': [{ '@type': 'WebSite', '@id': `${site.url}/#site`, name: site.name, url: `${site.url}/`, publisher: { '@id': PERSON['@id'] } }, { '@type': 'ProfilePage', url: `${site.url}/`, mainEntity: { '@id': PERSON['@id'] } }, PERSON] },
   body: (root) => `<section class="hero">
-<div class="hero-text">${heroArt}<h1>Steven Abrahams</h1><p>${text(site.intro)}</p></div>
-<div class="hero-photo">${img(homePhoto, root, { alt: 'Steven Abrahams in a cap and down jacket beside a misty lake, with Mount Rainier behind him', sizes: '(max-width: 700px) 100vw, 42vw', eager: true })}</div>
+<div class="hero-text">${heroArt}<h1>Steven Abrahams</h1><p class="words">${text(site.intro).split(' ').map((w, i) => `<span style="--n:${i}">${w}</span>`).join(' ')}</p></div>
+<div class="hero-photo">${img(homePhoto, root, { alt: 'Steven Abrahams in a cap and down jacket beside a misty lake, with Mount Rainier behind him', sizes: '(max-width: 700px) 100vw, 42vw', eager: true })}${passing(root)}</div>
 </section>
 ${featured ? feature(root, featured) : ''}<section aria-labelledby="h-photos"><h2 id="h-photos" class="bar"><a href="photographs.html">Photographs</a></h2>${prints(root)}<p class="prints-more"><a href="photographs.html">All photographs</a></p></section>
 <section aria-labelledby="h-writing"><h2 id="h-writing" class="bar"><a href="writing.html">Essays and Prototypes</a></h2>${list(root, writing.filter((a) => a.home === 'true'), prototypes.filter((p) => p.home))}<p class="more"><a href="writing.html">All essays and prototypes</a></p></section>

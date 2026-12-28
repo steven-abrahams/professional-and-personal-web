@@ -54,6 +54,7 @@ Each essay and main page gets its own image for shared links: the page title and
 - Every page has the home glyph first in the top navigation, drawn as thin as the letters.
 - Adventor, a light geometric face, for headlines and navigation; Helvetica for text. The name is the only all-caps text. The portrait is black and white; the photographs are never altered or cropped.
 - Above the name on the home page, a pale circle stays while eight scenes from the essays and photographs come and go around it, nine seconds each (`src/hero-art.js`). A click holds it still. It is left out on phones, and does not move for anyone who asks for less motion.
+- The introduction on the home page (`intro` in `content/site.json`) arrives word by word, under the name in a lighter grey. Meanwhile three upright photographs pass over the portrait, once (`PASSING` in `build.js`). They fill the space, so their edges are trimmed, as nowhere else on the site.
 - The Essays section shares the Photographs page's row of names, and the lines of its Equipment view. Pointing at a row moves its poster, slowly, and turns the title's cell white on black.
 - No cards, rounded corners or gradients. The prints on the home page have the only shadow: a neat stack that opens out once. `PRINTS` in `build.js` lists which photographs they are.
 - On the Photographs page, the grid opens out softly from its middle once a visit, and photographs travel to their new places when the size or collection changes. All of it is off for anyone who asks their device for less motion.
