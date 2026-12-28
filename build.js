@@ -35,7 +35,7 @@ fs.mkdirSync(`${OUT}/img`, { recursive: true });
 const YEAR = new Date().getFullYear();
 const YEARS = YEAR > site.since ? `${site.since}–${YEAR}` : `${site.since}`;
 const COPYRIGHT = `© ${YEARS} ${site.name}. All rights reserved.`;
-// Written into the published copies of Steven's own photographs and stills, so that it travels with them. EXIF holds plain letters only.
+// Written into the published copy of every picture, all of them Steven's, so that it travels with them. EXIF holds plain letters only.
 const own = (im) => im.withExif({ IFD0: { Artist: site.name, Copyright: COPYRIGHT.replace('©', 'Copyright').replace('–', '-') } }).withXmp(`<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc9d"?>
 <x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/" xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/" photoshop:Credit="${esc(site.name)}" xmpRights:Marked="True">
 <dc:creator><rdf:Seq><rdf:li>${esc(site.name)}</rdf:li></rdf:Seq></dc:creator>
@@ -43,16 +43,13 @@ const own = (im) => im.withExif({ IFD0: { Artist: site.name, Copyright: COPYRIGH
 </rdf:Description></rdf:RDF></x:xmpmeta>
 <?xpacket end="w"?>`);
 
-// ---- Images. EXIF (including location) is stripped; colour is converted to sRGB. `mine` adds the copyright. ----
+// ---- Images. EXIF (including location) is stripped; colour is converted to sRGB. The copyright is added. ----
 const WIDTHS = [320, 640, 1280, 2000, 2800];
-async function image(file, name, { mono = false, flat = false, mine = false } = {}) {
+async function image(file, name, { mono = false, flat = false } = {}) {
   const base = flat ? sharp(file).rotate().flatten({ background: '#fff' }) : sharp(file).rotate(); // flat: clear areas turn white, not black
   const { data, info } = await (mono ? base.grayscale() : base).toBuffer({ resolveWithObject: true });
   const widths = [...new Set(WIDTHS.map((w) => Math.min(w, info.width)))];
-  for (const w of widths) {
-    const copy = sharp(data).resize(w).jpeg({ quality: 84, mozjpeg: true });
-    await (mine ? own(copy) : copy).toFile(`${OUT}/img/${name}-${w}.jpg`);
-  }
+  for (const w of widths) await own(sharp(data).resize(w).jpeg({ quality: 84, mozjpeg: true })).toFile(`${OUT}/img/${name}-${w}.jpg`);
   return { name, widths, w: info.width, h: info.height, ratio: info.width / info.height };
 }
 const src = (im, root, w = im.widths.at(-1)) => `${root}img/${im.name}-${w}.jpg`;
@@ -61,7 +58,7 @@ const img = (im, root, { alt, sizes, eager }) =>
 
 const homePhoto = await image('assets/home.jpg', 'steven-abrahams-rainier', { mono: true });
 const aboutPhoto = await image('assets/about.jpg', 'steven-abrahams-portrait', { mono: true });
-await sharp('assets/home.jpg').rotate().extract({ left: 0, top: 615, width: 1449, height: 761 }).grayscale().resize(1200, 630).jpeg({ quality: 84 }).toFile(`${OUT}/img/share.jpg`);
+await own(sharp('assets/home.jpg').rotate().extract({ left: 0, top: 615, width: 1449, height: 761 }).grayscale().resize(1200, 630).jpeg({ quality: 84 })).toFile(`${OUT}/img/share.jpg`);
 
 const groups = json('content/photos.json');
 const listed = groups.flatMap((g) => g.photos);
@@ -72,7 +69,7 @@ for (const f of fs.readdirSync('photos').filter((f) => /\.(jpe?g|png|tiff?|webp)
 }
 // A timelapse has its still beside it in videos/, and a -small copy for phones and for the grid.
 const still = (p) => p.video ? `videos/${path.parse(p.video).name}.jpg` : `photos/${p.file}`;
-for (const p of listed) p.im = await image(still(p), path.parse(p.video ?? p.file).name, { mine: true });
+for (const p of listed) p.im = await image(still(p), path.parse(p.video ?? p.file).name);
 for (const f of listed.filter((p) => p.video).flatMap((p) => [p.video, p.video.replace('.mp4', '-small.mp4')])) {
   fs.mkdirSync(`${OUT}/video`, { recursive: true });
   // Films carry their own copyright, added with ffmpeg as the README shows.
@@ -119,7 +116,7 @@ async function shareImage(slug, heading, picture) {
       { input: name.data, left: pad, top: h - pad - name.info.height },
     ])
     .jpeg({ quality: 84, mozjpeg: true });
-  await (photo ? own(card) : card).toFile(`${OUT}/img/share-${slug}.jpg`);
+  await own(card).toFile(`${OUT}/img/share-${slug}.jpg`);
   return { file: `img/share-${slug}.jpg`, alt };
 }
 
@@ -149,7 +146,7 @@ for (const a of writing) {
   a.figures = [];
   for (const [line, alt, file, caption] of a.body.matchAll(/^!\[(.*?)\]\(([^\s)]+)(?: "(.*)")?\)[ \t]*$/gm)) {
     if (!alt) throw new Error(`${a.slug}: describe ${file} between the square brackets.`);
-    const im = await image(`content/writing/images/${file}`, `${a.slug}-${path.parse(file).name}`, { flat: true, mine: listed.some((p) => p.file === file) }); // Only Steven's own photographs are marked as his.
+    const im = await image(`content/writing/images/${file}`, `${a.slug}-${path.parse(file).name}`, { flat: true });
     a.body = a.body.replace(line, () => `\n\nFIGURE-${a.figures.length}\n\n`);
     a.figures.push({ im, alt, caption });
   }
