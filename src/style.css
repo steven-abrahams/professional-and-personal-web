@@ -116,14 +116,24 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em
 .gear p { margin: .2em 0 .8em; }
 .gear ul { list-style: none; margin: 0; padding: 0; max-width: 42em; }
 .gear li { padding: .25em 0; }
-dialog { --room: clamp(12px, 2.6vw, 44px); border: 0; padding: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: var(--paper); color: var(--ink); }
-dialog[open] { display: flex; flex-direction: column; }
-dialog :is(img, video) { flex: 1; min-height: 0; width: 100%; padding: var(--room) var(--room) 0; object-fit: scale-down; cursor: e-resize; }
+/* Full screen: the count and Close along the top, an arrow on each side, the words small underneath. Nothing covers the photograph. */
+dialog { --side: clamp(56px, 5vw, 80px); border: 0; padding: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: var(--paper); color: var(--ink); font-size: 14px; line-height: 1.4; }
+dialog[open] { display: grid; grid-template: "count . close" 56px "back shot on" minmax(0, 1fr) "note note note" 56px / var(--side) minmax(0, 1fr) var(--side); }
+dialog :is(img, video) { grid-area: shot; width: 100%; height: 100%; object-fit: scale-down; cursor: e-resize; }
 dialog :is(img, video)[hidden] { display: none; }
 dialog :is(img, video).back { cursor: w-resize; }
-.viewer-bar { display: flex; align-items: center; gap: 8px 24px; padding: 8px var(--edge); }
-.viewer-bar p { margin: 0 auto 0 0; }
-.count { font-variant-numeric: tabular-nums; }
+dialog svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; pointer-events: none; }
+.count { grid-area: count; align-self: center; padding-left: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.close, .back:is(button), .on:is(button) { display: grid; place-items: center; padding: 0; opacity: .7; transition: opacity .2s; }
+:is(.close, .back, .on):is(button):is(:hover, :focus-visible) { opacity: 1; }
+.close { grid-area: close; }
+button.back { grid-area: back; }
+button.on { grid-area: on; }
+:is(.close, .back, .on):is(button):focus-visible { outline-offset: -8px; }
+.viewer-note { grid-area: note; display: flex; align-items: center; gap: 20px; padding: 0 20px; }
+.viewer-note p { margin: 0 auto 0 0; }
+.viewer-note span { font-size: 13px; opacity: .7; }
+.viewer-note button { font-weight: 400; }
 button { font: inherit; font-weight: 700; color: inherit; background: none; border: 0; padding: 12px 0; min-height: 44px; cursor: pointer; }
 button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .18em; }
 
@@ -264,8 +274,12 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
   .to-gear a { display: inline-block; padding: 10px 0; }
   .more { padding-top: 14px; }
   .more a, .foot-links a { display: inline-block; padding: 10px 0; }
-  .viewer-bar { flex-wrap: wrap; justify-content: space-between; padding-bottom: 14px; }
-  .viewer-bar p { flex: 1 1 calc(100% - 200px); } /* the title, with the copyright beside it */
+  /* A phone gives the photograph the full width and puts the arrows in reach of a thumb. */
+  dialog[open] { grid-template: "count count close" 52px "shot shot shot" minmax(0, 1fr) "back note on" minmax(60px, auto) / 60px minmax(0, 1fr) 60px; padding-bottom: env(safe-area-inset-bottom); }
+  .count { padding-left: 16px; }
+  .viewer-note { flex-wrap: wrap; justify-content: center; align-content: center; gap: 0 14px; padding: 6px 0; text-align: center; }
+  .viewer-note p { flex: 0 1 auto; margin: 0; }
+  .viewer-note p:empty { display: none; }
   .is-home .top { position: static; }
   .top { flex-direction: column; }
   .hero { display: flex; flex-direction: column; min-height: 0; }
