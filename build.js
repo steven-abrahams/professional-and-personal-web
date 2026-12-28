@@ -31,13 +31,28 @@ fs.copyFileSync('src/timeline.js', `${OUT}/timeline.js`);
 const v = (f) => DRAFTS ? f : `${f}?v=${createHash('sha256').update(fs.readFileSync(`src/${f}`)).digest('hex').slice(0, 8)}`;
 fs.mkdirSync(`${OUT}/img`, { recursive: true });
 
-// ---- Images. EXIF (including location) is stripped; colour is converted to sRGB. ----
+// ---- Copyright. The years run from the site's first to the year of the build. ----
+const YEAR = new Date().getFullYear();
+const YEARS = YEAR > site.since ? `${site.since}–${YEAR}` : `${site.since}`;
+const COPYRIGHT = `© ${YEARS} ${site.name}. All rights reserved.`;
+// Written into the published copies of Steven's own photographs and stills, so that it travels with them. EXIF holds plain letters only.
+const own = (im) => im.withExif({ IFD0: { Artist: site.name, Copyright: COPYRIGHT.replace('©', 'Copyright').replace('–', '-') } }).withXmp(`<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/" xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/" photoshop:Credit="${esc(site.name)}" xmpRights:Marked="True">
+<dc:creator><rdf:Seq><rdf:li>${esc(site.name)}</rdf:li></rdf:Seq></dc:creator>
+<dc:rights><rdf:Alt><rdf:li xml:lang="x-default">${esc(COPYRIGHT)}</rdf:li></rdf:Alt></dc:rights>
+</rdf:Description></rdf:RDF></x:xmpmeta>
+<?xpacket end="w"?>`);
+
+// ---- Images. EXIF (including location) is stripped; colour is converted to sRGB. `mine` adds the copyright. ----
 const WIDTHS = [320, 640, 1280, 2000, 2800];
-async function image(file, name, { mono = false, flat = false } = {}) {
+async function image(file, name, { mono = false, flat = false, mine = false } = {}) {
   const base = flat ? sharp(file).rotate().flatten({ background: '#fff' }) : sharp(file).rotate(); // flat: clear areas turn white, not black
   const { data, info } = await (mono ? base.grayscale() : base).toBuffer({ resolveWithObject: true });
   const widths = [...new Set(WIDTHS.map((w) => Math.min(w, info.width)))];
-  for (const w of widths) await sharp(data).resize(w).jpeg({ quality: 84, mozjpeg: true }).toFile(`${OUT}/img/${name}-${w}.jpg`);
+  for (const w of widths) {
+    const copy = sharp(data).resize(w).jpeg({ quality: 84, mozjpeg: true });
+    await (mine ? own(copy) : copy).toFile(`${OUT}/img/${name}-${w}.jpg`);
+  }
   return { name, widths, w: info.width, h: info.height, ratio: info.width / info.height };
 }
 const src = (im, root, w = im.widths.at(-1)) => `${root}img/${im.name}-${w}.jpg`;
@@ -57,9 +72,11 @@ for (const f of fs.readdirSync('photos').filter((f) => /\.(jpe?g|png|tiff?|webp)
 }
 // A timelapse has its still beside it in videos/, and a -small copy for phones and for the grid.
 const still = (p) => p.video ? `videos/${path.parse(p.video).name}.jpg` : `photos/${p.file}`;
-for (const p of listed) p.im = await image(still(p), path.parse(p.video ?? p.file).name);
+for (const p of listed) p.im = await image(still(p), path.parse(p.video ?? p.file).name, { mine: true });
 for (const f of listed.filter((p) => p.video).flatMap((p) => [p.video, p.video.replace('.mp4', '-small.mp4')])) {
   fs.mkdirSync(`${OUT}/video`, { recursive: true });
+  // Films carry their own copyright, added with ffmpeg as the README shows.
+  if (!fs.readFileSync(`videos/${f}`).includes(site.name)) throw new Error(`videos/${f} has no copyright inside. The README shows how to add it.`);
   fs.copyFileSync(`videos/${f}`, `${OUT}/video/${f}`);
 }
 const photos = listed;
@@ -95,13 +112,14 @@ async function shareImage(slug, heading, picture) {
     if (words.info.width <= room.w && words.info.height <= room.h) break;
   }
   const name = await cardText(esc(site.name.toUpperCase()), 20, left - 1.25 * pad, 0.12);
-  await sharp({ create: { width: w, height: h, channels: 3, background: '#000' } })
+  const card = sharp({ create: { width: w, height: h, channels: 3, background: '#000' } })
     .composite([
       { input: shot.data, left, top: h - shot.info.height },
       { input: words.data, left: pad, top: pad },
       { input: name.data, left: pad, top: h - pad - name.info.height },
     ])
-    .jpeg({ quality: 84, mozjpeg: true }).toFile(`${OUT}/img/share-${slug}.jpg`);
+    .jpeg({ quality: 84, mozjpeg: true });
+  await (photo ? own(card) : card).toFile(`${OUT}/img/share-${slug}.jpg`);
   return { file: `img/share-${slug}.jpg`, alt };
 }
 
@@ -131,7 +149,7 @@ for (const a of writing) {
   a.figures = [];
   for (const [line, alt, file, caption] of a.body.matchAll(/^!\[(.*?)\]\(([^\s)]+)(?: "(.*)")?\)[ \t]*$/gm)) {
     if (!alt) throw new Error(`${a.slug}: describe ${file} between the square brackets.`);
-    const im = await image(`content/writing/images/${file}`, `${a.slug}-${path.parse(file).name}`, { flat: true });
+    const im = await image(`content/writing/images/${file}`, `${a.slug}-${path.parse(file).name}`, { flat: true, mine: listed.some((p) => p.file === file) }); // Only Steven's own photographs are marked as his.
     a.body = a.body.replace(line, () => `\n\nFIGURE-${a.figures.length}\n\n`);
     a.figures.push({ im, alt, caption });
   }
@@ -186,7 +204,8 @@ ${body(root)}
 </main>
 <footer class="foot">
 <p class="foot-links"><a rel="me" href="${site.linkedin}">LinkedIn</a><a rel="me" href="${site.instagram}">Instagram</a><a href="${site.riri}">RiRi.studio</a></p>
-<p>The views here are mine and not Microsoft’s. I built this site with Claude.</p>
+<p>${COPYRIGHT}</p>
+<p>I built this site with Claude.</p>
 </footer>
 ${script ? `<script src="${root}${v(script)}"></script>\n` : ''}</body>
 </html>
@@ -253,10 +272,10 @@ page('photographs.html', {
   title: 'Photographs', share: await shareImage('photographs', 'Photographs', 'reflection-lake'), current: 'photographs', cls: 'is-photos', script: 'photos.js', pictures: photos.map((p) => p.im),
   seo: `Photographs of Mount Rainier, Mount Baker, Mount Fuji and the Northwest – ${site.name}`,
   description: 'Photographs by Steven Abrahams: Mount Rainier at sunrise, astrophotography of the Milky Way and the moon, Mount Baker, Mount Fuji and Tokyo, the Pacific Northwest, Death Valley, Paris and Amsterdam, timelapses of the mountains, and the equipment behind them.',
-  facts: { '@type': 'ImageGallery', name: `Photographs by ${site.name}`, url: address('photographs.html'), author: AUTHOR, image: photos.map((p) => ({ '@type': 'ImageObject', contentUrl: `${site.url}/${src(p.im, '')}`, description: p.alt, creator: AUTHOR, creditText: site.name })) },
+  facts: { '@type': 'ImageGallery', name: `Photographs by ${site.name}`, url: address('photographs.html'), author: AUTHOR, image: photos.map((p) => ({ '@type': 'ImageObject', contentUrl: `${site.url}/${src(p.im, '')}`, description: p.alt, creator: AUTHOR, creditText: site.name, copyrightNotice: COPYRIGHT })) },
   body: (root) => `<h1 class="unseen">Photographs</h1><div class="shelf"><nav aria-label="Collections"><a href="#">All</a>${series.map((g) => `<a href="#${slug(g)}">${text(g.title)}</a>`).join('')}<a href="#equipment">Equipment</a></nav><div class="sizes" role="group" aria-label="Photograph size">${['Small', 'Medium', 'Large'].map((n) => `<button type="button" data-size="${n[0].toLowerCase()}" aria-label="${n}">${n[0]}</button>`).join('')}</div></div>
 ${series.map((g) => `<section class="series" id="${slug(g)}"${g.black ? ' data-ground="black"' : ''}><h2 class="bar" tabindex="-1">${text(g.title)}</h2>${g.text ? `<p class="series-text">${text(g.text)}</p>` : ''}${wall(g.photos, root, full)}${g.equipment ? `<p class="to-gear"><a href="#equipment">The equipment I use</a></p>` : ''}</section>`).join('')}${equipment()}
-<dialog id="viewer" aria-label="Photograph"><img alt=""><video muted loop playsinline hidden></video><div class="viewer-bar"><p></p><span class="count"></span><button type="button" data-play hidden>Pause</button><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div></dialog>`,
+<dialog id="viewer" aria-label="Photograph"><img alt=""><video muted loop playsinline hidden></video><div class="viewer-bar"><p></p><span>© ${site.name}</span><span class="count"></span><button type="button" data-play hidden>Pause</button><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div></dialog>`,
 });
 
 // The Essays page works like the Photographs page: src/essays.js shows everything in one list, or the topic in the address,
@@ -278,7 +297,7 @@ function sections(root) {
 page('writing.html', {
   title: 'Essays and Prototypes', share: await shareImage('writing', 'Essays and Prototypes', 'lake-washington-dock'), current: 'writing', cls: 'is-essays', script: 'essays.js', seo: `Essays and prototypes on product management, ecosystems and AI – ${site.name}`,
   description: 'Essays and prototypes by Steven Abrahams on product management, software ecosystems, AI agents and the future of work.',
-  body: (root) => `<h1 class="unseen">Essays and Prototypes</h1>${topicNav()}${sections(root)}<p class="note">I also write about product management and agents <a href="${site.linkedin}">on LinkedIn</a>.</p>`,
+  body: (root) => `<h1 class="unseen">Essays and Prototypes</h1>${topicNav()}${sections(root)}<p class="note">I also write about product management and agents <a href="${site.linkedin}">on LinkedIn</a>. The views here are mine and not Microsoft’s.</p>`,
 });
 for (const a of writing) {
   const share = await shareImage(a.slug, a.title, a.image);
