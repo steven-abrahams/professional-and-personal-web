@@ -321,8 +321,8 @@ page('riri.html', {
 const jobs = json('content/timeline.json');
 const START = 1987, SPAN = 2027 - START;
 const timeline = () => `<section class="timeline" aria-labelledby="h-timeline"><div class="timeline-head"><h2 id="h-timeline">From NYU to Copilot</h2><div class="steps"><button type="button" data-step="-1">Previous</button><button type="button" data-step="1">Next</button></div></div>
-<nav class="years" aria-label="Timeline">${jobs.map((j, i) => `<a href="#t${i + 1}" class="${j.lane === 2 ? 'under' : ''}" style="left:${(((j.from - START) / SPAN) * 100).toFixed(2)}%;width:${(((j.to - j.from) / SPAN) * 100).toFixed(2)}%" aria-label="${text(j.name)}, ${j.years}"></a>`).join('')}${[1987, 1997, 2007, 2017].map((y) => `<span style="left:${((y - START) / SPAN) * 100}%">${y}</span>`).join('')}<span class="now">Now</span></nav>
-<ol class="strip" tabindex="0" aria-label="Roles from 1987 to now">${jobs.map((j, i) => `<li id="t${i + 1}">${art[j.art]}<div class="job"><p class="when">${j.years}</p><h3>${text(j.name)}</h3><p class="role">${text(j.role)}</p>${j.text ? `<p>${text(j.text)}</p>` : ''}</div></li>`).join('')}</ol></section>`;
+<nav class="years" aria-label="Timeline">${jobs.map((j, i) => `<a href="#t${i + 1}" ${jobs.slice(0, i).some((k) => j.from < k.to) ? 'class="over" ' : ''}style="--from:${(((j.from - START) / SPAN) * 100).toFixed(2)}%;--long:${(((j.to - j.from) / SPAN) * 100).toFixed(2)}%" aria-label="${text(j.name)}, ${j.years}"></a>`).join('')}${[1987, 1997, 2007, 2017].map((y) => `<span style="left:${((y - START) / SPAN) * 100}%">${y}</span>`).join('')}<span class="now">Now</span></nav>
+<ol class="strip" tabindex="0" aria-label="Roles from 1987 to now">${jobs.map((j, i) => `<li id="t${i + 1}">${art[j.art]}<div class="job"><p class="when">${j.years}</p><h3>${j.url ? `<a href="${j.url}">${text(j.name)}</a>` : text(j.name)}</h3><p class="role">${text(j.role)}</p>${j.text ? `<p>${text(j.text)}</p>` : ''}</div></li>`).join('')}</ol></section>`;
 
 const ABOUT_ALT = 'Steven Abrahams smiling, with dark curly hair and black-rimmed glasses';
 page('about.html', {
