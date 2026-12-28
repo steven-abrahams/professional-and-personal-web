@@ -7,7 +7,7 @@ A small static site: bio, photographs, RiRi and writing. Plain HTML and CSS, bui
 | To change | Edit |
 | --- | --- |
 | Photographs | Put the file in `photos/`, then add it to a group in `content/photos.json` with alt text. A `title` is optional and shows under the photo and in the full-screen view. The order there is the order on the site. Empty groups are hidden. `"black": true` puts a group on black. The page is one grid of whole photos with even margins, in three sizes: Small, Medium (a group fits the window) and Large (a deck, one photo in front). `src/photos.js` works out the rows, so there is nothing to lay out by hand. One photo per subject. Each photo's address comes from its file name (`photographs.html#picture-lake`), so renaming a file breaks links to it. A group's address comes from its `id`, or its title (`photographs.html#northwest`). |
-| Timelapses | Put three files in `videos/`: `name.mp4` (1920 on the long side, H.264, no sound), `name-small.mp4` (960) and `name.jpg`, a still from it. Add `{"video": "name.mp4", "at": 5.6, "alt": "…"}` to a group in `content/photos.json`; `at` is the second the still was taken from, where the film starts. It plays under the mouse in the grid and full screen, never with sound, and waits for Play on devices set to less motion. Keep each under about 15 MB: GitHub Pages serves them. |
+| Timelapses | Put three files in `videos/`: `name.mp4` (1920 on the long side, H.264, no sound), `name-small.mp4` (960) and `name.jpg`, a still from it. Add `{"video": "name.mp4", "at": 5.6, "alt": "…"}` to a group in `content/photos.json`; `at` is the second the still was taken from, where the film starts. It plays under the mouse in the grid and full screen, never with sound, and waits for Play on devices set to less motion. Keep each under about 15 MB: GitHub Pages serves them. Both films need the copyright inside, or the build stops: see Copyright below. |
 | Equipment | `content/equipment.json`: a heading, an optional note and the items under it. It has its own view on the Photographs page, at `photographs.html#equipment`, and is linked from any photograph group with `"equipment": true`. A group's `id` gives it an address, such as `photographs.html#astrophotography`. |
 | Timeline | `content/timeline.json`. `art` names a poster drawn in `src/timeline-art.js`; the same circle is in the middle of each. |
 | Resume | Replace `static/steven-abrahams-resume.pdf`, keeping the file name. Leave the phone number out: this repository is public. |
@@ -19,6 +19,14 @@ A small static site: bio, photographs, RiRi and writing. Plain HTML and CSS, bui
 | Intro line and links | `content/site.json` |
 
 Photos are resized during the build, and location data is removed from the published copies. The originals in `photos/` keep theirs, so strip it before adding a photo if this repository is public.
+
+## Copyright
+
+The notice is at the foot of every page and beside each photograph in the full-screen view. The build also writes it into the published copy of every photograph in `content/photos.json`, every film still and every sharing image made from them, where photo apps and Google can read it. Its years run from `since` in `content/site.json` to the year of the build. The portraits and the other pictures in essays are not marked, since someone else may have made them.
+
+Films are copied as they are, so add it to each one first. This leaves the picture untouched:
+
+    ffmpeg -i in.mp4 -map 0 -c copy -movflags +faststart -metadata artist="Steven Abrahams" -metadata copyright="© 2026 Steven Abrahams. All rights reserved." name.mp4
 
 ## Build
 

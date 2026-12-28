@@ -265,7 +265,7 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
   .more { padding-top: 14px; }
   .more a, .foot-links a { display: inline-block; padding: 10px 0; }
   .viewer-bar { flex-wrap: wrap; justify-content: space-between; padding-bottom: 14px; }
-  .viewer-bar p { flex: 0 0 100%; }
+  .viewer-bar p { flex: 1 1 calc(100% - 200px); } /* the title, with the copyright beside it */
   .is-home .top { position: static; }
   .top { flex-direction: column; }
   .hero { display: flex; flex-direction: column; min-height: 0; }
@@ -311,7 +311,7 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
   .about-text { padding: 36px var(--edge) 48px; }
   .essay { padding-block: 32px 56px; }
   .essay > :not(h1) { margin-left: 0; }
-  .foot { padding-top: 48px; }
+  .foot { padding-top: 48px; font-size: 15px; }
   .timeline { padding: 24px 0 0; }
   .timeline h2 { font-size: 28px; }
   .steps { display: none; }
