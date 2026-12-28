@@ -10,8 +10,8 @@ const arc = (r, a, b) => `<path d="M${at(a, r)}A${r} ${r} 0 ${b - a > 180 ? 1 : 
 const ridge = (points, fill) => `<path d="M${points}Z" fill="${fill}"/>`;
 
 const scenes = [
-  // Sunrise, from Manifesting 2027.
-  drift('rotate(0deg)', range(14).map((i) => { const a = (i + 0.5) * (360 / 14); return `<path d="M${at(a - 5, 96)} ${at(a - 5, 188)} ${at(a + 5, 188)} ${at(a + 5, 96)}Z" fill="${i % 2 ? MID : LIGHT}"/>`; }).join(''), 'rotate(25.7deg)'),
+  // Growing, fading and beginning again, from Ecosystems.
+  drift('rotate(0deg)', range(9).map((i) => { const [x, y] = at(i * 40 - 90, 146); return `<circle cx="${x}" cy="${y}" r="${n1(7 + i * 4.6)}" fill="${i > 5 ? DARK : i > 2 ? MID : LIGHT}"/>`; }).join(''), 'rotate(60deg)'),
   // Two peaks and the lake below them.
   drift('translateX(-16px)', ridge('-370 90 -262 18 -226 34 -140 -72 -104 -40 -84 -48 20 62 60 90', '#ececec')) + drift('translateX(16px)', ridge('-120 90 -30 40 6 58 112 -26 138 -4 160 -18 262 58 296 44 370 90', '#e3e3e3'))
     + drift('translateX(-16px)', ridge('-370 98 -262 141 -226 132 -140 195 -104 176 -84 181 20 115 60 98', '#f6f6f6')) + drift('translateX(16px)', ridge('-120 98 -30 128 6 117 112 168 138 154 160 163 262 117 296 126 370 98', LIGHT)),
@@ -23,8 +23,8 @@ const scenes = [
   [[-300, 34, -1], [-180, 34, 0], [180, 34, 0.55], [300, 34, 1]].map(([x, r, lit]) => drift(`translateX(${-x * 0.2}px)`, `<g transform="translate(${x} 0)"><circle r="${r}" fill="${LIGHT}"/><path d="M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${Math.abs(lit) === 1 && lit > 0 ? r : n1(Math.max(Math.abs(lit), 0.01) * r * (lit < 0 ? 0.7 : 1))} ${r} 0 0 ${lit < 0 ? 0 : 1} 0 ${-r}Z" fill="${DARK}"/></g>`)).join(''),
   // An aperture closing round the light.
   drift('rotate(-20deg)', range(7).map((i) => { const s = 360 / 7, a = i * s; return `<path d="M${at(a, 86)} ${at(a + s, 86)} ${at(a + s + 58, 186)}A186 186 0 0 0 ${at(a + 58, 186)}Z" fill="${[MID, LIGHT, DARK][i === 6 ? 1 : i % 2 ? 0 : 1]}" stroke="#fff" stroke-width="4"/>`; }).join(''), 'rotate(14deg)'),
-  // Growing, fading and beginning again, from Ecosystems.
-  drift('rotate(0deg)', range(9).map((i) => { const [x, y] = at(i * 40 - 90, 146); return `<circle cx="${x}" cy="${y}" r="${n1(7 + i * 4.6)}" fill="${i > 5 ? DARK : i > 2 ? MID : LIGHT}"/>`; }).join(''), 'rotate(60deg)'),
+  // Sunrise, from Manifesting 2027.
+  drift('rotate(0deg)', range(14).map((i) => { const a = (i + 0.5) * (360 / 14); return `<path d="M${at(a - 5, 96)} ${at(a - 5, 188)} ${at(a + 5, 188)} ${at(a + 5, 96)}Z" fill="${i % 2 ? MID : LIGHT}"/>`; }).join(''), 'rotate(25.7deg)'),
   // A compass, from The Value Explorer Framework.
   drift('rotate(-40deg)', range(4).map((i) => `<g transform="rotate(${i * 90})"><path d="M0 -195 ${at(-128, 86)}A86 86 0 0 1 0 -86Z" fill="${MID}"/><path d="M0 -195 ${at(-52, 86)}A86 86 0 0 0 0 -86Z" fill="${DARK}"/></g>`).join('')),
 ];
