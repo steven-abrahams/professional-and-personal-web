@@ -203,7 +203,6 @@ ${body(root)}
 <footer class="foot">
 <p class="foot-links"><a rel="me" href="${site.linkedin}">LinkedIn</a><a rel="me" href="${site.instagram}">Instagram</a><a href="${site.riri}">RiRi.studio</a></p>
 <p>${COPYRIGHT}</p>
-<p>I built this site with Claude.</p>
 </footer>
 ${script ? `<script src="${root}${v(script)}"></script>\n` : ''}</body>
 </html>
