@@ -269,6 +269,9 @@ ${featured ? feature(root, featured) : ''}<section aria-labelledby="h-photos"><h
 // What is in the camera bag, from content/equipment.json. It has its own view on the Photographs page.
 const equipment = () => `<section id="equipment"><h2 class="bar" tabindex="-1">Equipment</h2><div class="gear">${json('content/equipment.json').map((g) => `<section><h3>${text(g.title)}</h3><div>${g.note ? `<p>${text(g.note)}</p>` : ''}<ul>${g.items.map((t) => `<li>${text(t)}</li>`).join('')}</ul></div></section>`).join('')}</div></section>`;
 
+// The controls of the full-screen view: thin line icons, each with its name for screen readers and as a tooltip.
+const icon = (cls, name, data, path) => `<button type="button" class="${cls}" ${data} aria-label="${name}" title="${name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg></button>`;
+
 page('photographs.html', {
   title: 'Photographs', share: await shareImage('photographs', 'Photographs', 'reflection-lake'), current: 'photographs', cls: 'is-photos', script: 'photos.js', pictures: photos.map((p) => p.im),
   seo: `Photographs of Mount Rainier, Mount Baker, Mount Fuji and the Northwest – ${site.name}`,
@@ -276,7 +279,7 @@ page('photographs.html', {
   facts: { '@type': 'ImageGallery', name: `Photographs by ${site.name}`, url: address('photographs.html'), author: AUTHOR, image: photos.map((p) => ({ '@type': 'ImageObject', contentUrl: `${site.url}/${src(p.im, '')}`, description: p.alt, creator: AUTHOR, creditText: site.name, copyrightNotice: COPYRIGHT })) },
   body: (root) => `<h1 class="unseen">Photographs</h1><div class="shelf"><nav aria-label="Collections"><a href="#">All</a>${series.map((g) => `<a href="#${slug(g)}">${text(g.title)}</a>`).join('')}<a href="#equipment">Equipment</a></nav><div class="sizes" role="group" aria-label="Photograph size">${['Small', 'Medium', 'Large'].map((n) => `<button type="button" data-size="${n[0].toLowerCase()}" aria-label="${n}">${n[0]}</button>`).join('')}</div></div>
 ${series.map((g) => `<section class="series" id="${slug(g)}"${g.black ? ' data-ground="black"' : ''}><h2 class="bar" tabindex="-1">${text(g.title)}</h2>${g.text ? `<p class="series-text">${text(g.text)}</p>` : ''}${wall(g.photos, root, full)}${g.equipment ? `<p class="to-gear"><a href="#equipment">The equipment I use</a></p>` : ''}</section>`).join('')}${equipment()}
-<dialog id="viewer" aria-label="Photograph"><img alt=""><video muted loop playsinline hidden></video><div class="viewer-bar"><p></p><span>© ${site.name}</span><span class="count"></span><button type="button" data-play hidden>Pause</button><button type="button" data-go="-1">Previous</button><button type="button" data-go="1">Next</button><button type="button" data-close>Close</button></div></dialog>`,
+<dialog id="viewer" aria-label="Photograph"><span class="count"></span>${icon('close', 'Close', 'data-close', 'M5 5 19 19M19 5 5 19')}${icon('back', 'Previous', 'data-go="-1"', 'M15 4 7 12 15 20')}<img alt=""><video muted loop playsinline hidden></video>${icon('on', 'Next', 'data-go="1"', 'M9 4 17 12 9 20')}<div class="viewer-note"><button type="button" data-play hidden>Pause</button><p></p><span>© ${site.name}</span></div></dialog>`,
 });
 
 // The Essays page works like the Photographs page: src/essays.js shows everything in one list, or the topic in the address,
