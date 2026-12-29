@@ -330,7 +330,7 @@ async function madeWithShare() {
   await own(card).toFile(`${OUT}/img/share-madewith.jpg`);
   return { file: 'img/share-madewith.jpg', alt: 'The madeWith logo beside a drawing of a camera lens pulled apart' };
 }
-for (const p of company.projects.filter((p) => p.page)) {
+for (const p of company.projects.filter((p) => projectPages[p.page])) {
   const d = projectPages[p.page];
   const photo = d.photo && photos.find((x) => x.im.name === d.photo);
   if (d.photo && !photo) throw new Error(`content/project-pages.json: "${d.photo}" is not a photograph on the site.`);
@@ -341,11 +341,12 @@ for (const p of company.projects.filter((p) => p.page)) {
     body: (root) => `<article class="project"><div class="project-text"><h1>${p.page === 'madewith' ? madeWithLogo : text(p.name)}</h1><p class="line">${text(d.line)}</p>${d.text.map((t) => `<p>${text(t)}</p>`).join('')}<p class="status">${title(p.status)}</p><p><a class="visit" href="${esc(p.url)}">${title(d.link)}</a></p></div><figure>${picture(root)}</figure></article>`,
   });
 }
-// This page used to be about RiRi alone, at riri.html. Old links lead here.
-fs.writeFileSync(`${OUT}/riri.html`, `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>${text(company.title)}</title><link rel="canonical" href="${address('human-made.html')}"><meta http-equiv="refresh" content="0; url=human-made.html"></head>
-<body><p><a href="human-made.html">${text(company.title)}</a></p></body></html>
-`);
+// RiRi keeps its own page at its first address, in black and white with its name set large. Words from content/riri.md.
+const riri = company.projects.find((p) => p.name === 'RiRi');
+page('riri.html', {
+  title: 'RiRi', share: await shareImage('riri', 'RiRi', 'ivy-building'), current: 'human-made', cls: 'is-black', description: 'RiRi, a project by Steven Abrahams, is a marketplace where makers and small businesses say how much AI went into their work.',
+  body: (root) => `<section class="riri"><h1>RiRi</h1><div class="riri-text">${md(read('content/riri.md'))}<p class="status">${title(riri.status)}</p><p><a href="${esc(riri.url)}">Visit riri.studio</a></p><p><a href="${root}writing/why-i-built-riri-with-ai.html">Read why I built it with AI</a></p></div></section>`,
+});
 
 // The way from NYU to now. The bars above the posters are drawn to scale; the posters are all one size.
 const jobs = json('content/timeline.json');

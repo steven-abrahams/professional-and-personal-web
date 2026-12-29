@@ -199,6 +199,16 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
 .is-essays .essay .date { margin-top: 2.4vw; }
 .is-essays .next .bar { font-size: clamp(25px, 2.4vw, 50px); }
 
+/* RiRi */
+.riri { background: #000; color: #fff; padding: 7vw var(--edge); display: grid; grid-template-columns: 58vw 1fr; align-items: end; }
+.riri h1 { font-size: 24vw; line-height: .8; margin-left: -.06em; }
+.riri-text { font-size: clamp(18px, 1.5vw, 28px); line-height: 1.45; max-width: 30em; }
+.riri-text p { margin: 0 0 1em; }
+.riri-text p:last-child { margin: 0; }
+.riri-text a { font-weight: 700; }
+.riri-text .status { color: #a6a6a6; }
+.is-black .riri { min-height: calc(100vh - 180px); }
+
 /* Human Made Development */
 .company { background: #000; color: #fff; padding: 7vw var(--edge); display: grid; grid-template-columns: 58vw 1fr; align-items: start; }
 .company > :is(h1, h2) { font-size: 8vw; line-height: 1; margin-left: -.05em; max-width: 6em; }
@@ -330,7 +340,7 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
   .essay > h2 { font-size: 22px; }
   .essay > blockquote { font-size: 20px; }
   .essay .date { margin-top: 18px; font-size: 15px; }
-  .company-text { font-size: 17px; }
+  .company-text, .riri-text { font-size: 17px; }
   .series-text { margin-bottom: 20px; }
   .gear section { display: block; padding: 22px 0 24px; }
   .gear h3 { font-size: 23px; margin-bottom: 10px; }
@@ -380,6 +390,9 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
   .is-essays .essay h1.long { font-size: 27px; }
   .is-essays .essay .date { margin-top: 16px; }
   .is-essays .next .bar { font-size: 23px; }
+  .riri { display: block; padding-block: 64px; }
+  .riri h1 { font-size: 45vw; margin-bottom: .3em; }
+  .riri-text a { display: inline-block; padding: 6px 0; }
   .company { display: block; padding-block: 64px; }
   .company > :is(h1, h2) { font-size: 13.4vw; margin-bottom: .6em; }
   .company-text > p a { display: inline-block; padding: 6px 0; }
