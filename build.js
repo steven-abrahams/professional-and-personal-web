@@ -161,7 +161,7 @@ const when = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { yea
 // GitHub Pages serves it at whatever address was mistyped, however deep, so its links start from the site's root. ----
 // Steven's company and its projects, on a page of its own and at the foot of the home page.
 const company = json('content/human-made.json');
-const companySection = (h, root, more = '') => `<section class="company" aria-labelledby="h-company"><h${h} id="h-company">${text(company.title)}</h${h}><div class="company-text"><p>${text(company.intro)}</p><ul>${company.projects.map((p) => `<li><h${h + 1}>${p.page || p.url ? `<a href="${p.page ? `${root}${p.page}.html` : esc(p.url)}">${text(p.name)}</a>` : text(p.name)}</h${h + 1}><p>${text(p.text)}</p><p class="status">${title(p.status)}</p></li>`).join('')}</ul><p><a href="${esc(company.url)}">${text(company.link)}</a></p>${more}</div></section>`;
+const companySection = (h, root, more = '') => `<section class="company" aria-labelledby="h-company"><h${h} id="h-company">${text(company.title)}</h${h}><div class="company-text"><p>${text(company.intro)}</p><ul>${company.projects.map((p) => `<li><h${h + 1}>${p.page || p.url ? `<a href="${p.page ? `${root}${p.page}.html` : esc(p.url)}">${text(p.name)}</a>` : text(p.name)}</h${h + 1}><p>${text(p.text)}</p><p class="status">${title(p.status)}</p>${p.page ? `<p class="to-project"><a href="${root}${p.page}.html">More about ${text(p.name)}</a></p>` : ''}</li>`).join('')}</ul><p><a href="${esc(company.url)}">${text(company.link)}</a></p>${more}</div></section>`;
 const NAV = [['photographs', 'Photographs'], ['writing', 'Essays'], ['human-made', 'Human Made'], ['about', 'About']];
 // The home glyph, drawn as thin as the letters beside it.
 const HOUSE = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1.5 8.5 9 2l7.5 6.5M3.75 6.75V16h10.5V6.75"/></svg>';
@@ -200,7 +200,8 @@ ${facts ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'ht
 <header class="top">
 <a class="home" href="${root}index.html"${file === 'index.html' ? ' aria-current="page"' : ''}>${site.name}</a>
 <nav aria-label="Main"><a class="glyph" href="${root}index.html" aria-label="Home"${file === 'index.html' ? ' aria-current="page"' : ''}>${HOUSE}</a>${NAV.map(([s, l]) => `<a href="${root}${s}.html"${current === s ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
-</header>
+${current === 'human-made' ? `<nav class="projects" aria-label="Projects">${company.projects.filter((p) => p.page).map((p) => `<a href="${root}${p.page}.html"${file === `${p.page}.html` ? ' aria-current="page"' : ''}>${text(p.name)}</a>`).join('')}</nav>
+` : ''}</header>
 <main id="main">
 ${body(root)}
 </main>
