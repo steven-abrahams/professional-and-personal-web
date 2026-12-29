@@ -338,7 +338,7 @@ for (const p of company.projects.filter((p) => p.page)) {
   page(`${p.page}.html`, {
     title: p.name, current: 'human-made', cls: `is-project is-${p.page}`, description: d.description, pictures: photo ? [photo.im] : [],
     share: photo ? await shareImage(p.page, p.name, d.photo) : await madeWithShare(),
-    body: (root) => `<article class="project"><div class="project-text"><h1>${p.page === 'madewith' ? madeWithLogo : text(p.name)}</h1><p class="line">${text(d.line)}</p>${d.text.map((t) => `<p>${text(t)}</p>`).join('')}<p class="status">${title(p.status)}</p><p><a class="visit" href="${esc(p.url)}">${title(d.link)}</a></p><p><a href="${root}human-made.html">Part of ${text(company.title)}</a></p></div><figure>${picture(root)}</figure></article>`,
+    body: (root) => `<article class="project"><div class="project-text"><h1>${p.page === 'madewith' ? madeWithLogo : text(p.name)}</h1><p class="line">${text(d.line)}</p>${d.text.map((t) => `<p>${text(t)}</p>`).join('')}<p class="status">${title(p.status)}</p><p><a class="visit" href="${esc(p.url)}">${title(d.link)}</a></p></div><figure>${picture(root)}</figure></article>`,
   });
 }
 // This page used to be about RiRi alone, at riri.html. Old links lead here.
