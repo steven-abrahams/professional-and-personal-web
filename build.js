@@ -160,7 +160,7 @@ const when = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { yea
 // GitHub Pages serves it at whatever address was mistyped, however deep, so its links start from the site's root. ----
 // Steven's company and its projects, on a page of its own and at the foot of the home page.
 const company = json('content/human-made.json');
-const companySection = (h, more = '') => `<section class="company" aria-labelledby="h-company"><h${h} id="h-company">${text(company.title)}</h${h}><div class="company-text"><p>${text(company.intro)}</p><ul>${company.projects.map((p) => `<li><h${h + 1}>${p.url ? `<a href="${esc(p.url)}">${text(p.name)}</a>` : text(p.name)}</h${h + 1}><p>${text(p.text)}</p><p class="status">${title(p.status)}</p></li>`).join('')}</ul><p><a href="${esc(company.url)}">${text(company.link)}</a></p>${more}</div></section>`;
+const companySection = (h, root, more = '') => `<section class="company" aria-labelledby="h-company"><h${h} id="h-company">${text(company.title)}</h${h}><div class="company-text"><p>${text(company.intro)}</p><ul>${company.projects.map((p) => `<li><h${h + 1}>${p.page || p.url ? `<a href="${p.page ? `${root}${p.page}.html` : esc(p.url)}">${text(p.name)}</a>` : text(p.name)}</h${h + 1}><p>${text(p.text)}</p><p class="status">${title(p.status)}</p></li>`).join('')}</ul><p><a href="${esc(company.url)}">${text(company.link)}</a></p>${more}</div></section>`;
 const NAV = [['photographs', 'Photographs'], ['writing', 'Essays'], ['human-made', 'Human Made'], ['about', 'About']];
 // The home glyph, drawn as thin as the letters beside it.
 const HOUSE = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1.5 8.5 9 2l7.5 6.5M3.75 6.75V16h10.5V6.75"/></svg>';
@@ -266,7 +266,7 @@ page('index.html', {
 </section>
 ${featured ? feature(root, featured) : ''}<section aria-labelledby="h-photos"><h2 id="h-photos" class="bar"><a href="photographs.html">Photographs</a></h2>${prints(root)}<p class="prints-more"><a href="photographs.html">All photographs</a></p></section>
 <section aria-labelledby="h-writing"><h2 id="h-writing" class="bar"><a href="writing.html">Essays and Prototypes</a></h2>${list(root, writing.filter((a) => a.home === 'true'), prototypes.filter((p) => p.home))}<p class="more"><a href="writing.html">All essays and prototypes</a></p></section>
-${companySection(2)}`,
+${companySection(2, root)}`,
 });
 
 // What is in the camera bag, from content/equipment.json. It has its own view on the Photographs page.
@@ -317,8 +317,30 @@ for (const a of writing) {
 
 page('human-made.html', {
   title: company.title, share: await shareImage('human-made', company.title, 'ivy-building'), current: 'human-made', cls: 'is-black', description: company.description,
-  body: (root) => companySection(1, `<p><a href="${root}writing/why-i-built-riri-with-ai.html">Read why I built RiRi with AI</a></p>`),
+  body: (root) => companySection(1, root, `<p><a href="${root}writing/why-i-built-riri-with-ai.html">Read why I built RiRi with AI</a></p>`),
 });
+// A project with a `page` has one here too, in its own brand: words from content/project-pages.json, looks from style.css.
+const projectPages = json('content/project-pages.json');
+const lens = read('src/madewith-lens.svg'), madeWithLogo = read('src/madewith-logo.svg');
+// madeWith's sharing image: its logo and the open lens on its pale ground. The site's black card would break its brand.
+async function madeWithShare() {
+  const part = (svg, width) => sharp(Buffer.from(svg), { density: 200 }).resize({ width }).png().toBuffer();
+  const loose = lens.replace(/style="--x:(\S+?)px;--y:(\S+?)px"/g, 'transform="translate($1 $2)"').replace('>', `><style>${read('src/style.css').match(/\/\* lens \*\/([\s\S]*?)\/\* end lens \*\//)[1].replace(/\.lens /g, '')}</style>`);
+  const card = sharp({ create: { width: CARD.w, height: CARD.h, channels: 3, background: '#f3f9f9' } }).composite([{ input: await part(madeWithLogo, 420), left: 64, top: 270 }, { input: await part(loose, 640), left: 520, top: 80 }]).jpeg({ quality: 88, mozjpeg: true });
+  await own(card).toFile(`${OUT}/img/share-madewith.jpg`);
+  return { file: 'img/share-madewith.jpg', alt: 'The madeWith logo beside a drawing of a camera lens pulled apart' };
+}
+for (const p of company.projects.filter((p) => p.page)) {
+  const d = projectPages[p.page];
+  const photo = d.photo && photos.find((x) => x.im.name === d.photo);
+  if (d.photo && !photo) throw new Error(`content/project-pages.json: "${d.photo}" is not a photograph on the site.`);
+  const picture = (root) => photo ? img(photo.im, root, { alt: photo.alt, sizes: '(max-width: 700px) 100vw, 50vw', eager: true }) : `${lens}<figcaption>${text(d.caption)}</figcaption>`;
+  page(`${p.page}.html`, {
+    title: p.name, current: 'human-made', cls: `is-project is-${p.page}`, description: d.description, pictures: photo ? [photo.im] : [],
+    share: photo ? await shareImage(p.page, p.name, d.photo) : await madeWithShare(),
+    body: (root) => `<article class="project"><div class="project-text"><h1>${p.page === 'madewith' ? madeWithLogo : text(p.name)}</h1><p class="line">${text(d.line)}</p>${d.text.map((t) => `<p>${text(t)}</p>`).join('')}<p class="status">${title(p.status)}</p><p><a class="visit" href="${esc(p.url)}">${title(d.link)}</a></p><p><a href="${root}human-made.html">Part of ${text(company.title)}</a></p></div><figure>${picture(root)}</figure></article>`,
+  });
+}
 // This page used to be about RiRi alone, at riri.html. Old links lead here.
 fs.writeFileSync(`${OUT}/riri.html`, `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>${text(company.title)}</title><link rel="canonical" href="${address('human-made.html')}"><meta http-equiv="refresh" content="0; url=human-made.html"></head>

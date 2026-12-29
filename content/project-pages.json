@@ -1,0 +1,22 @@
+{
+  "madewith": {
+    "line": "See how it was made.",
+    "text": [
+      "madeWith shows how a product was made: who made it, the steps they took, what it’s made from and where AI was used. Makers describe the work in their own words or on video, and buyers can open the record and read it step by step.",
+      "It doesn’t vouch for a product. It shows what the maker says, what evidence is attached, what outsiders checked and what buyers confirmed, and it keeps them apart."
+    ],
+    "caption": "An example: a camera lens, opened up.",
+    "link": "Visit made-with.app",
+    "description": "madeWith, a project by Steven Abrahams, shows how a product was made: who made it, the steps they took, what it’s made from and where AI was used."
+  },
+  "film-collective": {
+    "line": "Short films, with the maker in the room.",
+    "text": [
+      "Film Collective is a home for short films under 30 minutes. Everyone watches a premiere together, then the filmmaker comes on video and answers questions.",
+      "After that, the film is there to replay whenever you like."
+    ],
+    "photo": "montmartre",
+    "link": "Visit film-collective.com",
+    "description": "Film Collective, a project by Steven Abrahams, is a home for short films under 30 minutes: watch a premiere together, ask the filmmaker questions on video, then replay it."
+  }
+}

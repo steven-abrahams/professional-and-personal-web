@@ -6,8 +6,8 @@
   "intro": "The parent company of four projects for the things people make: selling them, screening them, showing how they were made and keeping them safe.",
   "projects": [
     { "name": "RiRi", "url": "https://riri.studio", "text": "A marketplace for artists, makers and small businesses, where sellers say how much AI went into their work and you decide what you're comfortable with.", "status": "Open by invitation. First popup in mid-February 2027." },
-    { "name": "Film Collective", "url": "https://film-collective.com", "text": "A home for short films under 30 minutes. Watch a premiere together, ask the filmmaker questions on video, then replay it whenever you like.", "status": "In development" },
-    { "name": "madeWith", "url": "https://made-with.app", "text": "A clear record of how something was made. Makers describe the work in their own words or on video, and customers can read it step by step.", "status": "In development" },
+    { "name": "Film Collective", "url": "https://film-collective.com", "page": "film-collective", "text": "A home for short films under 30 minutes. Watch a premiere together, ask the filmmaker questions on video, then replay it whenever you like.", "status": "In development" },
+    { "name": "madeWith", "url": "https://made-with.app", "page": "madewith", "text": "A clear record of how something was made. Makers describe the work in their own words or on video, and customers can read it step by step.", "status": "In development" },
     { "name": "PhotoHub", "text": "One private photo library that brings together pictures scattered across different apps, cloud services and drives.", "status": "In development" }
   ]
 }
