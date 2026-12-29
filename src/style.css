@@ -199,16 +199,22 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
 .is-essays .essay .date { margin-top: 2.4vw; }
 .is-essays .next .bar { font-size: clamp(25px, 2.4vw, 50px); }
 
-/* RiRi */
-.riri { background: #000; color: #fff; padding: 7vw var(--edge); display: grid; grid-template-columns: 58vw 1fr; align-items: end; }
-.riri :is(h1, h2) { font-size: 24vw; line-height: .8; margin-left: -.06em; }
-.riri-text { font-size: clamp(18px, 1.5vw, 28px); line-height: 1.45; max-width: 30em; }
-.riri-text p { margin: 0 0 1em; }
-.riri-text p:last-child { margin: 0; }
-.riri-text a { font-weight: 700; }
-.is-home .riri { margin-top: 8vw; }
+/* Human Made Development */
+.company { background: #000; color: #fff; padding: 7vw var(--edge); display: grid; grid-template-columns: 58vw 1fr; align-items: start; }
+.company > :is(h1, h2) { font-size: 8vw; line-height: 1; margin-left: -.05em; max-width: 6em; }
+.company-text { font-size: clamp(18px, 1.5vw, 28px); line-height: 1.45; max-width: 30em; }
+.company-text p { margin: 0; }
+.company-text > p + p { margin-top: .6em; }
+.company-text > p a { font-weight: 700; }
+.company ul { list-style: none; margin: 1.6em 0; padding: 0; border-bottom: 1px solid; }
+.company li { padding: 1em 0 1.1em; border-top: 1px solid; }
+.company li :is(h2, h3) { font: 400 clamp(25px, 2.4vw, 50px)/1.15 var(--display); letter-spacing: -.02em; margin: 0 0 .3em; max-width: none; }
+.company li a { text-decoration-thickness: 1px; }
+.company li p { font-size: clamp(16px, 1.2vw, 22px); }
+.company .status { margin-top: .4em; color: #a6a6a6; }
+.is-home .company { margin-top: 8vw; }
 .is-black { --active: #8fbfee; background: #000; color: #fff; }
-.is-black .riri { min-height: calc(100vh - 180px); }
+.is-black .company { min-height: calc(100vh - 180px); }
 
 /* About */
 .about { display: grid; grid-template-columns: 40vw 1fr; }
@@ -282,7 +288,7 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
   .essay > h2 { font-size: 22px; }
   .essay > blockquote { font-size: 20px; }
   .essay .date { margin-top: 18px; font-size: 15px; }
-  .riri-text { font-size: 17px; }
+  .company-text { font-size: 17px; }
   .series-text { margin-bottom: 20px; }
   .gear section { display: block; padding: 22px 0 24px; }
   .gear h3 { font-size: 23px; margin-bottom: 10px; }
@@ -298,6 +304,7 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
   .viewer-note p:empty { display: none; }
   .is-home .top { position: static; }
   .top { flex-direction: column; }
+  .top nav { font-size: min(3.7vw, 16px); gap: 0 min(2.6vw, 16px); margin-right: -14px; } /* one line on a phone */
   .hero { display: flex; flex-direction: column; min-height: 0; }
   .hero-text { padding: 18px var(--edge) 30px; }
   .hero p { font-size: 17px; margin-top: 14px; }
@@ -331,8 +338,9 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
   .is-essays .essay h1.long { font-size: 27px; }
   .is-essays .essay .date { margin-top: 16px; }
   .is-essays .next .bar { font-size: 23px; }
-  .riri { display: block; padding-block: 64px; }
-  .riri :is(h1, h2) { font-size: 45vw; margin-bottom: .3em; }
+  .company { display: block; padding-block: 64px; }
+  .company > :is(h1, h2) { font-size: 13.4vw; margin-bottom: .6em; }
+  .company-text > p a { display: inline-block; padding: 6px 0; }
   .about { display: block; }
   .about-photo img { position: static; aspect-ratio: auto; max-height: 110vw; }
   .resume a { display: inline-block; padding: 10px 0; }

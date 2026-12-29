@@ -158,7 +158,10 @@ const when = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { yea
 
 // ---- Pages. Links are relative, so the site works at any address or sub-path. The exception is 404.html:
 // GitHub Pages serves it at whatever address was mistyped, however deep, so its links start from the site's root. ----
-const NAV = [['photographs', 'Photographs'], ['writing', 'Essays'], ['riri', 'RiRi'], ['about', 'About']];
+// Steven's company and its projects, on a page of its own and at the foot of the home page.
+const company = json('content/human-made.json');
+const companySection = (h, more = '') => `<section class="company" aria-labelledby="h-company"><h${h} id="h-company">${text(company.title)}</h${h}><div class="company-text"><p>${text(company.intro)}</p><ul>${company.projects.map((p) => `<li><h${h + 1}>${p.url ? `<a href="${esc(p.url)}">${text(p.name)}</a>` : text(p.name)}</h${h + 1}><p>${text(p.text)}</p><p class="status">${title(p.status)}</p></li>`).join('')}</ul><p><a href="${esc(company.url)}">${text(company.link)}</a></p>${more}</div></section>`;
+const NAV = [['photographs', 'Photographs'], ['writing', 'Essays'], ['human-made', 'Human Made'], ['about', 'About']];
 // The home glyph, drawn as thin as the letters beside it.
 const HOUSE = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1.5 8.5 9 2l7.5 6.5M3.75 6.75V16h10.5V6.75"/></svg>';
 // Facts for search engines, the same ones the pages state in words.
@@ -201,7 +204,7 @@ ${facts ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'ht
 ${body(root)}
 </main>
 <footer class="foot">
-<p class="foot-links"><a rel="me" href="${site.linkedin}">LinkedIn</a><a rel="me" href="${site.instagram}">Instagram</a><a href="${site.riri}">RiRi.studio</a></p>
+<p class="foot-links"><a rel="me" href="${site.linkedin}">LinkedIn</a><a rel="me" href="${site.instagram}">Instagram</a><a href="${company.url}">Human Made Development</a></p>
 <p>${COPYRIGHT}</p>
 </footer>
 ${script ? `<script src="${root}${v(script)}"></script>\n` : ''}</body>
@@ -263,7 +266,7 @@ page('index.html', {
 </section>
 ${featured ? feature(root, featured) : ''}<section aria-labelledby="h-photos"><h2 id="h-photos" class="bar"><a href="photographs.html">Photographs</a></h2>${prints(root)}<p class="prints-more"><a href="photographs.html">All photographs</a></p></section>
 <section aria-labelledby="h-writing"><h2 id="h-writing" class="bar"><a href="writing.html">Essays and Prototypes</a></h2>${list(root, writing.filter((a) => a.home === 'true'), prototypes.filter((p) => p.home))}<p class="more"><a href="writing.html">All essays and prototypes</a></p></section>
-<section class="riri" aria-labelledby="h-riri"><h2 id="h-riri">RiRi</h2><div class="riri-text">${md(read('content/riri.md'))}<p><a href="${site.riri}">Visit RiRi.studio</a></p></div></section>`,
+${companySection(2)}`,
 });
 
 // What is in the camera bag, from content/equipment.json. It has its own view on the Photographs page.
@@ -312,10 +315,15 @@ for (const a of writing) {
   });
 }
 
-page('riri.html', {
-  title: 'RiRi', share: await shareImage('riri', 'RiRi', 'ivy-building'), current: 'riri', cls: 'is-black', description: 'RiRi is a directory where makers and small businesses say how much AI went into their work.',
-  body: (root) => `<section class="riri"><h1>RiRi</h1><div class="riri-text">${md(read('content/riri.md'))}<p><a href="${site.riri}">Visit RiRi.studio</a></p><p><a href="${root}writing/why-i-built-riri-with-ai.html">Read why I built it with AI</a></p></div></section>`,
+page('human-made.html', {
+  title: company.title, share: await shareImage('human-made', company.title, 'ivy-building'), current: 'human-made', cls: 'is-black', description: company.description,
+  body: (root) => companySection(1, `<p><a href="${root}writing/why-i-built-riri-with-ai.html">Read why I built RiRi with AI</a></p>`),
 });
+// This page used to be about RiRi alone, at riri.html. Old links lead here.
+fs.writeFileSync(`${OUT}/riri.html`, `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>${text(company.title)}</title><link rel="canonical" href="${address('human-made.html')}"><meta http-equiv="refresh" content="0; url=human-made.html"></head>
+<body><p><a href="human-made.html">${text(company.title)}</a></p></body></html>
+`);
 
 // The way from NYU to now. The bars above the posters are drawn to scale; the posters are all one size.
 const jobs = json('content/timeline.json');
