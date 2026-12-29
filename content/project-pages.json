@@ -17,5 +17,22 @@
     "photo": "montmartre",
     "link": "Visit film-collective.com",
     "description": "Film Collective, a project by Steven Abrahams, is a home for short films under 30 minutes: watch a premiere together, ask the filmmaker questions on video, then replay it."
+  },
+  "riri": {
+    "line": "RiRi stands for *real intelligence.*",
+    "text": [
+      "I made it for the small shop, the potter, the baker and the photographer who get buried on big marketplaces or were never on one.",
+      "Every business can say how AI is used in its work. Some use none. Some use a little. You decide what’s right for you.",
+      "RiRi doesn’t train AI on anyone’s work. I used AI to build the site, and the site says so."
+    ],
+    "film": "riri-street-fair",
+    "filmAlt": "A painted walk through a street fair of small stalls on a block of brick buildings, ending with an invitation to sign up at riri.studio",
+    "caption": "The street fair and its makers are imagined.",
+    "link": "Visit riri.studio",
+    "more": {
+      "link": "Read why I built it with AI",
+      "href": "writing/why-i-built-riri-with-ai.html"
+    },
+    "description": "RiRi, a project by Steven Abrahams, is a marketplace where makers and small businesses say how much AI went into their work."
   }
 }

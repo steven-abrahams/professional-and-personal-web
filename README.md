@@ -16,8 +16,7 @@ A small static site: bio, photographs, Human Made Development and writing. Plain
 | Pictures in an essay | Put the file in `content/writing/images/`, then add a line of its own where it belongs: `![What it shows](file.jpg "Optional caption")`. |
 | Bio | `content/about.md` and `content/timeline.json` |
 | Human Made Development | `content/human-made.json`: the introduction and the projects. A project without a `url` shows its name without a link. The section is on the home page and at `human-made.html`. A project's `page` names its own page on this site, and its name then links there. |
-| RiRi | `content/riri.md` holds the words of `riri.html`. Status and address come from `content/human-made.json`. |
-| madeWith and Film Collective | `content/project-pages.json` holds the words of `madewith.html` and `film-collective.html`. Status and address come from `content/human-made.json`. Film Collective's `photo` is one of the photographs on this site. The stock photographs in the Film Collective repository can't be added here, because this repository is public. |
+| RiRi, madeWith and Film Collective | `content/project-pages.json` holds the words of `riri.html`, `madewith.html` and `film-collective.html`. RiRi's `film` names an `.mp4` in `videos/` and the `.jpg` shown before it plays; asterisks in its `line` mark the words in violet. Status and address come from `content/human-made.json`. Film Collective's `photo` is one of the photographs on this site. The stock photographs in the Film Collective repository can't be added here, because this repository is public. |
 | Intro line and links | `content/site.json` |
 
 Photos are resized during the build, and location data is removed from the published copies. The originals in `photos/` keep theirs, so strip it before adding a photo if this repository is public.
