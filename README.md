@@ -1,6 +1,6 @@
 # Steven Abrahams: personal site
 
-A small static site: bio, photographs, RiRi and writing. Plain HTML and CSS, built by one script.
+A small static site: bio, photographs, Human Made Development and writing. Plain HTML and CSS, built by one script.
 
 ## Change the content
 
@@ -15,7 +15,7 @@ A small static site: bio, photographs, RiRi and writing. Plain HTML and CSS, bui
 | Writing | Add a Markdown file to `content/writing/`. Files with `draft: true` never reach the public site. `home: true` also lists the piece on the home page. `featured: true` puts the newest such piece right under the opening of the home page. `original:` adds a link to where the piece first appeared. `image:` names the photograph for its sharing image, without `.jpg`; leave it out and the portrait is used. `art:` names its small poster on the Essays page, drawn in `src/essay-art.js`; leave it out and a plain circle is used. `topic:` puts it under that name in the row at the top of the Essays page; a new name is added to the row, with an address such as `writing.html#work-and-people`. `related:` names the essays under Read next, by file name without `.md`, separated by commas; the first two published ones show, and any gap is filled from the same topic. |
 | Pictures in an essay | Put the file in `content/writing/images/`, then add a line of its own where it belongs: `![What it shows](file.jpg "Optional caption")`. |
 | Bio | `content/about.md` and `content/timeline.json` |
-| RiRi | `content/riri.md` |
+| Human Made Development | `content/human-made.json`: the introduction and the projects. A project without a `url` shows its name without a link. The section is on the home page and at `human-made.html`; the old `riri.html` leads there. |
 | Intro line and links | `content/site.json` |
 
 Photos are resized during the build, and location data is removed from the published copies. The originals in `photos/` keep theirs, so strip it before adding a photo if this repository is public.
