@@ -21,6 +21,14 @@ A small static site: bio, photographs, Human Made Development and writing. Plain
 
 Photos are resized during the build, and location data is removed from the published copies. The originals in `photos/` keep theirs, so strip it before adding a photo if this repository is public.
 
+## Upload photographs
+
+The unlinked `upload.html` page lets you add photos to a collection or remove existing still photos. On mobile, choose photos from the library or use the camera. It resizes images in your browser to at most 2,500 pixels on the long side, converts them to JPEG without metadata, then writes the JPEG files and `content/photos.json` together in a commit to `main`. The token is held in page memory only. Create a fine-grained personal access token limited to this repository with **Contents: read and write** and **Metadata: read**.
+
+The page is not protected by the site itself. Before opening it, configure Cloudflare Zero Trust **Access → Applications** with a self-hosted application for `www.stevenabrahams.com` and the exact path `/upload.html`. Add an Allow policy limited to your email address; Cloudflare will verify access with a one-time email code. Do not apply the application to the whole hostname. Verify that a signed-out browser cannot open `/upload.html` and that your email can.
+
+After adding or removing photos, run **Actions → Publish site → Run workflow** to update the public site. The uploader does not publish automatically.
+
 ## Copyright
 
 The notice is at the foot of every page and beside each photograph in the full-screen view. The build also writes it into the published copy of every picture: photographs, film stills, portraits, pictures in essays and sharing images, where photo apps and Google can read it. Its years run from `since` in `content/site.json` to the year of the build. Steven owns every picture here, so a picture by someone else needs an exception in `build.js` before it is added.

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Photograph uploader — Steven Abrahams</title>
+  <style>
+    :root { color-scheme: light; font-family: Helvetica, Arial, sans-serif; color: #17191c; background: #f1f3f5; }
+    * { box-sizing: border-box; }
+    body { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 5vw, 2.5rem); font-weight: 400; }
+    h2 { margin: 0 0 16px; font-size: 1.2rem; font-weight: 500; }
+    p { line-height: 1.5; }
+    .intro, .panel { padding: 20px; margin: 20px 0; background: #fff; border: 1px solid #d5d9de; }
+    .intro p { margin: 8px 0 0; }
+    label { display: block; margin: 14px 0 6px; font-weight: 600; }
+    input, select, button { font: inherit; }
+    input[type="password"], input[type="text"], select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #9da5ad; background: #fff; }
+    button { padding: 10px 14px; border: 1px solid #17191c; background: #17191c; color: #fff; cursor: pointer; }
+    button.secondary { background: #fff; color: #17191c; }
+    button.remove { padding: 7px 10px; background: #fff; border-color: #9c2525; color: #9c2525; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .drop-zone { margin-top: 16px; padding: 24px; border: 2px dashed #7b8792; text-align: center; }
+    .drop-zone.dragging { border-color: #1762a5; background: #eef6ff; }
+    .drop-zone p { margin: 0 0 12px; }
+    .file-pickers { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .file-input { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+    .file-input:focus-visible + .file-picker { outline: 3px solid #1762a5; outline-offset: 3px; }
+    .file-picker { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 10px 14px; border: 1px solid #17191c; background: #17191c; color: #fff; cursor: pointer; font-weight: 400; }
+    .file-picker.secondary { background: #fff; color: #17191c; }
+    .small { color: #525a62; font-size: .92rem; }
+    .status { min-height: 1.5em; margin: 14px 0 0; }
+    .status[data-kind="error"] { color: #9c2525; }
+    .status[data-kind="success"] { color: #166534; }
+    .queue, .gallery { display: grid; gap: 12px; margin-top: 16px; }
+    .photo { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px; border: 1px solid #d5d9de; }
+    .photo img { width: 96px; height: 96px; object-fit: cover; background: #ddd; }
+    .photo-fields { min-width: 0; }
+    .photo-fields label { margin-top: 0; }
+    .photo-fields label + input { margin-bottom: 10px; }
+    .gallery .photo { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+    .gallery .photo p { overflow-wrap: anywhere; margin: 0; }
+    [hidden] { display: none !important; }
+    @media (max-width: 520px) {
+      body { padding: 20px 12px 40px; }
+      .intro, .panel { padding: 16px; }
+      .drop-zone { padding: 18px 12px; }
+      .file-pickers { flex-direction: column; }
+      .file-picker { justify-content: center; width: 100%; }
+      .photo { grid-template-columns: 72px minmax(0, 1fr); gap: 10px; }
+      .photo img { width: 72px; height: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>Photograph uploader</h1>
+      <p>Changes are committed to the portfolio repository. Photos become public after the site is published.</p>
+      <p class="small">This page is not linked from the site. It is not protected by this page itself; Cloudflare Access must be configured first.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="connect-heading">
+      <h2 id="connect-heading">Connect to GitHub</h2>
+      <label for="token">Fine-grained personal access token</label>
+      <input id="token" type="password" autocomplete="off" spellcheck="false">
+      <p class="small">Limit it to <code>steven-abrahams/professional-and-personal-web</code> with Contents read and write. The token stays in this page's memory and is cleared when you disconnect or close the tab.</p>
+      <div class="actions">
+        <button id="connect" type="button">Connect</button>
+        <button id="disconnect" class="secondary" type="button" hidden>Disconnect</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="workspace" hidden>
+      <section class="panel" aria-labelledby="add-heading">
+        <h2 id="add-heading">Add photos</h2>
+        <label for="collection">Collection</label>
+        <select id="collection"></select>
+        <div id="drop-zone" class="drop-zone">
+          <p>Choose photos from your library or take one with your camera</p>
+          <div class="file-pickers">
+            <input id="files" class="file-input" type="file" accept="image/*" multiple>
+            <label class="file-picker" for="files">Choose photos</label>
+            <input id="camera-file" class="file-input" type="file" accept="image/*" capture="environment">
+            <label class="file-picker secondary" for="camera-file">Take a photo</label>
+          </div>
+          <p class="small">JPEG, PNG, WebP and other images your browser can open. They are resized to at most 2,500 pixels on the long side and saved as JPEG without metadata.</p>
+        </div>
+        <div id="queue" class="queue"></div>
+        <div class="actions">
+          <button id="add" type="button" disabled>Commit photos to main</button>
+          <button id="clear-queue" class="secondary" type="button" disabled>Clear selection</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="remove-heading">
+        <h2 id="remove-heading">Remove photos</h2>
+        <label for="remove-collection">Collection</label>
+        <select id="remove-collection"></select>
+        <div id="gallery" class="gallery"></div>
+      </section>
+    </section>
+  </main>
+  <script src="upload.js" defer></script>
+</body>
+</html>
