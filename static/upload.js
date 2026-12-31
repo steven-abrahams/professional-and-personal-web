@@ -130,7 +130,7 @@ function renderGallery() {
 }
 
 function stillPhotos(group) {
-  return group?.photos.filter((photo) => photo.file && safePhotoName(photo.file)) || [];
+  return group?.photos.filter((photo) => photo.file && safePhotoName(photo.file) && /\.(jpe?g|png|tiff?|webp)$/i.test(photo.file)) || [];
 }
 
 function fieldValue(photo, field) {
@@ -171,7 +171,8 @@ function renderCatalog() {
     const row = document.createElement('article');
     row.className = 'catalog-photo';
     const preview = document.createElement('img');
-    preview.src = `/photos/${encodeURIComponent(photo.file)}`;
+    const imageName = photo.file.replace(/\.[^.]+$/, '');
+    preview.src = `/img/${encodeURIComponent(imageName)}-320.jpg`;
     preview.alt = '';
     preview.loading = 'lazy';
     const fields = document.createElement('div');
