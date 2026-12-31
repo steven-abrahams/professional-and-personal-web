@@ -175,7 +175,7 @@ async function commit(request, session) {
     return json({ error: 'The upload is too large. Commit fewer or smaller photos at a time.' }, 413);
   }
   const body = JSON.parse(raw);
-  if (!body || typeof body.message !== 'string' || !Array.isArray(body.changes) || body.changes.length !== 2) {
+  if (!body || typeof body.message !== 'string' || !Array.isArray(body.changes) || body.changes.length < 1 || body.changes.length > 2) {
     return json({ error: 'The commit request has an invalid shape.' }, 400);
   }
   const paths = new Set();

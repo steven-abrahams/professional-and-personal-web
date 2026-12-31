@@ -52,6 +52,10 @@
     .page-head .status { flex: 1 0 100%; margin: 0; }
     .status[data-kind="error"] { color: #a32626; }
     .status[data-kind="success"] { color: #17623a; }
+    .view-tabs { display: flex; gap: 5px; width: fit-content; margin: 0 0 16px; padding: 5px; border: 1px solid #e0e4e8; border-radius: 11px; background: #eceff2; }
+    button.view-tab { min-height: 38px; padding: 0 15px; border-color: transparent; border-radius: 7px; background: transparent; color: #4a535d; font-size: .9rem; }
+    button.view-tab:hover { border-color: transparent; background: #e2e6ea; color: #17191c; }
+    button.view-tab[aria-pressed="true"], button.view-tab[aria-pressed="true"]:hover { border-color: #17191c; background: #17191c; color: #fff; }
     .upload-card, .manage { border: 1px solid #e0e4e8; border-radius: 18px; background: #fff; box-shadow: 0 12px 32px rgb(22 28 36 / 5%); }
     .upload-card { padding: clamp(20px, 4vw, 34px); }
     .upload-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
@@ -98,6 +102,15 @@
     .photo-fields input { margin-bottom: 2px; }
     .photo-fields input::placeholder { color: #7a838d; }
     .photo-fields button { min-height: 38px; margin-top: 12px; padding: 0 12px; font-size: .85rem; }
+    .catalog-editor { display: grid; gap: 12px; margin-top: 20px; }
+    .catalog-photo { display: grid; grid-template-columns: 152px minmax(0, 1fr); gap: 20px; align-items: start; padding: 16px; border: 1px solid #e0e4e8; border-radius: 12px; background: #fff; }
+    .catalog-photo > img { width: 152px; aspect-ratio: 1; border-radius: 8px; object-fit: cover; background: #edf0f2; }
+    .catalog-file { margin: 0 0 14px; color: #6a737d; font-size: .8rem; overflow-wrap: anywhere; }
+    .catalog-photo label { display: block; margin: 0 0 6px; color: #343a40; font-size: .84rem; font-weight: 650; }
+    .catalog-photo label:not(:first-child) { margin-top: 14px; }
+    .catalog-photo input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #cbd1d8; border-radius: 8px; background: #fff; color: #17191c; }
+    .catalog-photo input::placeholder { color: #7a838d; }
+    .catalog-empty { margin: 0; padding: 22px; border: 1px dashed #c5ccd4; border-radius: 10px; color: #626b75; text-align: center; }
     .upload-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
     .upload-actions .note { flex: 1 1 220px; margin: 0; color: #6a737d; font-size: .85rem; }
     .manage { margin-top: 16px; padding: 0 22px; box-shadow: none; }
@@ -120,10 +133,11 @@
     }
     @media (max-width: 460px) {
       body { padding: 22px 12px 38px; }
-      .photo { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 12px; }
+      .photo, .catalog-photo { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 12px; }
       .photo img { width: 76px; }
+      .catalog-photo > img { width: 76px; }
       .manage { padding: 0 16px; }
-      .upload-actions > button { width: 100%; }
+      .upload-actions > button { flex: 1 1 100%; }
       .upload-actions .note { flex-basis: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -136,8 +150,8 @@
     <header class="page-head">
       <div>
         <p class="eyebrow">Portfolio photo library</p>
-        <h1>Add a photo</h1>
-        <p class="lede">Drop one photo below, or choose it from your device. It will be committed to the gallery and published when the site is updated.</p>
+        <h1 id="page-title">Add a photo</h1>
+        <p id="page-lede" class="lede">Drop one photo below, or choose it from your device. It will be committed to the gallery and published when the site is updated.</p>
       </div>
       <div class="account">
         <button id="connect" type="button">Sign in with GitHub</button>
@@ -147,50 +161,75 @@
     </header>
 
     <section id="workspace" hidden>
-      <section class="upload-card" aria-labelledby="add-heading">
-        <div class="upload-heading">
-          <div>
-            <p class="eyebrow">New gallery photo</p>
-            <h2 id="add-heading">Choose a photo</h2>
-          </div>
-          <div class="collection-field">
-            <label class="field-label" for="collection">Add to collection</label>
-            <select id="collection"></select>
-          </div>
-        </div>
+      <nav class="view-tabs" aria-label="Uploader sections">
+        <button id="upload-tab" class="view-tab" type="button" aria-pressed="true">Upload</button>
+        <button id="catalog-tab" class="view-tab" type="button" aria-pressed="false">Edit Catalog</button>
+      </nav>
 
-        <div id="drop-zone" class="drop-zone" aria-describedby="drop-help">
-          <div class="drop-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4"/></svg>
+      <section id="upload-view" aria-labelledby="add-heading">
+        <section class="upload-card">
+          <div class="upload-heading">
+            <div>
+              <p class="eyebrow">New gallery photo</p>
+              <h2 id="add-heading">Choose a photo</h2>
+            </div>
+            <div class="collection-field">
+              <label class="field-label" for="collection">Add to collection</label>
+              <select id="collection"></select>
+            </div>
           </div>
-          <h3>Drag and drop your photo</h3>
-          <p class="drop-copy">or open a file from your device</p>
-          <div class="file-pickers">
-            <input id="files" class="file-input" type="file" accept="image/*">
-            <label class="file-picker" for="files">Choose a file</label>
-            <input id="camera-file" class="file-input" type="file" accept="image/*" capture="environment">
-            <label class="file-picker secondary" for="camera-file">Use camera</label>
-          </div>
-          <p id="drop-help" class="helper">JPEG, PNG, WebP and other images your browser can open. Images are resized and saved without metadata. One photo per commit, up to 3 MB.</p>
-        </div>
 
-        <div id="queue" class="queue"></div>
-        <div class="upload-actions">
-          <button id="add" type="button" disabled>Commit photo to main</button>
-          <button id="clear-queue" class="secondary" type="button" disabled>Clear selection</button>
-          <p class="note">The photo becomes public after the site is published.</p>
+          <div id="drop-zone" class="drop-zone" aria-describedby="drop-help">
+            <div class="drop-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4"/></svg>
+            </div>
+            <h3>Drag and drop your photo</h3>
+            <p class="drop-copy">or open a file from your device</p>
+            <div class="file-pickers">
+              <input id="files" class="file-input" type="file" accept="image/*">
+              <label class="file-picker" for="files">Choose a file</label>
+              <input id="camera-file" class="file-input" type="file" accept="image/*" capture="environment">
+              <label class="file-picker secondary" for="camera-file">Use camera</label>
+            </div>
+            <p id="drop-help" class="helper">JPEG, PNG, WebP and other images your browser can open. Images are resized and saved without metadata. One photo per commit, up to 3 MB.</p>
+          </div>
+          <div id="queue" class="queue"></div>
+          <div class="upload-actions">
+            <button id="add" type="button" disabled>Commit photo to main</button>
+            <button id="clear-queue" class="secondary" type="button" disabled>Clear selection</button>
+            <p class="note">The photo becomes public after the site is published.</p>
+          </div>
         </div>
       </section>
 
-      <details class="manage">
-        <summary>Manage existing photos</summary>
-        <div class="manage-content">
-          <p>Remove a photo from its collection and the repository.</p>
-          <label class="field-label" for="remove-collection">Collection</label>
-          <select id="remove-collection"></select>
-          <div id="gallery" class="gallery"></div>
+      <section id="catalog-view" class="upload-card" aria-labelledby="catalog-heading" hidden>
+        <div class="upload-heading">
+          <div>
+            <p class="eyebrow">Existing photos</p>
+            <h2 id="catalog-heading">Photo details</h2>
+            <p class="lede">Change a photo's display title and accessibility description. The file name stays the same.</p>
+          </div>
+          <div class="collection-field">
+            <label class="field-label" for="edit-collection">Collection</label>
+            <select id="edit-collection"></select>
+          </div>
         </div>
-      </details>
+        <div id="catalog-editor" class="catalog-editor"></div>
+        <div class="upload-actions">
+          <button id="save-catalog" type="button" disabled>Save catalog changes</button>
+          <button id="discard-catalog" class="secondary" type="button" disabled>Discard changes</button>
+          <p class="note">Changes are committed to main and appear publicly after the site is published.</p>
+        </div>
+        <details class="manage">
+          <summary>Remove existing photos</summary>
+          <div class="manage-content">
+            <p>Removing a photo deletes it from the gallery and repository.</p>
+            <label class="field-label" for="remove-collection">Collection</label>
+            <select id="remove-collection"></select>
+            <div id="gallery" class="gallery"></div>
+          </div>
+        </details>
+      </section>
     </section>
   </main>
   <script src="upload.js" defer></script>
