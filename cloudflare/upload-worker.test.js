@@ -49,12 +49,15 @@ test('starts a GitHub OAuth authorization without exposing credentials', async (
 test('finishes OAuth only for the expected account and creates a server session', async (t) => {
   const originalFetch = globalThis.fetch;
   t.after(() => { globalThis.fetch = originalFetch; });
-  globalThis.fetch = async (input) => {
+  globalThis.fetch = async (input, init = {}) => {
     const url = String(input);
     if (url.includes('/login/oauth/access_token')) {
-      return Response.json({ access_token: 'oauth-access-grant', scope: 'public_repo' });
+      return Response.json({ access_token: 'oauth-access-grant', scope: 'repo, public_repo' });
     }
-    if (url === 'https://api.github.com/user') return Response.json({ login: 'steven-abrahams' });
+    if (url === 'https://api.github.com/user') {
+      assert.equal(init.headers['User-Agent'], 'portfolio-uploader');
+      return Response.json({ login: 'steven-abrahams' });
+    }
     if (url === 'https://api.github.com/repos/steven-abrahams/professional-and-personal-web') {
       return Response.json({ permissions: { push: true } });
     }
