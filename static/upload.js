@@ -13,6 +13,7 @@ const workspace = $('#workspace');
 const collectionSelect = $('#collection');
 const removeCollectionSelect = $('#remove-collection');
 const fileInput = $('#files');
+const cameraInput = $('#camera-file');
 const queueNode = $('#queue');
 const galleryNode = $('#gallery');
 const addButton = $('#add');
@@ -167,26 +168,65 @@ function slug(value) {
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70) || 'photo';
 }
 
-function imageBlob(file) {
-  return createImageBitmap(file).then((bitmap) => {
-    const scale = Math.min(1, 2500 / Math.max(bitmap.width, bitmap.height));
+async function decodeImage(file) {
+  if (typeof createImageBitmap === 'function') {
+    try {
+      const bitmap = await createImageBitmap(file);
+      return {
+        width: bitmap.width,
+        height: bitmap.height,
+        draw: (context, width, height) => context.drawImage(bitmap, 0, 0, width, height),
+        close: () => bitmap.close(),
+      };
+    } catch {
+      // Some mobile browsers decode formats through Image but not createImageBitmap.
+    }
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = () => reject(new Error(`${file.name}: this browser could not open the image. Try exporting it as JPEG.`));
+      image.src = url;
+    });
+    return {
+      width: image.naturalWidth,
+      height: image.naturalHeight,
+      draw: (context, width, height) => context.drawImage(image, 0, 0, width, height),
+      close: () => URL.revokeObjectURL(url),
+    };
+  } catch (error) {
+    URL.revokeObjectURL(url);
+    throw error;
+  }
+}
+
+async function imageBlob(file) {
+  const image = await decodeImage(file);
+  try {
+    const scale = Math.min(1, 2500 / Math.max(image.width, image.height));
     const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    canvas.width = Math.max(1, Math.round(image.width * scale));
+    canvas.height = Math.max(1, Math.round(image.height * scale));
     const context = canvas.getContext('2d', { alpha: false });
-    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    bitmap.close();
-    return new Promise((resolve, reject) => {
+    if (!context) throw new Error(`Could not prepare ${file.name} for conversion.`);
+    image.draw(context, canvas.width, canvas.height);
+    return await new Promise((resolve, reject) => {
       canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error(`Could not convert ${file.name} to JPEG.`)), 'image/jpeg', 0.9);
     });
-  });
+  } finally {
+    image.close();
+  }
 }
 
 function addFiles(files) {
   const accepted = [];
   for (const file of files) {
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-      showStatus(`${file.name}: choose a JPEG, PNG or WebP image.`, 'error');
+    const supportedType = /^image\/(avif|bmp|gif|heic|heif|jpe?g|png|tiff?|webp)$/i.test(file.type);
+    const supportedName = /\.(avif|bmp|gif|heic|heif|jpe?g|png|tiff?|webp)$/i.test(file.name);
+    if (!supportedType && !supportedName) {
+      showStatus(`${file.name}: choose an image file your browser can open.`, 'error');
     } else if (file.size > MAX_FILE_BYTES) {
       showStatus(`${file.name}: the source image is larger than 25 MB.`, 'error');
     } else {
@@ -387,6 +427,10 @@ $('#clear-queue').addEventListener('click', () => {
 fileInput.addEventListener('change', () => {
   addFiles(fileInput.files);
   fileInput.value = '';
+});
+cameraInput.addEventListener('change', () => {
+  addFiles(cameraInput.files);
+  cameraInput.value = '';
 });
 removeCollectionSelect.addEventListener('change', renderGallery);
 dropZone.addEventListener('dragover', (event) => {

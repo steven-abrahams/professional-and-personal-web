@@ -23,7 +23,7 @@ Photos are resized during the build, and location data is removed from the publi
 
 ## Upload photographs
 
-The unlinked `upload.html` page lets you add photos to a collection or remove existing still photos. It resizes images in your browser to at most 2,500 pixels on the long side, converts them to JPEG without metadata, then writes the JPEG files and `content/photos.json` together in a commit to `main`. The token is held in page memory only. Create a fine-grained personal access token limited to this repository with **Contents: read and write** and **Metadata: read**.
+The unlinked `upload.html` page lets you add photos to a collection or remove existing still photos. On mobile, choose photos from the library or use the camera. It resizes images in your browser to at most 2,500 pixels on the long side, converts them to JPEG without metadata, then writes the JPEG files and `content/photos.json` together in a commit to `main`. The token is held in page memory only. Create a fine-grained personal access token limited to this repository with **Contents: read and write** and **Metadata: read**.
 
 The page is not protected by the site itself. Before opening it, configure Cloudflare Zero Trust **Access → Applications** with a self-hosted application for `www.stevenabrahams.com` and the exact path `/upload.html`. Add an Allow policy limited to your email address; Cloudflare will verify access with a one-time email code. Do not apply the application to the whole hostname. Verify that a signed-out browser cannot open `/upload.html` and that your email can.
 
