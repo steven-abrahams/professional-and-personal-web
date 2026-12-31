@@ -23,7 +23,7 @@
     h1 { margin: 0; font-size: clamp(2.4rem, 7vw, 4.2rem); font-weight: 550; letter-spacing: -.065em; line-height: 1.02; }
     .lede { max-width: 620px; margin: 16px 0 0; color: #555e68; font-size: 1.05rem; line-height: 1.55; }
     .account { display: flex; flex: 0 0 auto; align-items: center; gap: 10px; padding-top: 20px; }
-    button, .file-picker {
+    button, .file-picker, .action-link {
       display: inline-flex;
       min-height: 46px;
       align-items: center;
@@ -39,9 +39,9 @@
       text-decoration: none;
       transition: background .15s ease, border-color .15s ease, transform .15s ease;
     }
-    button:hover, .file-picker:hover { background: #34383e; border-color: #34383e; }
-    button:active, .file-picker:active { transform: translateY(1px); }
-    button:focus-visible, .file-picker:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible {
+    button:hover, .file-picker:hover, .action-link:hover { background: #34383e; border-color: #34383e; }
+    button:active, .file-picker:active, .action-link:active { transform: translateY(1px); }
+    button:focus-visible, .file-picker:focus-visible, .action-link:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible {
       outline: 3px solid #78a9ff;
       outline-offset: 3px;
     }
@@ -154,7 +154,7 @@
         <p id="page-lede" class="lede">Drop one photo below, or choose it from your device. It will be committed to the gallery and published when the site is updated.</p>
       </div>
       <div class="account">
-        <button id="connect" type="button">Sign in with GitHub</button>
+        <a id="connect" class="action-link" href="/upload-api/login">Sign in with GitHub</a>
         <button id="disconnect" class="secondary" type="button" hidden>Disconnect</button>
       </div>
       <p id="status" class="status" role="status" aria-live="polite"></p>

@@ -546,10 +546,6 @@ async function removePhoto(originalGroup, originalPhoto) {
   }
 }
 
-async function connect() {
-  window.location.assign('/upload-api/login');
-}
-
 async function disconnect() {
   if (catalogHasChanges()) {
     showStatus('Save or discard catalog changes before disconnecting.', 'error');
@@ -584,7 +580,6 @@ async function loadSession() {
   }
 }
 
-$('#connect').addEventListener('click', connect);
 $('#disconnect').addEventListener('click', disconnect);
 $('#add').addEventListener('click', addPhotos);
 uploadTab.addEventListener('click', () => showView('upload'));
