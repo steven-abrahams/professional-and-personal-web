@@ -5,15 +5,25 @@ const $ = (selector) => document.querySelector(selector);
 const status = $('#status');
 const workspace = $('#workspace');
 const collectionSelect = $('#collection');
+const editCollectionSelect = $('#edit-collection');
 const removeCollectionSelect = $('#remove-collection');
 const fileInput = $('#files');
 const cameraInput = $('#camera-file');
 const queueNode = $('#queue');
+const catalogEditorNode = $('#catalog-editor');
 const galleryNode = $('#gallery');
 const addButton = $('#add');
 const clearButton = $('#clear-queue');
+const saveCatalogButton = $('#save-catalog');
+const discardCatalogButton = $('#discard-catalog');
 const dropZone = $('#drop-zone');
+const uploadView = $('#upload-view');
+const catalogView = $('#catalog-view');
+const uploadTab = $('#upload-tab');
+const catalogTab = $('#catalog-tab');
 let manifest = [];
+let catalogBase = [];
+let catalogDraft = [];
 let queued = [];
 
 function showStatus(message, kind = '') {
@@ -50,13 +60,25 @@ function keyFor(group) {
   return group.id || group.title;
 }
 
+function copyManifest(groups) {
+  return JSON.parse(JSON.stringify(groups));
+}
+
+function resetCatalogDraft(groups) {
+  catalogBase = copyManifest(groups);
+  catalogDraft = copyManifest(groups);
+  updateCatalogActions();
+}
+
 function populateCollections() {
   const previous = collectionSelect.value;
+  const previousEdit = editCollectionSelect.value;
+  const previousRemove = removeCollectionSelect.value;
   const options = manifest.map((group, index) => {
     const key = String(keyFor(group));
     return { key, label: `${group.title} (${group.photos.length})`, index };
   });
-  for (const select of [collectionSelect, removeCollectionSelect]) {
+  for (const select of [collectionSelect, editCollectionSelect, removeCollectionSelect]) {
     select.replaceChildren(...options.map(({ key, label }) => {
       const option = document.createElement('option');
       option.value = key;
@@ -65,7 +87,11 @@ function populateCollections() {
     }));
   }
   if (options.some((option) => option.key === previous)) collectionSelect.value = previous;
+  if (options.some((option) => option.key === previousEdit)) editCollectionSelect.value = previousEdit;
+  if (options.some((option) => option.key === previousRemove)) removeCollectionSelect.value = previousRemove;
+  resetCatalogDraft(manifest);
   renderGallery();
+  renderCatalog();
 }
 
 function selectedGroup(groups, key) {
@@ -101,6 +127,173 @@ function renderGallery() {
     row.append(label, button);
     galleryNode.append(row);
   }
+}
+
+function stillPhotos(group) {
+  return group?.photos.filter((photo) => photo.file && safePhotoName(photo.file) && /\.(jpe?g|png|tiff?|webp)$/i.test(photo.file)) || [];
+}
+
+function fieldValue(photo, field) {
+  return typeof photo?.[field] === 'string' ? photo[field] : '';
+}
+
+function catalogHasChanges() {
+  for (const baseGroup of catalogBase) {
+    const draftGroup = selectedGroup(catalogDraft, String(keyFor(baseGroup)));
+    if (!draftGroup) return true;
+    for (const basePhoto of stillPhotos(baseGroup)) {
+      const draftPhoto = draftGroup.photos.find((photo) => photo.file === basePhoto.file);
+      if (!draftPhoto || !sameMetadata(basePhoto, draftPhoto)) return true;
+    }
+  }
+  return false;
+}
+
+function updateCatalogActions() {
+  const changed = catalogHasChanges();
+  saveCatalogButton.disabled = !changed;
+  discardCatalogButton.disabled = !changed;
+}
+
+function renderCatalog() {
+  catalogEditorNode.replaceChildren();
+  const group = selectedGroup(catalogDraft, editCollectionSelect.value);
+  const photos = stillPhotos(group);
+  if (!photos.length) {
+    const empty = document.createElement('p');
+    empty.className = 'catalog-empty';
+    empty.textContent = 'No still photos in this collection.';
+    catalogEditorNode.append(empty);
+    updateCatalogActions();
+    return;
+  }
+  for (const [index, photo] of photos.entries()) {
+    const row = document.createElement('article');
+    row.className = 'catalog-photo';
+    const preview = document.createElement('img');
+    const imageName = photo.file.replace(/\.[^.]+$/, '');
+    preview.src = `/img/${encodeURIComponent(imageName)}-320.jpg`;
+    preview.alt = '';
+    preview.loading = 'lazy';
+    const fields = document.createElement('div');
+    const filename = document.createElement('p');
+    filename.className = 'catalog-file';
+    filename.textContent = `File: ${photo.file}`;
+    const titleLabel = document.createElement('label');
+    titleLabel.htmlFor = `catalog-title-${index}`;
+    titleLabel.textContent = 'Display title / caption';
+    const titleInput = document.createElement('input');
+    titleInput.id = titleLabel.htmlFor;
+    titleInput.type = 'text';
+    titleInput.value = fieldValue(photo, 'title');
+    titleInput.maxLength = 100;
+    titleInput.placeholder = 'Optional display title';
+    titleInput.addEventListener('input', () => {
+      photo.title = titleInput.value;
+      updateCatalogActions();
+    });
+    const altLabel = document.createElement('label');
+    altLabel.htmlFor = `catalog-alt-${index}`;
+    altLabel.textContent = 'Alt text';
+    const altInput = document.createElement('input');
+    altInput.id = altLabel.htmlFor;
+    altInput.type = 'text';
+    altInput.value = fieldValue(photo, 'alt');
+    altInput.maxLength = 300;
+    altInput.required = true;
+    altInput.placeholder = 'Describe what is visible in the photo';
+    altInput.addEventListener('input', () => {
+      photo.alt = altInput.value;
+      updateCatalogActions();
+    });
+    fields.append(filename, titleLabel, titleInput, altLabel, altInput);
+    row.append(preview, fields);
+    catalogEditorNode.append(row);
+  }
+  updateCatalogActions();
+}
+
+function sameMetadata(left, right) {
+  return fieldValue(left, 'title') === fieldValue(right, 'title')
+    && fieldValue(left, 'alt') === fieldValue(right, 'alt');
+}
+
+function setMetadata(photo, field, value) {
+  const trimmed = value.trim();
+  if (trimmed) photo[field] = trimmed;
+  else delete photo[field];
+}
+
+async function saveCatalog() {
+  if (!catalogHasChanges()) return;
+  saveCatalogButton.disabled = true;
+  discardCatalogButton.disabled = true;
+  setViewTabsDisabled(true);
+  catalogEditorNode.querySelectorAll('input').forEach((input) => { input.disabled = true; });
+  showStatus('Checking the latest catalog…');
+  try {
+    const latestManifest = await readManifest();
+    let updated = false;
+    for (const baseGroup of catalogBase) {
+      const baseGroupKey = String(keyFor(baseGroup));
+      const draftGroup = selectedGroup(catalogDraft, baseGroupKey);
+      const latestGroup = selectedGroup(latestManifest, baseGroupKey);
+      if (!draftGroup || !latestGroup) throw new Error('A collection changed on GitHub. Refresh the page and try again.');
+      for (const basePhoto of stillPhotos(baseGroup)) {
+        const draftPhoto = draftGroup.photos.find((photo) => photo.file === basePhoto.file);
+        if (!draftPhoto) throw new Error('A photo changed in the editor. Refresh the page and try again.');
+        if (sameMetadata(basePhoto, draftPhoto)) continue;
+        const latestPhoto = latestGroup.photos.find((photo) => photo.file === basePhoto.file);
+        if (!latestPhoto) throw new Error(`"${basePhoto.file}" changed on GitHub. Refresh the page and try again.`);
+        if (!sameMetadata(basePhoto, latestPhoto)) {
+          throw new Error(`The catalog details for "${basePhoto.file}" changed on GitHub. Refresh the page before saving.`);
+        }
+        const title = fieldValue(draftPhoto, 'title');
+        const alt = fieldValue(draftPhoto, 'alt');
+        if (title.trim().length > 100 || !alt.trim() || alt.trim().length > 300) {
+          throw new Error(`"${basePhoto.file}" needs a valid title (up to 100 characters) and alt text (1–300 characters).`);
+        }
+        setMetadata(latestPhoto, 'title', title);
+        setMetadata(latestPhoto, 'alt', alt);
+        updated = true;
+      }
+    }
+    if (!updated) return;
+    showStatus('Committing catalog changes…');
+    await commitTree([
+      { path: 'content/photos.json', content: `${JSON.stringify(latestManifest, null, 2)}\n`, encoding: 'utf-8' },
+    ], 'Update portfolio photo details');
+    manifest = latestManifest;
+    populateCollections();
+    showStatus('Catalog changes committed to main. The site will republish automatically; it may take a few minutes to update.', 'success');
+  } catch (error) {
+    showStatus(error.message, 'error');
+    renderCatalog();
+  } finally {
+    setViewTabsDisabled(false);
+  }
+}
+
+function discardCatalog() {
+  catalogDraft = copyManifest(catalogBase);
+  renderCatalog();
+}
+
+function showView(view) {
+  const showCatalog = view === 'catalog';
+  uploadView.hidden = showCatalog;
+  catalogView.hidden = !showCatalog;
+  uploadTab.setAttribute('aria-pressed', String(!showCatalog));
+  catalogTab.setAttribute('aria-pressed', String(showCatalog));
+  $('#page-title').textContent = showCatalog ? 'Edit Catalog' : 'Add a photo';
+  $('#page-lede').textContent = showCatalog
+    ? 'Update the display details for photos already in your portfolio.'
+    : 'Drop one photo below, or choose it from your device. It will be committed to the gallery and published when the site is updated.';
+}
+
+function setViewTabsDisabled(disabled) {
+  uploadTab.disabled = disabled;
+  catalogTab.disabled = disabled;
 }
 
 function renderQueue() {
@@ -262,6 +455,10 @@ function collectionAt(groups, key, previousTitle) {
 
 async function addPhotos() {
   if (!queued.length) return;
+  if (catalogHasChanges()) {
+    showStatus('Save or discard catalog changes before uploading a photo.', 'error');
+    return;
+  }
   const key = collectionSelect.value;
   const previousTitle = selectedGroup(manifest, key)?.title;
   if (queued.some((item) => !item.title.trim() || !item.alt.trim())) {
@@ -269,6 +466,7 @@ async function addPhotos() {
     return;
   }
   addButton.disabled = true;
+  setViewTabsDisabled(true);
   showStatus('Preparing JPEGs and checking the latest gallery…');
   try {
     const latestManifest = await readManifest();
@@ -304,14 +502,20 @@ async function addPhotos() {
     manifest = latestManifest;
     populateCollections();
     renderQueue();
-    showStatus('Committed to main. Run Actions → Publish site → Run workflow to make the photos public.', 'success');
+    showStatus('Committed to main. The site will republish automatically; it may take a few minutes to update.', 'success');
   } catch (error) {
     showStatus(error.message, 'error');
     addButton.disabled = queued.length === 0;
+  } finally {
+    setViewTabsDisabled(false);
   }
 }
 
 async function removePhoto(originalGroup, originalPhoto) {
+  if (catalogHasChanges()) {
+    showStatus('Save or discard catalog changes before removing a photo.', 'error');
+    return;
+  }
   const groupKey = String(keyFor(originalGroup));
   const filename = originalPhoto.file;
   if (!safePhotoName(filename)) {
@@ -319,6 +523,7 @@ async function removePhoto(originalGroup, originalPhoto) {
     return;
   }
   if (!window.confirm(`Remove "${originalPhoto.title || filename}" from the gallery and delete its file from the repository?`)) return;
+  setViewTabsDisabled(true);
   showStatus('Checking the latest gallery…');
   try {
     const latestManifest = await readManifest();
@@ -334,17 +539,19 @@ async function removePhoto(originalGroup, originalPhoto) {
     populateCollections();
     removeCollectionSelect.value = groupKey;
     renderGallery();
-    showStatus('Removed from main. Run Actions → Publish site → Run workflow to update the public site.', 'success');
+    showStatus('Removed from main. The site will republish automatically; it may take a few minutes to update.', 'success');
   } catch (error) {
     showStatus(error.message, 'error');
+  } finally {
+    setViewTabsDisabled(false);
   }
 }
 
-async function connect() {
-  window.location.assign('/upload-api/login');
-}
-
 async function disconnect() {
+  if (catalogHasChanges()) {
+    showStatus('Save or discard catalog changes before disconnecting.', 'error');
+    return;
+  }
   try {
     await apiRequest('/logout', { method: 'POST' });
   } catch (error) {
@@ -374,9 +581,13 @@ async function loadSession() {
   }
 }
 
-$('#connect').addEventListener('click', connect);
 $('#disconnect').addEventListener('click', disconnect);
 $('#add').addEventListener('click', addPhotos);
+uploadTab.addEventListener('click', () => showView('upload'));
+catalogTab.addEventListener('click', () => showView('catalog'));
+editCollectionSelect.addEventListener('change', renderCatalog);
+saveCatalogButton.addEventListener('click', saveCatalog);
+discardCatalogButton.addEventListener('click', discardCatalog);
 $('#clear-queue').addEventListener('click', () => {
   for (const item of queued) URL.revokeObjectURL(item.preview);
   queued = [];

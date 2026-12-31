@@ -31,6 +31,10 @@ fs.copyFileSync('src/timeline.js', `${OUT}/timeline.js`);
 fs.copyFileSync('src/film.js', `${OUT}/film.js`);
 // The address of the styles and script changes with their content, so browsers never mix old and new.
 const v = (f) => DRAFTS ? f : `${f}?v=${createHash('sha256').update(fs.readFileSync(`src/${f}`)).digest('hex').slice(0, 8)}`;
+const uploadScriptVersion = createHash('sha256').update(fs.readFileSync('static/upload.js')).digest('hex').slice(0, 8);
+const uploaderHtmlPath = `${OUT}/upload.html`;
+const uploaderScript = DRAFTS ? 'upload.js' : `upload.js?v=${uploadScriptVersion}`;
+fs.writeFileSync(uploaderHtmlPath, read(uploaderHtmlPath).replace('src="upload.js"', `src="${uploaderScript}"`));
 fs.mkdirSync(`${OUT}/img`, { recursive: true });
 
 // ---- Copyright. The years run from the site's first to the year of the build. ----

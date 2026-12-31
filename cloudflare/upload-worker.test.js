@@ -49,12 +49,15 @@ test('starts a GitHub OAuth authorization without exposing credentials', async (
 test('finishes OAuth only for the expected account and creates a server session', async (t) => {
   const originalFetch = globalThis.fetch;
   t.after(() => { globalThis.fetch = originalFetch; });
-  globalThis.fetch = async (input) => {
+  globalThis.fetch = async (input, init = {}) => {
     const url = String(input);
     if (url.includes('/login/oauth/access_token')) {
-      return Response.json({ access_token: 'oauth-access-grant', scope: 'public_repo' });
+      return Response.json({ access_token: 'oauth-access-grant', scope: 'repo, public_repo' });
     }
-    if (url === 'https://api.github.com/user') return Response.json({ login: 'steven-abrahams' });
+    if (url === 'https://api.github.com/user') {
+      assert.equal(init.headers['User-Agent'], 'portfolio-uploader');
+      return Response.json({ login: 'steven-abrahams' });
+    }
     if (url === 'https://api.github.com/repos/steven-abrahams/professional-and-personal-web') {
       return Response.json({ permissions: { push: true } });
     }
@@ -142,4 +145,38 @@ test('commits only gallery files and the manifest through the GitHub tree API', 
   assert.equal((await response.json()).commit, 'next-commit');
   assert.equal(requests.filter(({ url }) => url.endsWith('/git/blobs')).length, 2);
   assert.equal(requests.at(-1).init.method, 'PATCH');
+});
+
+test('commits catalog-only metadata changes through the GitHub tree API', async (t) => {
+  const originalFetch = globalThis.fetch;
+  t.after(() => { globalThis.fetch = originalFetch; });
+  const requests = [];
+  globalThis.fetch = async (input, init = {}) => {
+    const url = String(input);
+    requests.push({ url, init });
+    if (url.endsWith('/git/ref/heads/main')) return Response.json({ object: { sha: 'parent' } });
+    if (url.endsWith('/git/commits/parent')) return Response.json({ tree: { sha: 'base-tree' } });
+    if (url.endsWith('/git/trees/base-tree?recursive=1')) return Response.json({ tree: [] });
+    if (url.endsWith('/git/blobs')) return Response.json({ sha: 'manifest-blob' });
+    if (url.endsWith('/git/trees')) return Response.json({ sha: 'next-tree' });
+    if (url.endsWith('/git/commits')) return Response.json({ sha: 'next-commit' });
+    if (url.endsWith('/git/refs/heads/main')) return Response.json({ ref: 'refs/heads/main' });
+    throw new Error(`Unexpected request: ${url}`);
+  };
+  const id = 'e'.repeat(64);
+  const env = { UPLOADER_SESSIONS: sessions({ [`session:${id}`]: JSON.stringify({ token: 'grant', login: 'steven-abrahams' }) }) };
+  const manifest = btoa(JSON.stringify([{ title: 'Favorites', photos: [{ file: 'existing-photo.jpg', title: 'New caption', alt: 'Photo' }] }]));
+  const response = await worker.fetch(new Request(`https://${HOST}/upload-api/commit`, {
+    method: 'POST',
+    headers: { Cookie: `upload_session=${id}`, Origin: `https://${HOST}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      message: 'Update portfolio photo details',
+      changes: [{ path: 'content/photos.json', content: manifest }],
+    }),
+  }), env);
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).commit, 'next-commit');
+  assert.equal(requests.filter(({ url }) => url.endsWith('/git/blobs')).length, 1);
+  const treeRequest = requests.find(({ url }) => url.endsWith('/git/trees'));
+  assert.deepEqual(JSON.parse(treeRequest.init.body).tree.map(({ path }) => path), ['content/photos.json']);
 });

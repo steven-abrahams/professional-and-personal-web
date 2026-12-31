@@ -36,6 +36,7 @@ function githubHeaders(token, content = false) {
   return {
     Accept: 'application/vnd.github+json',
     Authorization: `Bearer ${token}`,
+    'User-Agent': 'portfolio-uploader',
     'X-GitHub-Api-Version': '2022-11-28',
     ...(content ? { 'Content-Type': 'application/json' } : {}),
   };
@@ -104,7 +105,16 @@ async function finishLogin(request, env, url) {
     }),
     cache: 'no-store',
   }).then((response) => response.json());
-  if (!tokenResult.access_token || !tokenResult.scope?.split(',').includes('public_repo')) {
+  if (!tokenResult.access_token) {
+    console.error('GitHub OAuth token exchange failed:', tokenResult.error || 'missing access token', tokenResult.error_description || '');
+    return new Response('GitHub did not issue an access token. Check the OAuth app credentials and try again.', {
+      status: 502,
+      headers: { 'Set-Cookie': clearState, 'Cache-Control': 'no-store' },
+    });
+  }
+  const scopes = new Set((tokenResult.scope || '').split(/[,\s]+/).filter(Boolean));
+  if (!scopes.has('public_repo')) {
+    console.error('GitHub OAuth token is missing public_repo scope. Granted scopes:', tokenResult.scope || '(none)');
     return new Response('GitHub did not grant the required repository access. Return to the uploader and try again.', {
       status: 403,
       headers: { 'Set-Cookie': clearState, 'Cache-Control': 'no-store' },
@@ -165,7 +175,7 @@ async function commit(request, session) {
     return json({ error: 'The upload is too large. Commit fewer or smaller photos at a time.' }, 413);
   }
   const body = JSON.parse(raw);
-  if (!body || typeof body.message !== 'string' || !Array.isArray(body.changes) || body.changes.length !== 2) {
+  if (!body || typeof body.message !== 'string' || !Array.isArray(body.changes) || body.changes.length < 1 || body.changes.length > 2) {
     return json({ error: 'The commit request has an invalid shape.' }, 400);
   }
   const paths = new Set();
@@ -246,7 +256,8 @@ export default {
     if (request.method === 'GET' && url.pathname === '/upload-api/callback') {
       try {
         return await finishLogin(request, env, url);
-      } catch {
+      } catch (error) {
+        console.error('GitHub OAuth callback failed:', error instanceof Error ? error.message : 'unknown error');
         return new Response('GitHub sign-in failed. Return to the uploader and try again.', {
           status: 502,
           headers: { 'Set-Cookie': clearCookie('upload_oauth_state', '/upload-api/callback'), 'Cache-Control': 'no-store' },

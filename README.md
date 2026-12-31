@@ -23,7 +23,7 @@ Photos are resized during the build, and location data is removed from the publi
 
 ## Upload photographs
 
-The unlinked `upload.html` page lets you add photos to a collection or remove existing still photos. On mobile, choose photos from the library or use the camera. It resizes images in your browser to at most 2,500 pixels on the long side, converts them to metadata-free JPEGs up to 3 MB, then sends one photo and `content/photos.json` to a Cloudflare Worker for one commit to `main`. You sign in to GitHub without handling a token; the Worker stores the OAuth grant in Cloudflare KV for up to eight hours. The Worker accepts only the `steven-abrahams` GitHub account and only commits gallery files and `content/photos.json`.
+The unlinked `upload.html` page has separate **Upload** and **Edit Catalog** views. Upload lets you add photos to a collection by choosing a file, dragging it onto the page, or using the camera on mobile. Edit Catalog lets you change a still photo's display title and alt text without renaming its JPEG; it also lets you remove existing still photos. Uploads are resized in your browser to at most 2,500 pixels on the long side and converted to metadata-free JPEGs up to 3 MB. A photo upload or removal commits the photo file and `content/photos.json` together; catalog-only edits commit just `content/photos.json`. You sign in to GitHub without handling a token; the Worker stores the OAuth grant in Cloudflare KV for up to eight hours. The Worker accepts only the `steven-abrahams` GitHub account and only commits gallery files and `content/photos.json`.
 
 ### One-time uploader authentication setup
 
@@ -49,7 +49,7 @@ The OAuth `public_repo` permission allows writes to all public repositories the 
 
 The static site does not provide authentication. Protect both `www.stevenabrahams.com/upload.html` and `www.stevenabrahams.com/upload-api/*` with the same email-only Cloudflare Access Allow policy; do not apply the app to the whole hostname. Verify that a signed-out browser cannot open either path and that your email can.
 
-After adding or removing photos, run **Actions → Publish site → Run workflow** to update the public site. The uploader does not publish automatically.
+Every push to `main` automatically triggers the **Publish site** workflow. Photos added, edited, or removed in the uploader appear after that workflow finishes, usually within a few minutes. The workflow can still be started manually from **Actions → Publish site → Run workflow**.
 
 ## Copyright
 
