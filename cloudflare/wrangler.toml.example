@@ -1,0 +1,11 @@
+name = "portfolio-uploader"
+main = "upload-worker.js"
+compatibility_date = "2026-12-31"
+
+[[routes]]
+pattern = "www.stevenabrahams.com/upload-api/*"
+zone_name = "stevenabrahams.com"
+
+[[kv_namespaces]]
+binding = "UPLOADER_SESSIONS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
