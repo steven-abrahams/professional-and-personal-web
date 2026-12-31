@@ -49,7 +49,7 @@ The OAuth `public_repo` permission allows writes to all public repositories the 
 
 The static site does not provide authentication. Protect both `www.stevenabrahams.com/upload.html` and `www.stevenabrahams.com/upload-api/*` with the same email-only Cloudflare Access Allow policy; do not apply the app to the whole hostname. Verify that a signed-out browser cannot open either path and that your email can.
 
-After adding, editing, or removing photos, run **Actions → Publish site → Run workflow** to update the public site. The uploader does not publish automatically.
+Every push to `main` automatically triggers the **Publish site** workflow. Photos added, edited, or removed in the uploader appear after that workflow finishes, usually within a few minutes. The workflow can still be started manually from **Actions → Publish site → Run workflow**.
 
 ## Copyright
 

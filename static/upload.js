@@ -264,7 +264,7 @@ async function saveCatalog() {
     ], 'Update portfolio photo details');
     manifest = latestManifest;
     populateCollections();
-    showStatus('Catalog changes committed to main. Run Actions → Publish site → Run workflow to make them public.', 'success');
+    showStatus('Catalog changes committed to main. The site will republish automatically; it may take a few minutes to update.', 'success');
   } catch (error) {
     showStatus(error.message, 'error');
     renderCatalog();
@@ -501,7 +501,7 @@ async function addPhotos() {
     manifest = latestManifest;
     populateCollections();
     renderQueue();
-    showStatus('Committed to main. Run Actions → Publish site → Run workflow to make the photos public.', 'success');
+    showStatus('Committed to main. The site will republish automatically; it may take a few minutes to update.', 'success');
   } catch (error) {
     showStatus(error.message, 'error');
     addButton.disabled = queued.length === 0;
@@ -538,7 +538,7 @@ async function removePhoto(originalGroup, originalPhoto) {
     populateCollections();
     removeCollectionSelect.value = groupKey;
     renderGallery();
-    showStatus('Removed from main. Run Actions → Publish site → Run workflow to update the public site.', 'success');
+    showStatus('Removed from main. The site will republish automatically; it may take a few minutes to update.', 'success');
   } catch (error) {
     showStatus(error.message, 'error');
   } finally {

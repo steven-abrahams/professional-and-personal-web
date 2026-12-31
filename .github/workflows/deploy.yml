@@ -1,8 +1,9 @@
-# Publishes the site to GitHub Pages.
-# It runs only when started by hand (Actions > Publish site > Run workflow).
-# To publish on every push to main, add under "on:":  push: { branches: [main] }
+# Publishes the site to GitHub Pages after every push to main or a manual request.
 name: Publish site
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 permissions:
   contents: read
