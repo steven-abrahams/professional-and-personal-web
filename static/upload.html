@@ -16,7 +16,7 @@
     .intro p { margin: 8px 0 0; }
     label { display: block; margin: 14px 0 6px; font-weight: 600; }
     input, select, button { font: inherit; }
-    input[type="password"], input[type="text"], select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #9da5ad; background: #fff; }
+    select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #9da5ad; background: #fff; }
     button { padding: 10px 14px; border: 1px solid #17191c; background: #17191c; color: #fff; cursor: pointer; }
     button.secondary { background: #fff; color: #17191c; }
     button.remove { padding: 7px 10px; background: #fff; border-color: #9c2525; color: #9c2525; }
@@ -59,16 +59,14 @@
     <header class="intro">
       <h1>Photograph uploader</h1>
       <p>Changes are committed to the portfolio repository. Photos become public after the site is published.</p>
-      <p class="small">This page is not linked from the site. It is not protected by this page itself; Cloudflare Access must be configured first.</p>
+      <p class="small">This page is unlisted and protected by Cloudflare Access. GitHub sign-in is also required to change the gallery.</p>
     </header>
 
     <section class="panel" aria-labelledby="connect-heading">
       <h2 id="connect-heading">Connect to GitHub</h2>
-      <label for="token">Fine-grained personal access token</label>
-      <input id="token" type="password" autocomplete="off" spellcheck="false">
-      <p class="small">Limit it to <code>steven-abrahams/professional-and-personal-web</code> with Contents read and write. The token stays in this page's memory and is cleared when you disconnect or close the tab.</p>
+      <p class="small">Sign in on GitHub to authorize this uploader. You won’t paste or handle an access token; the Cloudflare Worker keeps it server-side.</p>
       <div class="actions">
-        <button id="connect" type="button">Connect</button>
+        <button id="connect" type="button">Sign in with GitHub</button>
         <button id="disconnect" class="secondary" type="button" hidden>Disconnect</button>
       </div>
       <p id="status" class="status" role="status" aria-live="polite"></p>
@@ -87,7 +85,7 @@
             <input id="camera-file" class="file-input" type="file" accept="image/*" capture="environment">
             <label class="file-picker secondary" for="camera-file">Take a photo</label>
           </div>
-          <p class="small">JPEG, PNG, WebP and other images your browser can open. They are resized to at most 2,500 pixels on the long side and saved as JPEG without metadata.</p>
+          <p class="small">JPEG, PNG, WebP and other images your browser can open. They are resized to at most 2,500 pixels on the long side and saved as metadata-free JPEGs up to 3 MB. Add one photo per commit.</p>
         </div>
         <div id="queue" class="queue"></div>
         <div class="actions">

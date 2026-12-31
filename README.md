@@ -23,9 +23,31 @@ Photos are resized during the build, and location data is removed from the publi
 
 ## Upload photographs
 
-The unlinked `upload.html` page lets you add photos to a collection or remove existing still photos. On mobile, choose photos from the library or use the camera. It resizes images in your browser to at most 2,500 pixels on the long side, converts them to JPEG without metadata, then writes the JPEG files and `content/photos.json` together in a commit to `main`. The token is held in page memory only. Create a fine-grained personal access token limited to this repository with **Contents: read and write** and **Metadata: read**.
+The unlinked `upload.html` page lets you add photos to a collection or remove existing still photos. On mobile, choose photos from the library or use the camera. It resizes images in your browser to at most 2,500 pixels on the long side, converts them to metadata-free JPEGs up to 3 MB, then sends one photo and `content/photos.json` to a Cloudflare Worker for one commit to `main`. You sign in to GitHub without handling a token; the Worker stores the OAuth grant in Cloudflare KV for up to eight hours. The Worker accepts only the `steven-abrahams` GitHub account and only commits gallery files and `content/photos.json`.
 
-The page is not protected by the site itself. Before opening it, configure Cloudflare Zero Trust **Access → Applications** with a self-hosted application for `www.stevenabrahams.com` and the exact path `/upload.html`. Add an Allow policy limited to your email address; Cloudflare will verify access with a one-time email code. Do not apply the application to the whole hostname. Verify that a signed-out browser cannot open `/upload.html` and that your email can.
+### One-time uploader authentication setup
+
+The Worker and GitHub OAuth app need one-time setup in Cloudflare and GitHub. This is designed for Cloudflare's Free plan: its documented limits include 100,000 Worker requests per day, 10 ms CPU per request, and KV allowances of 100,000 reads and 1,000 writes/deletes per day. The uploader keeps commits to one JPEG up to 3 MB to stay within the Worker CPU limit. On the Free plan, operations fail if a free quota is exceeded rather than automatically billing; do not switch to a paid Workers plan. See [Cloudflare Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/).
+
+The OAuth `public_repo` permission allows writes to all public repositories the account can access, so approve it only if you accept that scope. The Worker only accepts the `steven-abrahams` GitHub account and only writes gallery files in this repository.
+
+1. In GitHub **Settings → Developer settings → OAuth Apps → New OAuth App**, set the homepage URL to `https://www.stevenabrahams.com` and the authorization callback URL to `https://www.stevenabrahams.com/upload-api/callback`. Create it and copy its Client ID and Client Secret.
+2. In Cloudflare, create a KV namespace named `portfolio-uploader-sessions`.
+3. Copy `cloudflare/wrangler.toml.example` to `cloudflare/wrangler.toml` and replace `REPLACE_WITH_KV_NAMESPACE_ID` with the namespace ID. Do not commit the real config if you prefer to keep account-specific settings local.
+4. From `cloudflare/`, deploy the Worker with Wrangler:
+
+       npx wrangler deploy
+
+   Set the OAuth app values as Worker secrets (enter them at the prompts; do not put them in the repository):
+
+       npx wrangler secret put GITHUB_CLIENT_ID
+       npx wrangler secret put GITHUB_CLIENT_SECRET
+
+   Bind the KV namespace as `UPLOADER_SESSIONS` in the Worker settings if it was not bound by the Wrangler config.
+5. In the existing Cloudflare Access application, add a second public hostname destination for `www.stevenabrahams.com` with path `/upload-api/*`. Keep the same email-only Allow policy and One-time PIN login method as `/upload.html`; the OAuth callback and API must also be behind Access.
+6. Visit `https://www.stevenabrahams.com/upload.html`, choose **Sign in with GitHub**, and approve `public_repo`. Disconnect or close the tab to end the uploader session; the Worker-side session expires after eight hours.
+
+The static site does not provide authentication. Protect both `www.stevenabrahams.com/upload.html` and `www.stevenabrahams.com/upload-api/*` with the same email-only Cloudflare Access Allow policy; do not apply the app to the whole hostname. Verify that a signed-out browser cannot open either path and that your email can.
 
 After adding or removing photos, run **Actions → Publish site → Run workflow** to update the public site. The uploader does not publish automatically.
 

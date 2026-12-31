@@ -1,13 +1,7 @@
-const OWNER = 'steven-abrahams';
-const REPO = 'professional-and-personal-web';
-const BRANCH = 'main';
-const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
-const MAX_JPEG_BYTES = 8 * 1024 * 1024;
-const MAX_BATCH = 10;
-
+const MAX_JPEG_BYTES = 3 * 1024 * 1024;
+const MAX_BATCH = 1;
 const $ = (selector) => document.querySelector(selector);
-const tokenField = $('#token');
 const status = $('#status');
 const workspace = $('#workspace');
 const collectionSelect = $('#collection');
@@ -19,7 +13,6 @@ const galleryNode = $('#gallery');
 const addButton = $('#add');
 const clearButton = $('#clear-queue');
 const dropZone = $('#drop-zone');
-let token = '';
 let manifest = [];
 let queued = [];
 
@@ -28,39 +21,29 @@ function showStatus(message, kind = '') {
   status.dataset.kind = kind;
 }
 
-async function request(path, options = {}, credential = token) {
-  const response = await fetch(`${API}${path}`, {
+async function apiRequest(path, options = {}) {
+  const response = await fetch(`/upload-api${path}`, {
     ...options,
     headers: {
-      Accept: 'application/vnd.github+json',
-      Authorization: `Bearer ${credential}`,
-      'X-GitHub-Api-Version': '2022-11-28',
+      Accept: 'application/json',
       ...(options.body ? { 'Content-Type': 'application/json' } : {}),
       ...options.headers,
     },
+    credentials: 'same-origin',
     cache: 'no-store',
   });
   const result = response.status === 204 ? null : await response.json().catch(() => null);
   if (!response.ok) {
-    const message = result?.message || `GitHub returned HTTP ${response.status}.`;
-    throw new Error(message);
+    const message = result?.error || `Uploader returned HTTP ${response.status}.`;
+    const error = new Error(message);
+    error.status = response.status;
+    throw error;
   }
   return result;
 }
 
-function decodeContent(encoded) {
-  const binary = atob(encoded.replace(/\s/g, ''));
-  const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
-  return new TextDecoder().decode(bytes);
-}
-
-async function readManifest(credential = token) {
-  const file = await request(`/contents/content/photos.json?ref=${BRANCH}`, {}, credential);
-  const value = JSON.parse(decodeContent(file.content));
-  if (!Array.isArray(value) || value.some((group) => !Array.isArray(group.photos))) {
-    throw new Error('The gallery file has an unexpected format.');
-  }
-  return value;
+async function readManifest() {
+  return apiRequest('/manifest');
 }
 
 function keyFor(group) {
@@ -213,7 +196,7 @@ async function imageBlob(file) {
     if (!context) throw new Error(`Could not prepare ${file.name} for conversion.`);
     image.draw(context, canvas.width, canvas.height);
     return await new Promise((resolve, reject) => {
-      canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error(`Could not convert ${file.name} to JPEG.`)), 'image/jpeg', 0.9);
+      canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error(`Could not convert ${file.name} to JPEG.`)), 'image/jpeg', 0.85);
     });
   } finally {
     image.close();
@@ -234,7 +217,7 @@ function addFiles(files) {
     }
   }
   const available = MAX_BATCH - queued.length;
-  if (accepted.length > available) showStatus(`You can add up to ${MAX_BATCH} photos in one commit.`, 'error');
+  if (accepted.length > available) showStatus('This uploader adds one photo per commit.', 'error');
   for (const file of accepted.slice(0, available)) {
     queued.push({
       file,
@@ -255,39 +238,17 @@ function bytesToBase64(bytes) {
 }
 
 async function commitTree(changes, message) {
-  const ref = await request(`/git/ref/heads/${BRANCH}`);
-  const parent = await request(`/git/commits/${ref.object.sha}`);
-  const baseTree = await request(`/git/trees/${parent.tree.sha}?recursive=1`);
-  if (baseTree.truncated) throw new Error('The repository tree is too large to safely inspect.');
-  const existing = new Set(baseTree.tree.map((entry) => entry.path));
-  for (const change of changes) {
-    if (!change.delete && existing.has(change.path)) {
-      throw new Error(`${change.path} already exists in the repository. Choose a different title.`);
-    }
-  }
-  const tree = [];
-  for (const change of changes) {
-    if (change.delete) {
-      tree.push({ path: change.path, mode: '100644', type: 'blob', sha: null });
-      continue;
-    }
-    const blob = await request('/git/blobs', {
-      method: 'POST',
-      body: JSON.stringify({ content: change.content, encoding: change.encoding }),
+  const prepared = changes.map((change) => change.delete
+    ? { path: change.path, delete: true }
+    : {
+      path: change.path,
+      content: change.encoding === 'base64'
+        ? change.content
+        : bytesToBase64(new TextEncoder().encode(change.content)),
     });
-    tree.push({ path: change.path, mode: '100644', type: 'blob', sha: blob.sha });
-  }
-  const nextTree = await request('/git/trees', {
+  await apiRequest('/commit', {
     method: 'POST',
-    body: JSON.stringify({ base_tree: parent.tree.sha, tree }),
-  });
-  const commit = await request('/git/commits', {
-    method: 'POST',
-    body: JSON.stringify({ message, tree: nextTree.sha, parents: [parent.sha] }),
-  });
-  await request(`/git/refs/heads/${BRANCH}`, {
-    method: 'PATCH',
-    body: JSON.stringify({ sha: commit.sha, force: false }),
+    body: JSON.stringify({ message, changes: prepared }),
   });
 }
 
@@ -317,7 +278,7 @@ async function addPhotos() {
     const used = new Set(latestManifest.flatMap((entry) => entry.photos.filter((photo) => photo.file).map((photo) => photo.file)));
     for (const item of queued) {
       const blob = await imageBlob(item.file);
-      if (blob.size > MAX_JPEG_BYTES) throw new Error(`${item.file.name}: the resized JPEG is larger than 8 MB.`);
+      if (blob.size > MAX_JPEG_BYTES) throw new Error(`${item.file.name}: the resized JPEG is larger than 3 MB. Try a smaller image.`);
       const base = slug(item.title);
       let filename = `${base}.jpg`;
       let suffix = 2;
@@ -380,40 +341,37 @@ async function removePhoto(originalGroup, originalPhoto) {
 }
 
 async function connect() {
-  const candidate = tokenField.value.trim();
-  if (!candidate) {
-    showStatus('Paste your fine-grained token first.', 'error');
+  window.location.assign('/upload-api/login');
+}
+
+async function disconnect() {
+  try {
+    await apiRequest('/logout', { method: 'POST' });
+  } catch (error) {
+    showStatus(`Could not disconnect: ${error.message}`, 'error');
     return;
   }
-  $('#connect').disabled = true;
-  showStatus('Checking repository access…');
+  manifest = [];
+  workspace.hidden = true;
+  $('#connect').hidden = false;
+  $('#disconnect').hidden = true;
+  showStatus('Disconnected.');
+}
+
+async function loadSession() {
   try {
-    await request('', {}, candidate);
-    manifest = await readManifest(candidate);
-    token = candidate;
-    tokenField.value = '';
-    tokenField.disabled = true;
+    const session = await apiRequest('/session');
+    manifest = await readManifest();
     $('#connect').hidden = true;
     $('#disconnect').hidden = false;
     workspace.hidden = false;
     populateCollections();
-    showStatus('Connected. Your token is held only in this page’s memory.', 'success');
+    showStatus(`Connected as ${session.login}.`, 'success');
   } catch (error) {
-    token = '';
-    showStatus(`${error.message} Check that the token is limited to this repository and has Contents read and write.`, 'error');
-  } finally {
-    $('#connect').disabled = false;
+    showStatus(error.status === 401
+      ? 'Sign in with GitHub to add or remove photos.'
+      : `Could not check the GitHub session: ${error.message}`, error.status === 401 ? '' : 'error');
   }
-}
-
-function disconnect() {
-  token = '';
-  manifest = [];
-  workspace.hidden = true;
-  tokenField.disabled = false;
-  $('#connect').hidden = false;
-  $('#disconnect').hidden = true;
-  showStatus('Disconnected.');
 }
 
 $('#connect').addEventListener('click', connect);
@@ -444,6 +402,7 @@ dropZone.addEventListener('drop', (event) => {
   addFiles(event.dataTransfer.files);
 });
 window.addEventListener('pagehide', () => {
-  token = '';
   for (const item of queued) URL.revokeObjectURL(item.preview);
 });
+
+loadSession();
