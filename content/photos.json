@@ -4,11 +4,33 @@
     "text": "",
     "black": true,
     "photos": [
-      {"file": "reflection-lake.jpg", "title": "Reflection Lake, sunrise", "alt": "Sunlit Mount Rainier above a misty lake, with fireweed and a frosted fir in front"},
-      {"file": "moss-stream.jpg", "title": "Stream and moss", "alt": "White water blurred over dark rocks and bright green moss"},
-      {"file": "dusk-tarn.jpg", "alt": "A still alpine lake at dusk reflecting tall firs, pink clouds and a snowy peak"},
-      {"file": "blue-glacier.jpg", "alt": "A blue-shadowed glacier spilling between jagged peaks, with wisps of cloud under a clear sky"},
-      {"file": "rainier-across-water.jpg", "alt": "Black and white photograph of Mount Rainier on the horizon, across still water under streaked clouds"}
+      {
+        "file": "reflection-lake.jpg",
+        "title": "Reflection Lake, sunrise",
+        "alt": "Sunlit Mount Rainier above a misty lake, with fireweed and a frosted fir in front"
+      },
+      {
+        "file": "moss-stream.jpg",
+        "title": "Stream and moss",
+        "alt": "White water blurred over dark rocks and bright green moss"
+      },
+      {
+        "file": "dusk-tarn.jpg",
+        "alt": "A still alpine lake at dusk reflecting tall firs, pink clouds and a snowy peak"
+      },
+      {
+        "file": "blue-glacier.jpg",
+        "alt": "A blue-shadowed glacier spilling between jagged peaks, with wisps of cloud under a clear sky"
+      },
+      {
+        "file": "rainier-across-water.jpg",
+        "alt": "Black and white photograph of Mount Rainier on the horizon, across still water under streaked clouds"
+      },
+      {
+        "file": "dscf2564.jpg",
+        "title": "DSCF2564",
+        "alt": "Mount Rainier"
+      }
     ]
   },
   {
@@ -17,15 +39,44 @@
     "text": "",
     "black": true,
     "photos": [
-      {"file": "milky-way-snag.jpg", "title": "Milky Way over the ridge", "alt": "The Milky Way rising over a black ridgeline with a dead tree in silhouette"},
-      {"file": "milky-way-firs.jpg", "alt": "The Milky Way glowing in blue, white and rust above a dark line of firs, with a black cloud to one side"},
-      {"file": "tarn-stars.jpg", "alt": "Stars over a dark alpine lake, with tall firs in silhouette and snowy Mount Rainier in the distance"},
-      {"file": "rainier-stars.jpg", "title": "Mount Rainier under stars", "alt": "Snow on Mount Rainier against a blue night sky with stars"},
-      {"file": "crescent-moon.jpg", "alt": "A thin crescent moon alone in a deep blue sky"},
-      {"file": "full-moon.jpg", "alt": "A nearly full moon against black, sharp enough to show its craters and dark plains"},
-      {"file": "moon-red-rock.jpg", "alt": "A pale full moon resting just above a ridge of red rock, beside an overhanging ledge"},
-      {"file": "golden-moon.jpg", "alt": "A golden full moon in a dusky sky above blue mountains and a wall of red rock"},
-      {"file": "moonrise-pink-peaks.jpg", "alt": "A small yellow moon over pink-lit mountains, seen across a long wall of red rock"}
+      {
+        "file": "milky-way-snag.jpg",
+        "title": "Milky Way over the ridge",
+        "alt": "The Milky Way rising over a black ridgeline with a dead tree in silhouette"
+      },
+      {
+        "file": "milky-way-firs.jpg",
+        "alt": "The Milky Way glowing in blue, white and rust above a dark line of firs, with a black cloud to one side"
+      },
+      {
+        "file": "tarn-stars.jpg",
+        "alt": "Stars over a dark alpine lake, with tall firs in silhouette and snowy Mount Rainier in the distance"
+      },
+      {
+        "file": "rainier-stars.jpg",
+        "title": "Mount Rainier under stars",
+        "alt": "Snow on Mount Rainier against a blue night sky with stars"
+      },
+      {
+        "file": "crescent-moon.jpg",
+        "alt": "A thin crescent moon alone in a deep blue sky"
+      },
+      {
+        "file": "full-moon.jpg",
+        "alt": "A nearly full moon against black, sharp enough to show its craters and dark plains"
+      },
+      {
+        "file": "moon-red-rock.jpg",
+        "alt": "A pale full moon resting just above a ridge of red rock, beside an overhanging ledge"
+      },
+      {
+        "file": "golden-moon.jpg",
+        "alt": "A golden full moon in a dusky sky above blue mountains and a wall of red rock"
+      },
+      {
+        "file": "moonrise-pink-peaks.jpg",
+        "alt": "A small yellow moon over pink-lit mountains, seen across a long wall of red rock"
+      }
     ],
     "equipment": true
   },
@@ -35,11 +86,34 @@
     "text": "",
     "black": true,
     "photos": [
-      {"video": "rainier-cloud-cap.mp4", "at": 5.67, "title": "Cloud cap, Mount Rainier", "alt": "Timelapse of a smooth cap of cloud flowing over snowy Mount Rainier as the sky turns pink"},
-      {"video": "rainier-overnight.mp4", "at": 19, "title": "Overnight, Mount Rainier", "alt": "Timelapse of stars and thin cloud crossing the night sky above Mount Rainier until the blue of early morning"},
-      {"video": "rainier-blue-hour.mp4", "at": 9.6, "alt": "Timelapse of soft clouds drifting over Mount Rainier in deep blue light, mirrored in a still lake"},
-      {"video": "shuksan-sunrise.mp4", "at": 1.6, "title": "Mount Shuksan", "alt": "Timelapse of pink and grey clouds moving over jagged Mount Shuksan and its reflection"},
-      {"video": "lake-washington-skyline.mp4", "at": 2, "alt": "Timelapse of light and wind on blue-green water in front of a city skyline"}
+      {
+        "video": "rainier-cloud-cap.mp4",
+        "at": 5.67,
+        "title": "Cloud cap, Mount Rainier",
+        "alt": "Timelapse of a smooth cap of cloud flowing over snowy Mount Rainier as the sky turns pink"
+      },
+      {
+        "video": "rainier-overnight.mp4",
+        "at": 19,
+        "title": "Overnight, Mount Rainier",
+        "alt": "Timelapse of stars and thin cloud crossing the night sky above Mount Rainier until the blue of early morning"
+      },
+      {
+        "video": "rainier-blue-hour.mp4",
+        "at": 9.6,
+        "alt": "Timelapse of soft clouds drifting over Mount Rainier in deep blue light, mirrored in a still lake"
+      },
+      {
+        "video": "shuksan-sunrise.mp4",
+        "at": 1.6,
+        "title": "Mount Shuksan",
+        "alt": "Timelapse of pink and grey clouds moving over jagged Mount Shuksan and its reflection"
+      },
+      {
+        "video": "lake-washington-skyline.mp4",
+        "at": 2,
+        "alt": "Timelapse of light and wind on blue-green water in front of a city skyline"
+      }
     ]
   },
   {
@@ -47,12 +121,31 @@
     "id": "mount-baker",
     "text": "",
     "photos": [
-      {"file": "picture-lake.jpg", "title": "Mount Shuksan from Picture Lake", "alt": "Mount Shuksan mirrored in a still lake under a pink sunrise"},
-      {"file": "baker-firs.jpg", "alt": "Snow-covered Mount Baker under a clear blue sky, with firs in silhouette in front"},
-      {"file": "baker-glacier.jpg", "alt": "Close view of glaciers and rock ridges high on Mount Baker, touched by low sun"},
-      {"file": "baker-blue-lake.jpg", "alt": "Mount Baker beyond a deep blue mountain lake ringed with firs"},
-      {"file": "ember-peaks.jpg", "alt": "Jagged mountains in deep blue shadow, with low sun catching the highest peak in red"},
-      {"file": "autumn-slope.jpg", "alt": "A mountainside in autumn, with scarlet leaves in front and grey scree behind"}
+      {
+        "file": "picture-lake.jpg",
+        "title": "Mount Shuksan from Picture Lake",
+        "alt": "Mount Shuksan mirrored in a still lake under a pink sunrise"
+      },
+      {
+        "file": "baker-firs.jpg",
+        "alt": "Snow-covered Mount Baker under a clear blue sky, with firs in silhouette in front"
+      },
+      {
+        "file": "baker-glacier.jpg",
+        "alt": "Close view of glaciers and rock ridges high on Mount Baker, touched by low sun"
+      },
+      {
+        "file": "baker-blue-lake.jpg",
+        "alt": "Mount Baker beyond a deep blue mountain lake ringed with firs"
+      },
+      {
+        "file": "ember-peaks.jpg",
+        "alt": "Jagged mountains in deep blue shadow, with low sun catching the highest peak in red"
+      },
+      {
+        "file": "autumn-slope.jpg",
+        "alt": "A mountainside in autumn, with scarlet leaves in front and grey scree behind"
+      }
     ]
   },
   {
@@ -60,65 +153,199 @@
     "id": "japan",
     "text": "",
     "photos": [
-      {"file": "fuji-cherry.jpg", "title": "Cherry trees and Mount Fuji", "alt": "Mount Fuji across a lake with pink cherry trees in the foreground"},
-      {"file": "fuji-lantern.jpg", "title": "Lantern", "alt": "A paper lantern painted with Mount Fuji, with the mountain itself behind it"},
-      {"file": "fuji-summit.jpg", "title": "Summit of Mount Fuji", "alt": "The snow-covered summit of Mount Fuji with a single cloud above it"},
-      {"file": "fuji-red-blossom.jpg", "alt": "Mount Fuji under a blue sky, seen through branches of deep pink blossom"},
-      {"file": "cherry-blossom.jpg", "alt": "Pale pink cherry blossom close up against a bright blue sky"},
-      {"file": "tokyo-tower.jpg", "title": "Tokyo Tower", "alt": "Tokyo Tower in red and white above a dense city skyline, with a dark skyscraper to the right"},
-      {"file": "vending-machine.jpg", "alt": "A red drinks vending machine beside a graffiti-covered shutter"},
-      {"file": "ivy-building.jpg", "title": "Ivy and vending machines, Japan", "alt": "Black and white photograph of an ivy-covered building with vending machines and overhead wires"},
-      {"file": "hat-shop.jpg", "alt": "A bicycle with one large and one small wheel leaning outside a dark wooden shopfront with straw hats in the window"}
+      {
+        "file": "fuji-cherry.jpg",
+        "title": "Cherry trees and Mount Fuji",
+        "alt": "Mount Fuji across a lake with pink cherry trees in the foreground"
+      },
+      {
+        "file": "fuji-lantern.jpg",
+        "title": "Lantern",
+        "alt": "A paper lantern painted with Mount Fuji, with the mountain itself behind it"
+      },
+      {
+        "file": "fuji-summit.jpg",
+        "title": "Summit of Mount Fuji",
+        "alt": "The snow-covered summit of Mount Fuji with a single cloud above it"
+      },
+      {
+        "file": "fuji-red-blossom.jpg",
+        "alt": "Mount Fuji under a blue sky, seen through branches of deep pink blossom"
+      },
+      {
+        "file": "cherry-blossom.jpg",
+        "alt": "Pale pink cherry blossom close up against a bright blue sky"
+      },
+      {
+        "file": "tokyo-tower.jpg",
+        "title": "Tokyo Tower",
+        "alt": "Tokyo Tower in red and white above a dense city skyline, with a dark skyscraper to the right"
+      },
+      {
+        "file": "vending-machine.jpg",
+        "alt": "A red drinks vending machine beside a graffiti-covered shutter"
+      },
+      {
+        "file": "ivy-building.jpg",
+        "title": "Ivy and vending machines, Japan",
+        "alt": "Black and white photograph of an ivy-covered building with vending machines and overhead wires"
+      },
+      {
+        "file": "hat-shop.jpg",
+        "alt": "A bicycle with one large and one small wheel leaning outside a dark wooden shopfront with straw hats in the window"
+      }
     ]
   },
   {
     "title": "Northwest",
     "text": "",
     "photos": [
-      {"file": "lake-washington-dock.jpg", "alt": "A wooden dock running straight out over choppy blue water, with a bridge and a city skyline on the far shore"},
-      {"file": "ferry-booth.jpg", "alt": "An empty booth with tan seats beside a ferry window, looking out at water and a wooded shore"},
-      {"file": "mountain-valley.jpg", "alt": "A forested valley between steep mountains, with patches of sun and a river at the bottom"},
-      {"file": "bridge.jpg", "title": "Under the bridge, Lake Washington", "alt": "Concrete bridge columns and spans seen from the water below"},
-      {"file": "driftwood.jpg", "alt": "A huge weathered driftwood stump on a stony beach, with trees fading into fog behind it"},
-      {"file": "misty-creek.jpg", "alt": "Orange light through mist over a shallow creek scattered with stones and driftwood"},
-      {"file": "sea-stacks.jpg", "alt": "Tall sea stacks beside a still pool on a pebble beach, under streaked clouds and a pink haze"},
-      {"file": "breaking-waves.jpg", "alt": "Waves breaking white against dark sea rocks in mist"},
-      {"file": "snowy-firs.jpg", "alt": "A hillside of snow-covered firs fading into white fog"},
-      {"file": "snowy-creek.jpg", "alt": "A dark creek winding between snow-covered firs"},
-      {"file": "space-needle-fog.jpg", "alt": "The top of the Space Needle against grey fog, with towers fading out behind it"},
-      {"file": "twin-peak-mist.jpg", "alt": "Black and white photograph of a double-topped rock peak above dark forest, with mist drifting across it"},
-      {"file": "coastal-forest.jpg", "alt": "Low sun lighting the mist between tall trees in a coastal forest"},
-      {"file": "wildflower-meadow.jpg", "alt": "A hillside meadow full of pink and yellow wildflowers below a line of mountains"},
-      {"file": "last-light-ridge.jpg", "alt": "The last warm light along a rocky mountain ridge above dark forest"},
-      {"file": "lake-blue-gold.jpg", "alt": "A wide, still lake under a sky that runs from deep blue on the left to gold on the right"}
+      {
+        "file": "lake-washington-dock.jpg",
+        "alt": "A wooden dock running straight out over choppy blue water, with a bridge and a city skyline on the far shore"
+      },
+      {
+        "file": "ferry-booth.jpg",
+        "alt": "An empty booth with tan seats beside a ferry window, looking out at water and a wooded shore"
+      },
+      {
+        "file": "mountain-valley.jpg",
+        "alt": "A forested valley between steep mountains, with patches of sun and a river at the bottom"
+      },
+      {
+        "file": "bridge.jpg",
+        "title": "Under the bridge, Lake Washington",
+        "alt": "Concrete bridge columns and spans seen from the water below"
+      },
+      {
+        "file": "driftwood.jpg",
+        "alt": "A huge weathered driftwood stump on a stony beach, with trees fading into fog behind it"
+      },
+      {
+        "file": "misty-creek.jpg",
+        "alt": "Orange light through mist over a shallow creek scattered with stones and driftwood"
+      },
+      {
+        "file": "sea-stacks.jpg",
+        "alt": "Tall sea stacks beside a still pool on a pebble beach, under streaked clouds and a pink haze"
+      },
+      {
+        "file": "breaking-waves.jpg",
+        "alt": "Waves breaking white against dark sea rocks in mist"
+      },
+      {
+        "file": "snowy-firs.jpg",
+        "alt": "A hillside of snow-covered firs fading into white fog"
+      },
+      {
+        "file": "snowy-creek.jpg",
+        "alt": "A dark creek winding between snow-covered firs"
+      },
+      {
+        "file": "space-needle-fog.jpg",
+        "alt": "The top of the Space Needle against grey fog, with towers fading out behind it"
+      },
+      {
+        "file": "twin-peak-mist.jpg",
+        "alt": "Black and white photograph of a double-topped rock peak above dark forest, with mist drifting across it"
+      },
+      {
+        "file": "coastal-forest.jpg",
+        "alt": "Low sun lighting the mist between tall trees in a coastal forest"
+      },
+      {
+        "file": "wildflower-meadow.jpg",
+        "alt": "A hillside meadow full of pink and yellow wildflowers below a line of mountains"
+      },
+      {
+        "file": "last-light-ridge.jpg",
+        "alt": "The last warm light along a rocky mountain ridge above dark forest"
+      },
+      {
+        "file": "lake-blue-gold.jpg",
+        "alt": "A wide, still lake under a sky that runs from deep blue on the left to gold on the right"
+      }
     ]
   },
   {
     "title": "Europe",
     "text": "",
     "photos": [
-      {"file": "montmartre.jpg", "alt": "Painters and their easels on a wet cobbled square in Paris, with the dome of Sacré-Cœur behind"},
-      {"file": "amsterdam-cyclist.jpg", "alt": "A man riding a city bicycle one-handed, sharp against a blurred street"},
-      {"file": "ferraris.jpg", "alt": "A red Ferrari and a white Ferrari parked on a stone terrace above a town at dusk"},
-      {"file": "terracotta-roof.jpg", "alt": "A terracotta roof and gardens above a blue lake, with green mountains beyond"}
+      {
+        "file": "montmartre.jpg",
+        "alt": "Painters and their easels on a wet cobbled square in Paris, with the dome of Sacré-Cœur behind"
+      },
+      {
+        "file": "amsterdam-cyclist.jpg",
+        "alt": "A man riding a city bicycle one-handed, sharp against a blurred street"
+      },
+      {
+        "file": "ferraris.jpg",
+        "alt": "A red Ferrari and a white Ferrari parked on a stone terrace above a town at dusk"
+      },
+      {
+        "file": "terracotta-roof.jpg",
+        "alt": "A terracotta roof and gardens above a blue lake, with green mountains beyond"
+      }
     ]
   },
   {
     "title": "Favorites",
     "text": "",
     "photos": [
-      {"file": "desert-rocks.jpg", "alt": "Orange boulders leaning against each other under a clear blue sky, seen from below"},
-      {"file": "joshua-tree-boulders.jpg", "alt": "A Joshua tree in front of stacked, rounded boulders under a deep blue sky"},
-      {"file": "joshua-tree.jpg", "title": "Joshua Tree", "alt": "A wide view of rounded golden boulders and desert brush under a deep teal sky"},
-      {"file": "desert-moon.jpg", "title": "Moon, Death Valley", "alt": "A full yellow moon over bare desert hills at dusk"},
-      {"file": "badlands.jpg", "title": "Badlands, Death Valley", "alt": "Folded golden badlands in front of dark ridges"},
-      {"file": "dahlia.jpg", "title": "Dahlia", "alt": "A white dahlia with an orange center against black"},
-      {"file": "yellow-sailboat.jpg", "alt": "A yellow sailboat at its mooring, mirrored with its mast in calm water"},
-      {"file": "oaks.jpg", "alt": "Two bare oak trees on a grassy hillside with the sun low behind them"},
-      {"file": "soaring-bird.jpg", "alt": "A dark bird of prey with its wings spread, alone against plain white"},
-      {"file": "pink-macro.jpg", "title": "After rain", "alt": "Close view of a pink daisy covered in water drops"},
-      {"file": "curving-trunks.jpg", "alt": "Pale, curving tree trunks standing in dark woods"},
-      {"file": "bay-bridge-fireboat.jpg", "alt": "A red fireboat under the Bay Bridge, with a bright blue sky above"}
+      {
+        "file": "desert-rocks.jpg",
+        "alt": "Orange boulders leaning against each other under a clear blue sky, seen from below"
+      },
+      {
+        "file": "joshua-tree-boulders.jpg",
+        "alt": "A Joshua tree in front of stacked, rounded boulders under a deep blue sky"
+      },
+      {
+        "file": "joshua-tree.jpg",
+        "title": "Joshua Tree",
+        "alt": "A wide view of rounded golden boulders and desert brush under a deep teal sky"
+      },
+      {
+        "file": "desert-moon.jpg",
+        "title": "Moon, Death Valley",
+        "alt": "A full yellow moon over bare desert hills at dusk"
+      },
+      {
+        "file": "badlands.jpg",
+        "title": "Badlands, Death Valley",
+        "alt": "Folded golden badlands in front of dark ridges"
+      },
+      {
+        "file": "dahlia.jpg",
+        "title": "Dahlia",
+        "alt": "A white dahlia with an orange center against black"
+      },
+      {
+        "file": "yellow-sailboat.jpg",
+        "alt": "A yellow sailboat at its mooring, mirrored with its mast in calm water"
+      },
+      {
+        "file": "oaks.jpg",
+        "alt": "Two bare oak trees on a grassy hillside with the sun low behind them"
+      },
+      {
+        "file": "soaring-bird.jpg",
+        "alt": "A dark bird of prey with its wings spread, alone against plain white"
+      },
+      {
+        "file": "pink-macro.jpg",
+        "title": "After rain",
+        "alt": "Close view of a pink daisy covered in water drops"
+      },
+      {
+        "file": "curving-trunks.jpg",
+        "alt": "Pale, curving tree trunks standing in dark woods"
+      },
+      {
+        "file": "bay-bridge-fireboat.jpg",
+        "alt": "A red fireboat under the Bay Bridge, with a bright blue sky above"
+      }
     ]
   }
 ]
