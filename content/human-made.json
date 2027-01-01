@@ -5,9 +5,9 @@
   "description": "Human Made Development is Steven Abrahams’s company, with four projects for the things people make: RiRi, madeWith, Film Collective and PhotoHub.",
   "intro": "The parent company of four projects for the things people make: selling them, showing how they were made, screening them and keeping them safe.",
   "projects": [
-    { "name": "RiRi", "url": "https://riri.studio", "page": "riri", "text": "A marketplace for artists, makers and small businesses, where sellers say how much AI went into their work and you decide what you're comfortable with.", "status": "Open by invitation. First popup in mid-February 2027." },
-    { "name": "madeWith", "url": "https://made-with.app", "page": "madewith", "text": "A clear record of how something was made. Makers describe the work in their own words or on video, and customers can read it step by step.", "status": "In development" },
-    { "name": "Film Collective", "url": "https://film-collective.com", "page": "film-collective", "text": "A home for short films under 30 minutes. Watch a premiere together, ask the filmmaker questions on video, then replay it whenever you like.", "status": "In development" },
-    { "name": "PhotoHub", "text": "A Mac and iOS app that brings pictures scattered across different apps, cloud services and drives into one private photo library.", "status": "In development" }
+    { "name": "RiRi", "shop": "riri", "url": "https://riri.studio", "page": "riri", "text": "A place to see how things are made. Makers film their work, go through it step by step and link to where they sell.", "status": "Opening to makers by invitation." },
+    { "name": "madeWith", "shop": "madewith", "url": "https://made-with.app", "page": "madewith", "text": "A clear record of how something was made. Makers describe the work in their own words or on video, and customers can read it step by step.", "status": "In development" },
+    { "name": "Film Collective", "shop": "film-collective", "url": "https://film-collective.com", "page": "film-collective", "text": "A home for short films under 30 minutes. Watch a premiere together, ask the filmmaker questions on video, then replay it whenever you like.", "status": "In development" },
+    { "name": "PhotoHub", "shop": "photohub", "text": "A Mac and iOS app that brings pictures scattered across different apps, cloud services and drives into one private photo library.", "status": "In development" }
   ]
 }
