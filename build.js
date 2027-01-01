@@ -165,7 +165,7 @@ const when = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { yea
 // GitHub Pages serves it at whatever address was mistyped, however deep, so its links start from the site's root. ----
 // Steven's company and its projects, on a page of its own and at the foot of the home page.
 const company = json('content/human-made.json');
-const companySection = (h, root, more = '') => `<section class="company" aria-labelledby="h-company"><h${h} id="h-company">${text(company.title)}</h${h}><div class="company-text"><p>${text(company.intro)}</p><ul>${company.projects.map((p) => `<li><h${h + 1}>${p.page || p.url ? `<a href="${p.page ? `${root}${p.page}.html` : esc(p.url)}">${text(p.name)}</a>` : text(p.name)}</h${h + 1}><p>${text(p.text)}</p><p class="status">${title(p.status)}</p>${p.page ? `<p class="to-project"><a href="${root}${p.page}.html">More about ${text(p.name)}</a></p>` : ''}</li>`).join('')}</ul><p><a href="${esc(company.url)}">${text(company.link)}</a></p>${more}</div></section>`;
+const companySection = (h, root) => `<section class="company" aria-labelledby="h-company"><h${h} id="h-company">${text(company.title)}</h${h}><div class="company-text"><p>${text(company.intro)}</p><ul>${company.projects.map((p) => `<li><h${h + 1}>${p.page || p.url ? `<a href="${p.page ? `${root}${p.page}.html` : esc(p.url)}">${text(p.name)}</a>` : text(p.name)}</h${h + 1}><p>${text(p.text)}</p><p class="status">${title(p.status)}</p>${p.page ? `<p class="to-project"><a href="${root}${p.page}.html">More about ${text(p.name)}</a></p>` : ''}</li>`).join('')}</ul><p><a href="${esc(company.url)}">${text(company.link)}</a></p></div></section>`;
 const NAV = [['photographs', 'Photographs'], ['writing', 'Essays'], ['human-made', 'Human Made'], ['about', 'About']];
 // The home glyph, drawn as thin as the letters beside it.
 const HOUSE = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1.5 8.5 9 2l7.5 6.5M3.75 6.75V16h10.5V6.75"/></svg>';
@@ -244,7 +244,7 @@ const wall = (items, root, link) => `<div class="wall">${items.map((p) => `<a id
 const full = (p) => p.video ? `video/${p.video}` : src(p.im, '');
 
 // Eight photographs for the home page, four to a row on a computer and two on a phone, never cropped.
-const PRINTS = ['reflection-lake', 'ferry-booth', 'fuji-summit', 'montmartre', 'driftwood', 'dahlia', 'amsterdam-cyclist', 'milky-way-snag'];
+const PRINTS = ['reflection-lake', 'ferry-booth', 'fuji-summit', 'montmartre', 'driftwood', 'dahlia', 'amsterdam-cyclist', 'dscf2564'];
 function prints(root) {
   const set = PRINTS.map((n) => photos.find((p) => p.im.name === n)).filter(Boolean);
   const share = (i, n) => {
@@ -327,8 +327,10 @@ for (const a of writing) {
 }
 
 page('human-made.html', {
-  title: company.title, share: await shareImage('human-made', company.title, 'ivy-building'), current: 'human-made', cls: 'is-black', description: company.description,
-  body: (root) => companySection(1, root, `<p><a href="${root}writing/why-i-built-riri-with-ai.html">Read why I built RiRi with AI</a></p>`),
+  title: company.title, share: await shareImage('human-made', company.title, 'ivy-building'), current: 'human-made', cls: 'is-company', description: company.description,
+  body: (root) => `<div class="company-head"><h1>${text(company.title)}</h1><p>${text(company.intro)}</p></div>
+<ul class="shops">${company.projects.map((p) => `<li class="shop-${p.shop}"><div><h2>${text(p.name)}</h2><p>${text(p.text)}</p><p class="status">${title(p.status)}</p>${p.page ? `<p class="to-project"><a href="${root}${p.page}.html">More about ${text(p.name)}</a></p>` : ''}</div>${read(`src/shops/${p.shop}.svg`)}</li>`).join('')}</ul>
+<p class="company-links"><a href="${esc(company.url)}">${text(company.link)}</a><a href="${root}writing/why-i-built-riri-with-ai.html">Read why I built RiRi with AI</a></p>`,
 });
 // A project with a `page` has one here too, in its own brand: words from content/project-pages.json, looks from style.css.
 const projectPages = json('content/project-pages.json');
@@ -341,34 +343,34 @@ async function madeWithShare() {
   await own(card).toFile(`${OUT}/img/share-madewith.jpg`);
   return { file: 'img/share-madewith.jpg', alt: 'The madeWith logo beside a drawing of a camera lens pulled apart' };
 }
-// RiRi's: its mark on its violet-to-aqua ground, beside its film.
-async function ririShare(film) {
-  const ground = `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD.w}" height="${CARD.h}"><linearGradient id="g" x2="1" y2="1"><stop stop-color="#ede5ff"/><stop offset=".45" stop-color="#f4f7fd"/><stop offset="1" stop-color="#c9f5f8"/></linearGradient><rect width="100%" height="100%" fill="url(#g)"/></svg>`;
-  const mark = await sharp(Buffer.from(read('src/riri-mark.svg')), { density: 500 }).resize({ width: 270 }).png().toBuffer();
-  const shot = await sharp(`videos/${film}.jpg`).resize(560, CARD.h, { fit: 'cover', position: 'centre' }).toBuffer();
-  const card = sharp(Buffer.from(ground)).composite([{ input: mark, left: 185, top: 180 }, { input: shot, left: CARD.w - 560, top: 0 }]).jpeg({ quality: 88, mozjpeg: true });
-  await own(card).toFile(`${OUT}/img/share-riri.jpg`);
-  return { file: 'img/share-riri.jpg', alt: 'The RiRi mark beside a painted street fair of small stalls' };
+// RiRi's: its mark and headline on its pale ground. The type is drawn as shapes in src/riri-share.svg, so no font is needed.
+async function ririShare() {
+  await own(sharp(Buffer.from(read('src/riri-share.svg'))).resize(CARD.w, CARD.h).jpeg({ quality: 90, mozjpeg: true })).toFile(`${OUT}/img/share-riri.jpg`);
+  return { file: 'img/share-riri.jpg', alt: 'RiRi. You make it by hand. Show people how.' };
 }
-// A project's film and its first picture, both in videos/. The film needs the copyright inside, like the timelapses.
-async function projectFilm(name) {
-  if (!fs.readFileSync(`videos/${name}.mp4`).includes(site.name)) throw new Error(`videos/${name}.mp4 has no copyright inside. The README shows how to add it.`);
-  fs.mkdirSync(`${OUT}/video`, { recursive: true });
-  fs.copyFileSync(`videos/${name}.mp4`, `${OUT}/video/${name}.mp4`);
-  await own(sharp(`videos/${name}.jpg`).jpeg({ quality: 82, mozjpeg: true })).toFile(`${OUT}/video/${name}.jpg`);
-}
-const heading = { madewith: madeWithLogo, riri: 'RiRi<span>.</span>' };
+// RiRi's page follows riri.studio's own: a headline, a wide film, and how a maker takes part. The film is licensed stock
+// footage, so it plays from made-with.app and never goes in this public repository.
+const ririBody = (d, p) => (root) => {
+  const f = d.film, madeWith = `${root}madewith.html`;
+  return `<article class="riri"><p class="marks"><span class="wordmark">RiRi<span>.</span></span><a href="${madeWith}">with <b>${read('src/madewith-mark.svg').trim()}madeWith</b></a></p>
+<h1>${text(d.line).replace(/ \*(.+?)\*/, '<br><em>$1</em>')}</h1>
+<div class="film"><video src="${f.src}" poster="${f.poster}" muted loop playsinline controls preload="none" aria-label="${esc(f.alt)}"></video><button type="button" hidden>Play</button></div>
+<div class="under-film"><div class="scenes" role="group" aria-label="Choose what to watch" hidden>${f.scenes.map((x, i) => `<button type="button" aria-pressed="${i === 0}" data-from="${x.from}" data-to="${x.to}">${text(x.name)}</button>`).join('')}</div><p>${text(f.note)}</p></div>
+<ol class="riri-steps">${d.steps.map((x) => `<li><h2>${text(x.name)}</h2><p>${text(x.text)}</p></li>`).join('')}</ol>
+<section class="behind"><h2>${text(d.promise)}</h2><div><p>${text(d.promiseText)}</p><p><a href="${madeWith}">See how madeWith works</a></p></div></section>
+<p class="status">${title(p.status)}</p>
+<p class="visits"><a class="visit" href="${esc(p.url)}">${title(d.link)}</a><a class="visit more" href="${root}${d.more.href}">${title(d.more.link)}</a></p></article>`;
+};
 for (const p of company.projects.filter((p) => p.page)) {
   const d = projectPages[p.page];
   const photo = d.photo && photos.find((x) => x.im.name === d.photo);
   if (d.photo && !photo) throw new Error(`content/project-pages.json: "${d.photo}" is not a photograph on the site.`);
-  if (d.film) await projectFilm(d.film);
-  const picture = (root) => d.film ? `<div class="film"><video src="${root}video/${d.film}.mp4" poster="${root}video/${d.film}.jpg" width="720" height="1280" muted loop playsinline controls preload="none" aria-label="${esc(d.filmAlt)}"></video><button type="button" hidden>Play</button></div><figcaption>${text(d.caption)}</figcaption>` : photo ? img(photo.im, root, { alt: photo.alt, sizes: '(max-width: 700px) 100vw, 50vw', eager: true }) : `${lens}<figcaption>${text(d.caption)}</figcaption>`;
+  const picture = (root) => photo ? img(photo.im, root, { alt: photo.alt, sizes: '(max-width: 700px) 100vw, 50vw', eager: true }) : `${lens}<figcaption>${text(d.caption)}</figcaption>`;
   page(`${p.page}.html`, {
     title: p.name, current: 'human-made', cls: `is-project is-${p.page}`, description: d.description, pictures: photo ? [photo.im] : [],
     script: d.film ? 'film.js' : undefined,
-    share: photo ? await shareImage(p.page, p.name, d.photo) : d.film ? await ririShare(d.film) : await madeWithShare(),
-    body: (root) => `<article class="project"><div class="project-text"><h1>${heading[p.page] ?? text(p.name)}</h1><p class="line">${text(d.line).replace(/\*(.+?)\*/, '<em>$1</em>')}</p>${d.text.map((t) => `<p>${text(t)}</p>`).join('')}<p class="status">${title(p.status)}</p><p><a class="visit" href="${esc(p.url)}">${title(d.link)}</a>${d.more ? `<a class="visit more" href="${root}${d.more.href}">${title(d.more.link)}</a>` : ''}</p></div><figure>${picture(root)}</figure></article>`,
+    share: photo ? await shareImage(p.page, p.name, d.photo) : d.film ? await ririShare() : await madeWithShare(),
+    body: d.film ? ririBody(d, p) : (root) => `<article class="project"><div class="project-text"><h1>${p.page === 'madewith' ? madeWithLogo : text(p.name)}</h1><p class="line">${text(d.line)}</p>${d.text.map((t) => `<p>${text(t)}</p>`).join('')}<p class="status">${title(p.status)}</p><p><a class="visit" href="${esc(p.url)}">${title(d.link)}</a></p></div><figure>${picture(root)}</figure></article>`,
   });
 }
 
