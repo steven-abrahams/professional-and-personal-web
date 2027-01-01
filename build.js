@@ -244,7 +244,7 @@ const wall = (items, root, link) => `<div class="wall">${items.map((p) => `<a id
 const full = (p) => p.video ? `video/${p.video}` : src(p.im, '');
 
 // Eight photographs for the home page, four to a row on a computer and two on a phone, never cropped.
-const PRINTS = ['reflection-lake', 'ferry-booth', 'fuji-summit', 'montmartre', 'driftwood', 'dahlia', 'amsterdam-cyclist', 'milky-way-snag'];
+const PRINTS = ['reflection-lake', 'ferry-booth', 'fuji-summit', 'montmartre', 'driftwood', 'dahlia', 'amsterdam-cyclist', 'dscf2564'];
 function prints(root) {
   const set = PRINTS.map((n) => photos.find((p) => p.im.name === n)).filter(Boolean);
   const share = (i, n) => {
