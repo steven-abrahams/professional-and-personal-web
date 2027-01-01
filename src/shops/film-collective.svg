@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 56 280 210" aria-hidden="true">
+<rect x="18" y="84" width="244" height="182" fill="#071e24"/>
+<path d="M58 116h164v96H58z" fill="#0b5c5a"/><path d="M58 176h164v36H58z" fill="#073b42"/>
+<circle cx="186" cy="138" r="13" fill="#fff4cf"/><path d="M174 182h24M178 190h16M181 198h10" stroke="#fff4cf" stroke-width="3"/>
+<path d="M80 172h84l-9 16H89z" fill="#e4573d"/><path d="M92 158h58v14H92zM106 147h30v11h-30z" fill="#fff"/><path d="M97 162h7v6h-7zM109 162h7v6h-7zM121 162h7v6h-7zM133 162h7v6h-7z" fill="#f7c744"/><path d="M116 134h9v13h-9z" fill="#e4573d"/>
+<g fill="#14203a"><circle cx="56" cy="232" r="14"/><path d="M34 266c0-24 44-24 44 0z"/><circle cx="112" cy="228" r="14"/><path d="M90 266c0-28 44-28 44 0z"/><circle cx="168" cy="234" r="14"/><path d="M146 266c0-22 44-22 44 0z"/><circle cx="224" cy="229" r="14"/><path d="M202 266c0-27 44-27 44 0z"/></g>
+<path d="M43 226a14 14 0 0 1 26 0M99 222a14 14 0 0 1 26 0M155 228a14 14 0 0 1 26 0M211 223a14 14 0 0 1 26 0" fill="none" stroke="#4fa39d" stroke-width="3"/>
+<g class="awning"><path d="M4 58h272v36H4z" fill="#e4573d"/><path d="M4 86h272v8H4z" fill="#b53a24"/><g fill="#fff4cf"><circle cx="22" cy="72" r="5"/><circle cx="51.500" cy="72" r="5"/><circle cx="81" cy="72" r="5"/><circle cx="110.500" cy="72" r="5"/><circle cx="140" cy="72" r="5"/><circle cx="169.500" cy="72" r="5"/><circle cx="199" cy="72" r="5"/><circle cx="228.500" cy="72" r="5"/><circle cx="258" cy="72" r="5"/></g></g>
+</svg>

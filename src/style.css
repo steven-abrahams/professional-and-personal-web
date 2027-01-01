@@ -26,7 +26,9 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em
 .top nav [aria-current], .shelf :is([aria-current], [aria-pressed="true"]) { color: var(--active); }
 
 /* Under Human Made, a second row leads to each project's page. */
-.top .projects { flex-basis: 100%; justify-content: flex-end; }
+.top .projects { flex-basis: 100%; justify-content: flex-end; gap: 0 24px; font: 400 15px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.top .projects a { padding: 11px 0; }
+.top .projects a:not(:hover, [aria-current]) { color: color-mix(in srgb, var(--ink) 68%, transparent); }
 .top .glyph { display: flex; align-items: center; }
 .glyph svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.25; position: relative; top: -2.5px; }
 .top .glyph:is(:hover, [aria-current]) svg { box-shadow: 0 1px; }
@@ -217,8 +219,30 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
 .company .to-project { margin-top: .5em; }
 .company .to-project a { display: inline-block; padding: 6px 0; font-weight: 700; }
 .is-home .company { margin-top: 8vw; }
-.is-black { --active: #8fbfee; background: #000; color: #fff; }
-.is-black .company { min-height: calc(100vh - 180px); }
+/* Its own page: the company's mark is a house with four windows, and so is this. Colours and shop windows from human-made.dev. */
+.company-head { display: grid; grid-template-columns: 58vw 1fr; align-items: end; padding: 2.4vw var(--edge) 2.2vw; }
+.company-head h1 { font-size: 4.2vw; margin-left: -.05em; }
+.company-head p { margin: 0; max-width: 30em; }
+.shops { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0 var(--edge); }
+.shops li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 46%; gap: 2vw; padding: 0 1.8vw 0 0; min-height: 23vw; background: var(--wall); color: var(--ink); }
+.shops li > div { display: flex; flex-direction: column; padding: 1.7vw 0 1.5vw 1.8vw; }
+.shops h2 { font-size: clamp(28px, 2.9vw, 64px); margin: 0 0 .4em; }
+.shops p { margin: 0; font-size: clamp(16px, 1.15vw, 22px); line-height: 1.45; }
+.shops .status { margin-top: .5em; }
+.shops .to-project { margin-top: auto; padding-top: 1em; font-weight: 700; }
+.shops .to-project a::after { content: ""; position: absolute; inset: 0; }
+.shops a:focus-visible { outline: 0; }
+.shops a:focus-visible::after { outline: 3px solid #000; outline-offset: 2px; }
+.shops svg { display: block; width: 100%; height: auto; align-self: end; }
+.shops .awning { transition: transform .2s; }
+.shops li:has(a):hover .awning { transform: translateY(5px); }
+@media (prefers-reduced-motion: reduce) { .shops .awning { transition: none; } }
+.shop-riri { --wall: #5b3fd6; --ink: #fff; }
+.shop-madewith { --wall: #11181b; --ink: #fff; }
+.shop-film-collective { --wall: #f7c744; --ink: #14203a; }
+.shop-photohub { --wall: #ff6b4a; --ink: #2a0b04; }
+.company-links { display: flex; flex-wrap: wrap; gap: 4px 32px; margin: 0; padding: 1.6vw var(--edge) 1vw; font-weight: 700; }
+.company-links a { padding: 6px 0; }
 
 /* The project pages. Each wears its own brand under this site's header: madeWith's guidelines, and the look described in Film Collective's README. */
 @font-face { font-family: "IBM Plex Sans"; font-weight: 300; src: url("fonts/plex-sans-300.woff2") format("woff2"); font-display: swap; }
@@ -261,25 +285,44 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
 .is-film-collective .visit { background: #b3202c; color: #fff; border-radius: 2px; }
 .is-film-collective .visit:hover { background: #cc2c39; }
 .is-film-collective .status { color: #b3aaa0; }
-/* RiRi: riri.studio's own violet, aqua, wordmark and pill buttons, from its first look. */
+/* RiRi: the look of riri.studio's new home page. */
 @font-face { font-family: "Fredoka"; font-weight: 300 700; src: url("fonts/fredoka.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; src: url("fonts/schibsted-grotesk.woff2") format("woff2"); font-display: swap; }
-.is-riri { --ink: #151822; --active: #5b3fd6; background: linear-gradient(135deg, #ede5ff, #f4f7fd 45%, #c9f5f8) #f4f7fd; }
-.is-riri .project { grid-template-columns: minmax(0, 1fr) auto; font-family: "Schibsted Grotesk", system-ui, sans-serif; }
-.is-riri h1 { font: 600 clamp(84px, 11vw, 260px)/.9 "Fredoka", "Schibsted Grotesk", system-ui, sans-serif; letter-spacing: -.01em; margin: 0 0 .3em; color: #5b3fd6; }
-.is-riri h1 span { color: #19c2c9; }
-.is-riri .line { font-size: clamp(32px, 3.4vw, 64px); line-height: 1.06; letter-spacing: -.02em; margin-bottom: .6em; text-wrap: balance; }
-.is-riri .line em { font-style: normal; color: #5b3fd6; }
-.is-riri :is(.status, figcaption) { color: #505463; }
-.is-riri .visit { margin: 0 10px 10px 0; border: 1px solid #151822; border-radius: 99px; background: #151822; color: #fff; font-weight: 500; }
+.is-riri { --ink: #121827; --active: #5b3fd6; --line: #cfd4e4; --soft: #475069; background: #f1f4ff; }
+.riri { padding: 2vw var(--edge) 2vw; font: 400 clamp(17px, 1.3vw, 24px)/1.5 "Schibsted Grotesk", system-ui, sans-serif; }
+.riri p { margin: 0; }
+.riri :is(h1, h2) { font-family: inherit; font-weight: 400; letter-spacing: -.02em; }
+.riri h1 { font-size: clamp(40px, 6vw, 132px); line-height: 1.02; letter-spacing: -.025em; margin: 0 0 .42em; }
+.riri h1 em { font-style: normal; color: #5b3fd6; }
+.riri .marks { display: flex; align-items: center; gap: 12px; margin-bottom: 1.6vw; }
+.wordmark { font: 600 32px/1 "Fredoka", "Schibsted Grotesk", system-ui, sans-serif; color: #5b3fd6; }
+.wordmark span { color: #0e9fa6; }
+.marks a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-left: 12px; border-left: 1px solid var(--line); color: var(--soft); text-decoration: none; }
+.marks b { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #0b7680; }
+.marks a:hover b { text-decoration: underline; }
+.marks svg { width: 26px; height: 26px; }
+.film { position: relative; aspect-ratio: 16 / 9; max-height: 74vh; width: 100%; border-radius: 22px; overflow: hidden; background: #121827; }
+.film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.riri button { min-height: 48px; padding: 0 22px; border: 1px solid #8890a6; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 500; }
+.riri button:hover { text-decoration: none; border-color: var(--ink); }
+.riri .film button { position: absolute; left: 16px; bottom: 16px; min-height: 44px; border: 0; }
+.riri .scenes [aria-pressed="true"] { background: #5b3fd6; border-color: #5b3fd6; color: #fff; }
+.under-film { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px; margin-top: 18px; color: var(--soft); }
+.scenes:not([hidden]) { display: flex; gap: 8px; }
+.riri-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; margin: 4.5vw 0; padding: 0; }
+.riri-steps li { padding-top: 18px; border-top: 1px solid var(--line); }
+.riri-steps h2 { font-size: clamp(25px, 2vw, 40px); font-weight: 500; line-height: 1.2; margin: 0 0 .3em; }
+.riri-steps p { color: var(--soft); max-width: 22em; }
+.behind { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 5vw; align-items: center; padding: clamp(26px, 4vw, 72px); border-radius: 22px; background: #e2f2f2; }
+.behind h2 { font-size: clamp(29px, 3.2vw, 64px); line-height: 1.1; margin: 0; text-wrap: balance; }
+.behind p { color: #35505a; }
+.behind a { display: inline-block; padding: 10px 0; font-weight: 600; color: #4a2fc0; }
+.riri .status { margin: 3.5vw 0 14px; color: var(--soft); }
+.visits { display: flex; flex-wrap: wrap; gap: 12px; }
+.is-riri .visit { border: 1px solid #121827; border-radius: 99px; background: #121827; color: #fff; font-weight: 500; }
 .is-riri .visit:hover { background: #5b3fd6; border-color: #5b3fd6; }
-.is-riri .more { background: #fcfdff; color: #151822; border-color: #15182240; }
-.is-riri .more:hover { background: #e2e6f6; border-color: #15182240; }
-.is-riri figure { width: clamp(280px, 25vw, 480px); }
-.is-riri figcaption { font-size: clamp(14px, 1vw, 18px); text-align: center; margin-top: 12px; }
-.film { position: relative; }
-.film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border: 1px solid #15182224; border-radius: 24px; }
-.film button { position: absolute; right: 14px; bottom: 14px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 99px; background: #fcfdffe6; color: #151822; font: 500 15px/1 "Schibsted Grotesk", system-ui, sans-serif; }
+.is-riri .more { background: #fff; color: #121827; border-color: #8890a6; }
+.is-riri .more:hover { background: #e2e6f6; border-color: #121827; }
 
 /* About */
 .about { display: grid; grid-template-columns: 40vw 1fr; }
@@ -371,7 +414,7 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
   .top { flex-direction: column; }
   .top nav { font-size: min(3.7vw, 16px); gap: 0 min(2.6vw, 16px); margin-right: -14px; } /* one line on a phone */
   .hero { display: flex; flex-direction: column; min-height: 0; }
-  .top .projects { flex-basis: auto; justify-content: flex-start; font-size: 16px; gap: 0 22px; }
+  .top .projects { flex-basis: auto; justify-content: flex-start; font-size: 15px; gap: 0 22px; }
   .hero-text { padding: 18px var(--edge) 30px; }
   .hero p { font-size: 17px; margin-top: 14px; }
   .hero h1 { font-size: 5.9vw; }
@@ -407,12 +450,24 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
   .company { display: block; padding-block: 64px; }
   .company > :is(h1, h2) { font-size: 13.4vw; margin-bottom: .6em; }
   .company-text > p a { display: inline-block; padding: 6px 0; }
+  .company-head { display: block; padding-block: 20px 28px; }
+  .company-head h1 { font-size: 11vw; margin-bottom: .5em; }
+  .shops { grid-template-columns: minmax(0, 1fr); }
+  .shops li { display: block; padding: 0; }
+  .shops li > div { padding: 24px 20px 28px; }
+  .shops .to-project { margin-top: 0; }
+  .shops svg { width: 78%; margin-inline: auto; }
+  .company-links { flex-direction: column; padding-block: 24px 8px; }
   .project { display: flex; flex-direction: column; align-items: stretch; gap: 36px; padding-block: 28px 48px; }
   .is-madewith h1 svg { width: 62vw; }
   .is-madewith h1 { margin-bottom: 34px; }
   .is-film-collective h1 { font-size: 17vw; }
-  .is-riri h1 { font-size: 30vw; }
-  .is-riri figure { width: min(100%, 340px); margin-inline: auto; }
+  .riri { padding-block: 14px 24px; }
+  .film { border-radius: 16px; aspect-ratio: 4 / 3; }
+  .riri-steps, .behind { grid-template-columns: minmax(0, 1fr); }
+  .riri-steps { margin: 44px 0; }
+  .riri .marks { margin-bottom: 18px; }
+  .riri .status { margin-top: 36px; }
   .is-film-collective figure { margin-inline: calc(-1 * var(--edge)); }
   .about { display: block; }
   .about-photo img { position: static; aspect-ratio: auto; max-height: 110vw; }
