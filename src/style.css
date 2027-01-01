@@ -53,9 +53,8 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em
 @media (prefers-reduced-motion: reduce) { .stage, .stage * { animation: none; } .scene:not(:nth-of-type(2)) { display: none; } }
 /* The introduction arrives word by word. Its place is kept from the start, so nothing moves. */
 .words span { animation: arrive .6s calc(1.2s + var(--n) * .17s) ease-out backwards; }
-/* Each photograph fades in over the last; the final one fades out and leaves the portrait. */
-.hero-photo .pass { animation: pass 4.6s calc(.6s + var(--n) * 2s) linear both; }
-@keyframes pass { 0% { opacity: 0; animation-timing-function: ease-in-out; } 28%, 72% { opacity: 1; animation-timing-function: ease-in-out; } to { opacity: 0; } }
+/* Each picture fades in over the last, which src/home.js then takes away. */
+.hero-photo .pass { animation: arrive 1.8s ease-in-out; }
 @media (prefers-reduced-motion: reduce) { .words span { animation: none; } }
 .hero-photo { position: relative; }
 .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }

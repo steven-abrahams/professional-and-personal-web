@@ -21,27 +21,36 @@
     }, { threshold: 0.45 }).observe(table);
   }
 }
-// The slow drawing above the name: a click holds it still, another lets it go on.
-document.querySelector('.stage')?.addEventListener('click', (e) => {
-  const b = e.currentTarget;
-  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
-});
-// Photographs that pass over the portrait once. They wait until all have loaded, so none appears half drawn.
+// Beside the introduction, one picture fades in over the last, about every five seconds. Each is fetched shortly
+// before its turn and shown only once it has loaded. A click on the picture, or on the slow drawing above the name, holds
+// both still; another lets them go on.
 {
-  const wrap = document.querySelector('.passing');
-  if (wrap && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
-    const begin = async () => {
-      const set = [...document.importNode(wrap.content, true).children];
-      try { await Promise.all(set.map((im) => im.decode())); } catch { return; }
-      set.forEach((im, i) => {
-        im.className = 'pass';
-        im.style.setProperty('--n', i);
-        im.addEventListener('animationend', () => im.remove());
-        wrap.before(im);
-      });
-    };
-    const portrait = wrap.parentElement.querySelector('img');
-    if (portrait.complete) begin();
-    else portrait.addEventListener('load', begin, { once: true });
+  const stage = document.querySelector('.stage');
+  const place = document.querySelector('.hero-photo');
+  const held = () => stage.getAttribute('aria-pressed') === 'true';
+  const hold = () => stage.setAttribute('aria-pressed', !held());
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+  stage.addEventListener('click', hold);
+  if (!calm) {
+    const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+    // Inside the template nothing is fetched; a copy made with importNode is.
+    const first = place.querySelector('img');
+    const set = [first, ...place.querySelector('template').content.children];
+    place.addEventListener('click', hold);
+    (async () => {
+      let now = first;
+      await now.decode().catch(() => {});
+      for (let i = 1; set.length > 1; i++) {
+        const next = document.importNode(set[i % set.length]);
+        const [ready] = await Promise.all([next.decode().then(() => true, () => false), wait(3400)]);
+        while (held() || document.hidden) await wait(300);
+        if (!ready) continue;
+        next.className = 'pass';
+        now.after(next);
+        await wait(1900);
+        now.remove();
+        now = next;
+      }
+    })();
   }
 }
