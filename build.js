@@ -29,6 +29,7 @@ fs.copyFileSync('src/essays.js', `${OUT}/essays.js`);
 fs.copyFileSync('src/home.js', `${OUT}/home.js`);
 fs.copyFileSync('src/timeline.js', `${OUT}/timeline.js`);
 fs.copyFileSync('src/film.js', `${OUT}/film.js`);
+fs.copyFileSync('src/404.js', `${OUT}/404.js`);
 // The address of the styles and script changes with their content, so browsers never mix old and new.
 const v = (f) => DRAFTS ? f : `${f}?v=${createHash('sha256').update(fs.readFileSync(`src/${f}`)).digest('hex').slice(0, 8)}`;
 const uploadScriptVersion = createHash('sha256').update(fs.readFileSync('static/upload.js')).digest('hex').slice(0, 8);
@@ -254,6 +255,13 @@ function prints(root) {
   return `<div class="prints">${set.map((p, i) => `<a style="--r:${p.im.ratio.toFixed(4)};--four:${share(i, 4)};--two:${share(i, 2)}" href="${root}photographs.html#${p.im.name}">${img(p.im, root, { alt: p.alt, sizes: `(max-width: 700px) ${Math.ceil(90 * share(i, 2))}vw, ${Math.ceil(95 * share(i, 4))}vw` })}</a>`).join('')}</div>`;
 }
 
+// The 404 page: a slideshow of eight photographs, each linking to its place on the Photographs page.
+// Without JavaScript the eight stand as a grid; src/404.js turns them into a slideshow.
+const slideshow404 = (root) => {
+  const set = PRINTS.map((n) => photos.find((p) => p.im.name === n)).filter(Boolean);
+  return `<div class="slideshow" role="group" aria-label="Photographs by Steven Abrahams">${set.map((p, i) => `<a href="${root}photographs.html#${p.im.name}" data-title="${text(p.title ?? '')}">${img(p.im, root, { alt: p.alt, sizes: '(max-width: 700px) 100vw, 90vw', eager: i === 0 })}</a>`).join('')}</div><p class="slide-caption">${text(set[0]?.title ?? '')}</p>`;
+};
+
 // Beside the introduction, one picture at a time: upright photographs, with the portrait third. src/home.js turns them over, without end.
 const OPENING = ['snowy-creek', 'golden-moon', 'portrait', '62424f3a-5971-46fe-9c62-5e292dc17028', 'fuji-lantern', 'driftwood', 'yellow-sailboat', 'moss-stream', 'hat-shop', 'terracotta-roof', 'ferry-booth', 'vending-machine'];
 const PORTRAIT_ALT = 'Steven Abrahams in a cap and down jacket beside a misty lake, with Mount Rainier behind him';
@@ -391,7 +399,7 @@ page('about.html', {
 </div></div>${timeline()}`,
 });
 
-page('404.html', { title: 'Page not found', body: () => `<h1 class="big">Page not found</h1><p class="note">Use the links at the top to find your way back.</p>` });
+page('404.html', { title: 'Page not found', cls: 'is-404', script: '404.js', pictures: PRINTS.map((n) => photos.find((p) => p.im.name === n)).filter(Boolean).map((p) => p.im), body: (root) => `<h1 class="big">Page not found</h1><p class="note">That page isn't here — but these photographs are. Take a look, or <a href="${root}index.html">go home</a>, or see <a href="${root}photographs.html">all photographs</a>.</p>${slideshow404(root)}` });
 
 fs.writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 fs.writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>
