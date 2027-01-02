@@ -115,6 +115,16 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em
 .prints.deal a { transition: transform 1.4s cubic-bezier(.22, .8, .2, 1) var(--wait); }
 .prints:not(.pile, .deal) a:is(:hover, :focus-visible) { transform: translateY(-5px); box-shadow: 0 1px 2px rgb(0 0 0 / .16), 0 24px 40px -12px rgb(0 0 0 / .42); }
 .prints-more { margin: 0; padding: 3.4vw var(--edge) 0; }
+/* The 404 page: without JavaScript, a grid of photographs; with it, one at a time, fading. */
+.slideshow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2vw; padding: 1vw var(--edge) 0; }
+.slideshow a { aspect-ratio: 4 / 3; }
+.slideshow img { width: 100%; height: 100%; object-fit: cover; }
+.slide-caption { padding: 14px var(--edge) 0; margin: 0; font-size: 15px; opacity: .8; }
+.js .slideshow { display: block; position: relative; aspect-ratio: 16 / 9; max-height: 78vh; }
+.js .slideshow a { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+.js .slideshow a.on { opacity: 1; z-index: 1; }
+.js .slideshow a:focus-visible { outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .js .slideshow a { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .prints a { transition: none; } }
 .series-text { padding: 0 var(--edge); margin: 0 0 3vw; max-width: 34em; }
 .to-gear { margin: 0; padding: 24px var(--edge) 0; }
@@ -427,6 +437,8 @@ button:hover { text-decoration: underline; text-decoration-thickness: 3px; text-
   .prints { --gap: 16px; padding-top: 4px; }
   .prints a { width: calc((100% - var(--gap)) * var(--two) - .1px); }
   .prints-more { padding-top: 26px; }
+  .slideshow { grid-template-columns: repeat(2, 1fr); }
+  .js .slideshow { aspect-ratio: 4 / 3; }
   .prints-more a { display: inline-block; padding: 10px 0; }
   .is-photos, .is-essays { --edge: 16px; }
   .is-photos { --gap: 8px; }
