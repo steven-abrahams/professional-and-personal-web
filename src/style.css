@@ -82,6 +82,7 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em
 .sizes { display: none; }
 .sizes button { font-weight: 400; width: 40px; }
 .js .sizes { display: flex; margin-right: -14px; }
+.buy-prints { white-space: nowrap; font-weight: 700; }
 .js[data-view="equipment"] .sizes { visibility: hidden; }
 .wall { display: flex; flex-wrap: wrap; gap: var(--gap); padding: 0 var(--edge); }
 .wall a { flex: var(--r) 1 calc(var(--r) * 200px); min-width: 0; }
